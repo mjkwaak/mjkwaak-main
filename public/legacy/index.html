@@ -652,9 +652,10 @@
   /* ───────── 밸런스 : 막대 + 공 물리 ───────── */
   const scene = document.getElementById('scene');
   const bar = document.getElementById('bar'), ball = document.getElementById('ball');
-  let S = 1;
+  let S = 1, CY = 547;
   function fitScene() {
     S = innerWidth / 1920; scene.style.transform = `scale(${S})`;
+    CY = innerHeight / 2 / S; bar.style.top = CY - 35 + 'px';   // 밸런스 막대 : 창 크기와 상관없이 화면 정중앙
     // TV : 창이 커져도 세로 높이의 90%를 넘지 않도록(위·아래 여백 유지), 세로 가운데, 가로는 오른쪽 점선(1748) 왼쪽 흰 영역(0~1748)의 정중앙(874)
     const f = Math.min(1, 0.86 * innerHeight / (980 * S));
     // 화면 위 ~ TV 윗부분 여백 = TV 아랫부분 ~ 캡션 윗부분 여백 (캡션 높이 = 13+20 단위)
@@ -666,7 +667,7 @@
   fitScene();
 
   const R = 45, SPAWN_X = 960;
-  const CX = 510 + 450, CY = 547, HL = 450, HT = 35;
+  const CX = 510 + 450, HL = 450, HT = 35;
   const MAX_DEG = 28, G = 1500;
   let running = false, grown = false, timers = [], raf = 0, last = 0;
   let angle = 0, angleTarget = 0, armed = false, armX = 0;
@@ -1841,7 +1842,13 @@
   #mBooks p.intro { margin: 0 0 46.5px; cursor: default; }
   #mBooks p:not(.intro)::after { content: " ¶"; opacity: 0; transition: opacity .2s ease; }
   #mBooks p.on::after { opacity: 1; }
-  #mB3 { position: absolute; left: 50%; top: var(--mid); width: 0; height: 0; z-index: 1; perspective: 1400px; pointer-events: none; }
+  #mB3 { position: absolute; left: 50%; top: var(--mid); width: 0; height: 0; z-index: 1; opacity: .7; perspective: 1400px; pointer-events: none; }
+  /* 밸런스 : 막대는 화면 정중앙, 손가락을 좌우로 끌면 그 방향으로 기울어짐 */
+  #mBal { position: absolute; inset: 0; z-index: 2; pointer-events: auto; touch-action: none; overflow: hidden; }
+  #mBar { position: absolute; left: 50%; top: var(--mid); height: 26px; margin-top: -13px; box-sizing: border-box; border: 1px solid #000; transform-origin: 50% 50%; }
+  #mBar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #mBall { position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: center / 100% 100% no-repeat; display: none; }
+  #mScore { position: absolute; left: 0; right: 0; bottom: 13px; text-align: center; line-height: 20px; }
   #mB3 .b3 { position: absolute; transform-style: preserve-3d; animation: mb3In .5s ease; }
   @keyframes mb3In { from { opacity: 0; } }
   #mB3 .f { position: absolute; overflow: hidden; backface-visibility: hidden; background: #000 center / 100% 100% no-repeat; color: #fff; }
@@ -1960,6 +1967,7 @@
     </div>
     <div id="mB3" hidden></div>
     <div class="scr" id="mBooks" hidden></div>
+    <div id="mBal" hidden><div id="mBar"></div><div id="mBall"></div><span id="mScore">점수 0</span></div>
     <div class="scr" id="phScroll" hidden></div>
   </section>
 
@@ -2095,8 +2103,55 @@
     showBooks(key === 'book');
     selectCam('');
     setDraw(key === 'draw');
+    setBal(key === 'balance');
     render();
   }
+
+  /* ───── 밸런스 (모바일) : 데스크톱과 같은 물리, 막대 폭 = 화면 폭의 80% ───── */
+  const mBal = $('mBal'), mBar = $('mBar'), mBall = $('mBall'), mScore = $('mScore');
+  mBar.innerHTML = document.querySelector('#bar svg').outerHTML;
+  const mb = { on: false, raf: 0, t: 0, ang: 0, tgt: 0, drag: false, px: 0, x: 0, y: 0, vx: 0, vy: 0, falling: false, score: 0, shown: 0, contact: -1e9, wait: 0 };
+  const MR = 15, MG = 900, MMAX = 28;
+  function mSpawn() { mb.x = stage.offsetWidth / 2; mb.y = -MR * 2; mb.vx = mb.vy = 0; mb.falling = true; mBall.style.display = 'block'; }
+  function setBal(on) {
+    mBal.hidden = !on; cancelAnimationFrame(mb.raf); clearTimeout(mb.wait); mb.on = on;
+    if (!on) { mBall.style.display = 'none'; return; }
+    if (!mBall.style.backgroundImage) mBall.style.backgroundImage = getComputedStyle(document.getElementById('ball')).backgroundImage;
+    mb.ang = mb.tgt = 0; mb.score = 0; mb.shown = 0; mScore.textContent = '점수 0'; mSpawn();
+    mb.t = performance.now(); mb.raf = requestAnimationFrame(mLoop);
+  }
+  function mLoop(now) {
+    if (!mb.on) return;
+    const dt = Math.min((now - mb.t) / 1000, 1 / 30); mb.t = now;
+    const SW = stage.offsetWidth, cx = SW / 2, cy = stage.offsetHeight / 2, hl = SW * 0.4, ht = 13;
+    mBar.style.width = hl * 2 + 'px'; mBar.style.marginLeft = -hl + 'px';
+    mb.ang += (mb.tgt - mb.ang) * Math.min(1, dt * 8);
+    mBar.style.transform = `rotate(${mb.ang}deg)`;
+    if (mb.falling) {
+      const th = mb.ang * Math.PI / 180, tx = Math.cos(th), ty = Math.sin(th), mx = -ty, my = tx;
+      let touch = false;
+      for (let i = 0, h = dt / 3; i < 3; i++) {
+        mb.vy += MG * h; mb.x += mb.vx * h; mb.y += mb.vy * h;
+        const rx = mb.x - cx, ry = mb.y - cy, lx = rx * tx + ry * ty, ly = rx * mx + ry * my;
+        const dx = lx - Math.max(-hl, Math.min(hl, lx)), dy = ly - Math.max(-ht, Math.min(ht, ly)), d = Math.hypot(dx, dy);
+        if (d < MR) {
+          touch = true;
+          const nx = d > 1e-6 ? dx / d : 0, ny = d > 1e-6 ? dy / d : -1, wx = tx * nx + mx * ny, wy = ty * nx + my * ny;
+          mb.x += wx * (MR - d); mb.y += wy * (MR - d);
+          const vn = mb.vx * wx + mb.vy * wy; if (vn < 0) { mb.vx -= 1.7 * vn * wx; mb.vy -= 1.7 * vn * wy; }
+        }
+      }
+      if (touch) mb.contact = now;
+      if (now - mb.contact < 160) { mb.score += (1.2 + 16 * Math.min(1, Math.abs(mb.ang) / MMAX)) * dt; const sh = Math.floor(mb.score); if (sh !== mb.shown) { mb.shown = sh; mScore.textContent = '점수 ' + sh; } }
+      mBall.style.transform = `translate3d(${mb.x - MR}px,${mb.y - MR}px,0) rotate(${mb.x / MR * 57.3}deg)`;
+      if (mb.y - MR > stage.offsetHeight + 20) { mb.falling = false; mBall.style.display = 'none'; mb.score = mb.shown = 0; mScore.textContent = '점수 0'; mb.wait = setTimeout(() => mb.on && mSpawn(), 1000); }
+    }
+    mb.raf = requestAnimationFrame(mLoop);
+  }
+  /* 손가락으로 끈 만큼 기울기 (오른쪽으로 끌면 오른쪽이 내려감). 손을 떼도 그 기울기 유지 */
+  mBal.addEventListener('pointerdown', e => { mb.drag = true; mb.px = e.clientX; mBal.setPointerCapture(e.pointerId); });
+  mBal.addEventListener('pointermove', e => { if (!mb.drag) return; const k = stage.getBoundingClientRect().width / stage.offsetWidth; mb.tgt = Math.max(-MMAX, Math.min(MMAX, mb.tgt + (e.clientX - mb.px) / k * 0.35)); mb.px = e.clientX; });
+  ['pointerup', 'pointercancel'].forEach(t => mBal.addEventListener(t, () => { mb.drag = false; }));
 
   /* ───── 책을 읽습니다 : Sanity 목록(fe /api/books) · 3D 책은 드래그로 좌우 회전 ───── */
   const mBooks = $('mBooks'), mB3 = $('mB3');
