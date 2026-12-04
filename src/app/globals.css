@@ -1,0 +1,906 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  color: #000;
+}
+
+body {
+  font-family: "sandoll-myeongjoneo1", "Nanum Myeongjo", serif;
+  user-select: none;
+}
+
+button,
+input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+button {
+  cursor: pointer;
+  text-align: left;
+}
+
+/* 1920 x 1080 좌표계. 크기와 배율은 창에 맞춰 계산 (components/grid.ts) */
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+
+.frame,
+.grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.grid {
+  z-index: 6;
+}
+
+.grid line {
+  stroke: #93f;
+  stroke-width: 0.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.grid line.mg {
+  stroke: #f0f;
+}
+
+@media (max-resolution: 1.5dppx) {
+  .grid line {
+    stroke-width: 1px;
+    opacity: 0.5;
+  }
+}
+
+/* 칼표 */
+.head span,
+.mi,
+.si,
+.search button {
+  position: relative;
+}
+
+.head.work span::after,
+.mi::after,
+.si::after,
+.search button::after {
+  content: "†";
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: 4px;
+  font-family: "AppleMyungjo", "Apple Myungjo", serif;
+  letter-spacing: -1px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.head.work span::after {
+  content: "‡";
+}
+
+/* 연도·분류 : 글자 왼쪽에 붙임 */
+.mi::after {
+  top: 1px;
+}
+
+/* Year · Type 제목에는 칼표 없음 */
+.mi[aria-expanded]::after {
+  content: none;
+}
+
+.si::after {
+  top: 1.5px;
+  left: 19px;
+  margin-left: 0;
+}
+
+.head.work span::after {
+  margin-left: 0;
+}
+
+.head.work:hover span::after,
+.head.work.on span::after,
+.mi:hover::after,
+.mi.sel::after,
+.si:hover::after,
+.si.sel::after,
+.search button:hover::after {
+  opacity: 1;
+}
+
+.head {
+  position: absolute;
+  z-index: 5;
+  top: 23px;
+  font-size: 21px;
+  line-height: 23px;
+  color: #000;
+  text-decoration: none;
+}
+
+.head.work {
+  left: 23px;
+}
+
+.head.me {
+  right: 23px;
+  text-align: right;
+  letter-spacing: -1px;
+}
+
+.menu,
+.search,
+.tool {
+  position: absolute;
+  z-index: 5;
+  font-size: 21px;
+  line-height: 23px;
+  letter-spacing: -1px;
+  white-space: pre;
+}
+
+.menu,
+.search {
+  top: 23px;
+}
+
+.menu {
+  width: 145px;
+}
+
+.mi,
+.si {
+  display: block;
+  width: max-content;
+}
+
+.sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sub.open {
+  grid-template-rows: 1fr;
+}
+
+.sub > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.si {
+  padding-left: 43px;
+  line-height: 29px;
+  transition: color 0.3s ease;
+}
+
+.sub.has-sel .si:not(.sel) {
+  color: #777;
+}
+
+.search input {
+  display: block;
+  height: 23px;
+  outline: 0;
+}
+
+.tool.small {
+  font-size: 20px;
+  line-height: 25px;
+}
+
+/* 작업 표 : 열 472 · 472 · 256 · 45 / 행 39 / 18pt 행간 27 */
+.table-wrap {
+  position: absolute;
+  top: 62px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.table {
+  border-collapse: collapse;
+  border-top: 2px solid #000;
+  table-layout: fixed;
+  font-size: 18px;
+  line-height: 27px;
+  white-space: nowrap;
+}
+
+.table tr {
+  height: 39px;
+}
+
+.table td {
+  position: relative;
+  overflow: hidden;
+  padding: 0 1px;
+  border-bottom: 3px double #000;
+  vertical-align: middle;
+}
+
+.table tr.go {
+  cursor: pointer;
+}
+
+.table td span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 타이틀 : 정해진 폭보다 길면 … 로 끊음. 오른쪽 20px 는 칼표 자리 */
+.table td:first-child span {
+  position: relative;
+  display: inline-block;
+  padding-right: 20px;
+  vertical-align: middle;
+}
+
+/* 맨 아래 줄은 아래 선 없음 */
+.table tr:last-child td {
+  border-bottom-color: transparent;
+}
+
+/* 호버 : 타이틀은 그대로 두고 오른쪽에 칼표 */
+.table td:first-child span::after {
+  content: "†";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(calc(-50% + 0.7px));
+  font-family: "AppleMyungjo", "Apple Myungjo", serif;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.table tr:hover td:first-child span::after {
+  opacity: 1;
+}
+
+/* 상세 */
+.wd-clip {
+  position: absolute;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wd-off {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+}
+
+.wd-media {
+  position: absolute;
+  overflow: hidden;
+  background: #fff;
+  pointer-events: auto;
+}
+
+/* 이미지 테두리 (가는 실선) */
+.wd-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0.5px solid #000;
+  pointer-events: none;
+}
+
+@media (max-resolution: 1.5dppx) {
+  .wd-media::after {
+    border: 1px solid #888;
+  }
+}
+
+.wd-media img,
+.wd-media video,
+.wd-media iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.wd-open {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 6px;
+  background: #fff;
+  color: #000;
+  font-size: 16px;
+}
+
+.wd-title,
+.wd-spec,
+.wd-caption {
+  position: absolute;
+  z-index: 1;
+}
+
+.wd-title {
+  text-align: center;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 31px;
+  letter-spacing: -1px;
+  word-break: keep-all;
+}
+
+.wd-title p {
+  min-height: 31px;
+}
+
+.wd-spec {
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.wd-spec p {
+  min-height: 26px;
+}
+
+.wd-spec p.in {
+  padding-left: 18px;
+}
+
+.wd-spec .ko + .en {
+  margin-top: 26px;
+}
+
+.wd-spec .en,
+.wd-caption .en {
+  font-size: 17px;
+  line-height: 23px;
+}
+
+.wd-spec .en p {
+  min-height: 23px;
+}
+
+.wd-caption {
+  overflow-y: auto;
+  scrollbar-width: none;
+  font-size: 18px;
+  line-height: 26px;
+  word-break: keep-all;
+  white-space: pre-line;
+}
+
+.wd-caption .ko + .en {
+  margin-top: 26px;
+}
+
+/* ───────── 나 Me ───────── */
+.head.me span {
+  position: relative;
+}
+
+.head.me span::before {
+  content: "‡";
+  position: absolute;
+  top: 0;
+  right: 100%;
+  font-family: "AppleMyungjo", "Apple Myungjo", serif;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.head.me:hover span::before,
+.head.me.on span::before {
+  opacity: 1;
+}
+
+.me-menu {
+  position: absolute;
+  z-index: 5;
+  top: 23px;
+  list-style: none;
+  text-align: right;
+  font-size: 16.5px;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.me-menu button {
+  text-align: right;
+  color: #9a9a9a;
+  transition: color 0.2s ease;
+}
+
+.me-menu button:hover,
+.me-menu button.sel {
+  color: #000;
+}
+
+.me-grid {
+  position: absolute;
+  z-index: 5;
+  text-align: right;
+  font-size: 16.5px;
+  line-height: 26px;
+}
+
+.me-intro {
+  position: absolute;
+  z-index: 2;
+  font-size: 14px;
+  line-height: 22px;
+  pointer-events: none;
+}
+
+.me-books {
+  position: absolute;
+  z-index: 2;
+  list-style: none;
+  font-size: 14px;
+  line-height: 25px;
+  white-space: nowrap;
+}
+
+.me-books li {
+  width: max-content;
+  cursor: pointer;
+}
+
+/* 호버 : 문장 끝에 ¶ */
+.me-books li::after {
+  content: " ¶";
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.me-books li:hover::after,
+.me-books li.sel::after {
+  opacity: 1;
+}
+
+/* 3D 책 (배경) */
+.b3-stage {
+  position: absolute;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  perspective: 2600px;
+  transform-style: preserve-3d;
+}
+
+.b3 {
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: b3-in 0.5s ease;
+}
+
+@keyframes b3-in {
+  from { opacity: 0; }
+}
+
+.b3-face {
+  position: absolute;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: center / 100% 100% no-repeat;
+}
+
+.b3-title {
+  position: absolute;
+  inset: calc(24px * var(--s, 1));
+  font-size: calc(34px * var(--s, 1));
+  line-height: 1.2;
+  letter-spacing: -1px;
+  word-break: keep-all;
+}
+
+.b3-spine {
+  display: flex;
+  justify-content: center;
+  padding-top: calc(20px * var(--s, 1));
+  background: #000;
+  color: #fff;
+}
+
+.b3-spine span {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-size: calc(18px * var(--s, 1));
+}
+
+.b3-page {
+  background: repeating-linear-gradient(90deg, #fff 0 1.4px, #d8d8d8 1.4px 2.2px);
+}
+
+.b3-page.h {
+  background: repeating-linear-gradient(0deg, #fff 0 1.4px, #d8d8d8 1.4px 2.2px);
+}
+
+body.grabbing,
+body.grabbing * {
+  cursor: grabbing !important;
+}
+
+/* ───────── 모바일 (폭 767 이하) : 인디자인 [메인웹_모바일_375_812] ───────── */
+.m-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  font-size: 14px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+.m-marks,
+.m-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.m-grid {
+  z-index: 7;
+}
+
+.m-grid line {
+  stroke: #93f;
+  stroke-width: 0.5px;
+}
+
+.m-grid line.mg {
+  stroke: #f0f;
+}
+
+.m-bars {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  pointer-events: none;
+}
+
+.m-bars i {
+  display: block;
+  flex: none;
+}
+
+.m-bars.top {
+  top: 0;
+}
+
+.m-bars.top i {
+  width: 8.65px;
+  height: 9px;
+}
+
+.m-bars.side {
+  flex-direction: column;
+}
+
+.m-bars.side i {
+  width: 6px;
+  height: 6.05px;
+}
+
+/* 글줄 : 높이 24, 글자 밑선 = top + 20 */
+.m-t,
+.m-head {
+  position: absolute;
+  z-index: 5;
+  white-space: nowrap;
+  line-height: 15.4px;
+  padding-top: 5px;
+  color: #000;
+  text-decoration: none;
+}
+
+.m-btn {
+  cursor: pointer;
+}
+
+.m-head {
+  /* 글자 윗선이 위쪽 여백선(13)에 맞게 : 원래 사이트 모바일 머리글과 같은 자리 */
+  top: 4.2px;
+  line-height: 15.4px;
+  padding-top: 4.6px;
+}
+
+.m-work {
+  left: 13px;
+}
+
+.m-me {
+  right: 13px;
+  text-align: right;
+}
+
+/* 칼표 : 휴대폰에는 AppleMyungjo 가 없어서 이미지로 */
+.m-sym {
+  display: inline-block;
+  width: calc(1em - 0.8px);
+  height: 1.188em;
+  vertical-align: -0.318em;
+  background: url(/sym-dd.png) left top / 1em 1.188em no-repeat;
+  opacity: 0;
+}
+
+.m-sym.d {
+  background-image: url(/sym-d.png);
+}
+
+.on > .m-sym {
+  opacity: 1;
+}
+
+.m-list .m-btn {
+  right: 13px;
+  padding-top: 0;
+  line-height: 24px;
+  letter-spacing: -0.36px;
+  transition: color 0.2s ease;
+}
+
+.m-list .m-sym {
+  position: absolute;
+  right: 100%;
+  top: 5px;
+  margin-right: 1px;
+}
+
+.m-list:has(.on) .m-btn:not(.on) {
+  color: #8c8c8c;
+}
+
+.m-search {
+  position: absolute;
+  z-index: 5;
+  top: 2.6px;
+  width: 70px;
+  height: 24px;
+  outline: 0;
+  border-radius: 0;
+  font-size: 14px;
+  letter-spacing: -0.3px;
+  transform: translateY(4px);
+  user-select: text;
+}
+
+.m-search::placeholder {
+  color: #000;
+  opacity: 1;
+}
+
+.m-tool {
+  left: 13px;
+  z-index: 8;
+  padding-top: 0;
+  line-height: 26px;
+}
+
+.m-tool span {
+  background: #f4f4f4;
+  box-shadow: 0 0 0 0.5px #f4f4f4;
+}
+
+.m-scr {
+  position: absolute;
+  z-index: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+
+.m-scr::-webkit-scrollbar {
+  display: none;
+}
+
+/* 작업 : 표 */
+.m-table {
+  left: 13px;
+  right: 13px;
+  top: 53px;
+  bottom: 13px;
+  letter-spacing: -0.3px;
+}
+
+.m-row {
+  display: grid;
+  height: 26px;
+  align-items: center;
+  border-top: 0.75px solid #888;
+  white-space: nowrap;
+}
+
+.m-row:first-child {
+  border-top-color: #000;
+}
+
+.m-row span {
+  padding: 0 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 22px;
+}
+
+.m-row span:last-child {
+  text-align: right;
+}
+
+.m-row.go {
+  cursor: pointer;
+}
+
+/* 작업 : 상세 */
+.m-detail {
+  left: 0;
+  right: 0;
+  top: 48.2px;
+  bottom: 13px;
+}
+
+.m-strip {
+  display: flex;
+  gap: 5.5px;
+  height: 493.4px;
+  margin: 0 13px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior: contain auto;
+}
+
+.m-strip > *,
+.m-vert > * {
+  display: block;
+  flex: none;
+  border: 0;
+  outline: 0.5px solid #000;
+  outline-offset: -0.5px;
+  -webkit-user-drag: none;
+}
+
+.m-cap {
+  display: grid;
+  column-gap: 5px;
+  align-items: start;
+  margin: 13.6px 13px 0;
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: -0.1px;
+}
+
+.m-cap p {
+  min-height: 21px;
+}
+
+.m-cap .in {
+  padding-left: 34px;
+}
+
+.m-cap .en {
+  letter-spacing: -0.3px;
+}
+
+.m-cap .desc {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.m-cap .pre {
+  white-space: pre-line;
+}
+
+.m-vert {
+  left: 0;
+  right: 0;
+  top: 47.7px;
+  bottom: 13px;
+}
+
+.m-vert > * {
+  margin-left: 17px;
+}
+
+.m-vert > * + * {
+  margin-top: 5.5px;
+}
+
+/* 나 : 책을 읽습니다 */
+.m-books {
+  left: 13px;
+  right: 13px;
+  bottom: 13px;
+  z-index: 2;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: -0.2px;
+  word-break: keep-all;
+}
+
+.m-books p {
+  padding-left: 12px;
+  text-indent: -12px;
+  cursor: pointer;
+}
+
+.m-books .m-intro {
+  margin-bottom: 18px;
+  padding-left: 0;
+  text-indent: 0;
+  cursor: default;
+}
+
+.m-books p:not(.m-intro)::after {
+  content: " ¶";
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.m-books p.on::after {
+  opacity: 1;
+}
+
+.m-stage .b3-stage {
+  z-index: 0;
+}
+
+/* 나 페이지 : 정적 사이트를 화면 가득 */
+.legacy {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Grid (off) 가 첫 단(54) 안에 들어오게 */
+.m-grid-btn span {
+  font-size: 13px;
+  letter-spacing: -0.6px;
+}
+
+/* 작업 페이지 왼쪽 컬러바 : 화면 바깥에서 안으로 (정적 사이트의 .slidein-l 과 같은 움직임) */
+@keyframes bars-in-left {
+  from {
+    transform: translateX(-14px);
+  }
+}
+
+.bars-in-left {
+  animation: bars-in-left 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
+/* 작업 페이지는 정적 사이트(iframe) 위에 그림 */
+.stage,
+.m-stage {
+  z-index: 1;
+  background: #fff;
+}

@@ -1,0 +1,52 @@
+export type MediaItem = {
+  _key: string;
+  _type: "image" | "videoItem" | "linkEmbed";
+  alt?: string | null;
+  title?: string | null;
+  ratio?: string | null;
+  src?: string | null;
+  width?: number | null;
+  height?: number | null;
+  url?: string | null;
+  file?: string | null;
+};
+
+export type Layout = "single" | "row" | "column";
+export type Slide = { _key: string; layout?: Layout | null; items?: MediaItem[] | null };
+
+export type Work = {
+  _id: string;
+  title?: string | null;
+  summary?: string | null;
+  year?: { _id: string; value: number } | null;
+  types?: ({ _id: string; title: string } | null)[] | null;
+  detailTitle?: string | null;
+  specKo?: string | null;
+  specEn?: string | null;
+  captionKo?: string | null;
+  captionEn?: string | null;
+  media?: MediaItem[] | null;
+  offDefault?: "single" | "row" | null;
+  offSlides?: Slide[] | null;
+};
+
+export type WorkPageData = {
+  years: { _id: string; value: number }[];
+  types: { _id: string; title: string }[];
+  works: Work[];
+};
+
+export type Book = {
+  _id: string;
+  title: string;
+  author: string;
+  translator?: string;
+  publisher: string;
+  year: number;
+  pages: number;
+  width: number;
+  height: number;
+  front?: string;
+  spine?: string;
+  back?: string;
+};

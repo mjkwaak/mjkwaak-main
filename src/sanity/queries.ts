@@ -1,0 +1,30 @@
+import { defineQuery } from "next-sanity";
+
+const media = `{
+  _key, _type, alt, title, ratio,
+  "src": asset->url,
+  "width": asset->metadata.dimensions.width,
+  "height": asset->metadata.dimensions.height,
+  url,
+  "file": file.asset->url
+}`;
+
+export const WORK_PAGE_QUERY = defineQuery(`{
+  "years": *[_type == "year"] | order(orderRank) { _id, value },
+  "types": *[_type == "workType"] | order(orderRank) { _id, title },
+  "works": *[_type == "work" && hidden != true] | order(orderRank) {
+    _id, title, summary,
+    "year": year->{ _id, value },
+    "types": types[]->{ _id, title },
+    detailTitle, specKo, specEn, captionKo, captionEn,
+    "media": media[] ${media},
+    offDefault,
+    "offSlides": offSlides[] { _key, layout, "items": items[] ${media} }
+  }
+}`);
+
+/** 나 Me › 책을 읽습니다 */
+export const BOOKS_QUERY = defineQuery(`*[_type == "book" && hidden != true] | order(orderRank) {
+  _id, title, author, translator, publisher, year, pages, width, height,
+  "front": front.asset->url, "spine": spine.asset->url, "back": back.asset->url
+}`);

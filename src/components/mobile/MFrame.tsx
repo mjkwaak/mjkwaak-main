@@ -1,0 +1,70 @@
+"use client";
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+import type { MStage } from "./useMobile";
+
+const GRAY = ["#231f20", "#414042", "#58595b", "#6d6e71", "#808285", "#939598", "#a7a9ac", "#bcbec0", "#d1d3d4", "#e6e7e8", "#ffffff"];
+const CMYK = ["#fff200", "#ec008c", "#00aeef", "#2e3192", "#00a651", "#ed1c24", "#231f20", "#fff799", "#f49ac2", "#6dcff6", "#939598"];
+
+export type MView = "home" | "work" | "me";
+
+/** 모바일 공통 : 재단선 · 맞춤표 · 컬러바 · 그리드 · 머리글(작업 / 나) */
+export function MFrame({ s, view, grid, children }: { s: MStage; view: MView; grid?: boolean; children?: ReactNode }) {
+  const { width: w, height: h } = s;
+  const cross = (x: number, y: number) => (
+    <g key={`${x}-${y}`}>
+      <path d={`M${x - 5.5} ${y}h11M${x} ${y - 5.5}v11`} />
+      <circle cx={x} cy={y} r="2.9" />
+    </g>
+  );
+  const bar = (colors: string[], style: React.CSSProperties, cls: string) => (
+    <div className={`m-bars ${cls}`} style={style}>
+      {colors.map((c, i) => <i key={i} style={{ background: c }} />)}
+    </div>
+  );
+  return (
+    <main className="m-stage" style={{ width: w, height: h, transform: `scale(${s.k})` }}>
+      <svg className="m-marks" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+        <g fill="none" stroke="#000" strokeWidth=".5">
+          <path d={`M12.6 0v12.6H0M${w - 12.6} 0v12.6H${w}M12.6 ${h}v-12.6H0M${w - 12.6} ${h}v-12.6H${w}`} />
+          {[cross(w / 2, 5.2), cross(w / 2, h - 5.9), cross(5.1, h / 2), cross(w - 5.5, h / 2)]}
+        </g>
+      </svg>
+      {view === "home" && (
+        <>
+          {bar(GRAY, { left: 50 + s.e * 0.133 }, "top")}
+          {bar(CMYK, { left: 230 + s.e * 0.613 }, "top")}
+        </>
+      )}
+      {view !== "home" && (
+        <>
+          {bar(GRAY, { top: 34, [view === "work" ? "left" : "right"]: 0 }, "side")}
+          {bar(CMYK, { bottom: 33, [view === "work" ? "left" : "right"]: 0 }, "side")}
+        </>
+      )}
+      {grid && (
+        <svg className="m-grid" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => {
+            const x = 13 + Math.floor(i / 2) * (59 + s.g) + (i % 2 ? 54 + s.g : 0);
+            return <line key={i} className={i === 0 || i === 11 ? "mg" : ""} x1={x} x2={x} y1={13} y2={h - 13} />;
+          })}
+          {[13, h - 12.5].map((y) => <line key={y} className="mg" x1={13} x2={w - 12.5} y1={y} y2={y} />)}
+        </svg>
+      )}
+
+      <Link href={view === "work" ? "/" : "/work"} className={`m-head m-work${view === "work" ? " on" : ""}`}>
+        작업
+        <br />
+        Work<i className="m-sym dd" aria-hidden="true" />
+      </Link>
+      <Link href={view === "me" ? "/" : "/me"} className={`m-head m-me${view === "me" ? " on" : ""}`}>
+        나
+        <br />
+        <i className="m-sym dd" aria-hidden="true" />Me
+      </Link>
+      {children}
+    </main>
+  );
+}
