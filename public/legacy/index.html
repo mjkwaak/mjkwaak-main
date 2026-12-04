@@ -1849,9 +1849,10 @@
   #mBar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #mBall { position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: center / 100% 100% no-repeat; display: none; }
   #mScore { position: absolute; left: 0; right: 0; bottom: 13px; text-align: center; line-height: 20px; }
-  #mB3 .b3 { position: absolute; transform-style: preserve-3d; animation: mb3In .5s ease; }
+  #mB3 .b3 { position: absolute; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; will-change: transform; }
+  #mB3.in { animation: mb3In .5s ease; }   /* 나타나는 효과는 바깥 틀에 : 3D 본체에 걸면 아이폰에서 효과 동안 평면으로 그려져 책등이 늦게 보임 */
   @keyframes mb3In { from { opacity: 0; } }
-  #mB3 .f { position: absolute; overflow: hidden; backface-visibility: hidden; background: #000 center / 100% 100% no-repeat; color: #fff; }
+  #mB3 .f { position: absolute; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #000 center / 100% 100% no-repeat; color: #fff; }
   #mB3 .f.blank { background-color: #fff; color: #000; box-shadow: inset 0 0 0 .5px #000; }
   #mB3 .f .tt { position: absolute; inset: 6px; font-size: 10px; line-height: 1.2; word-break: keep-all; }
   #mB3 .f.sp { display: flex; justify-content: center; }
@@ -2166,7 +2167,7 @@
   function openBookM(b) {
     // 인디자인 7p : 책 높이 = 화면 높이의 47%, 폭은 화면 안
     const K = Math.min(stage.offsetHeight * 0.47 / b.height, stage.offsetWidth * 0.7 / b.width), W = b.width * K, H = b.height * K, D = thick(b.pages) * K;
-    mB3.textContent = ''; mB3.hidden = false; stage.classList.add('bookdrag');
+    mB3.textContent = ''; mB3.hidden = false; stage.classList.add('bookdrag'); mB3.classList.remove('in'); void mB3.offsetWidth; mB3.classList.add('in');
     const box = el('div', 'b3', mB3); bk.el = box;
     const img = u => u ? `url("${bImg(u)}")` : 'none';
     const face = (cls, w, h, t, bg) => { const f = el('div', 'f ' + cls, box); f.style.cssText = `width:${w}px;height:${h}px;margin-left:${-w / 2}px;margin-top:${-h / 2}px;transform:${t};background-image:${bg || 'none'}`; return f; };
