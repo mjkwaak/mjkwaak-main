@@ -1835,13 +1835,13 @@
   .flow.favs { top: 426px; }
   .flow .fav { padding-left: 24px; text-indent: -12px; }
 
-  /* 책을 읽습니다 : Grid 아래로 목록(스크롤), 위쪽 빈 곳에 3D 책 (좌우로만 회전) */
-  #mBooks { left: 13px; right: 13px; top: calc(var(--mid) + 13px); bottom: 13px; overflow-x: hidden; overflow-y: auto; z-index: 2; font-size: 12px; line-height: 18px; letter-spacing: -.2px; word-break: keep-all; }
-  #mBooks p { padding-left: 12px; text-indent: -12px; cursor: pointer; }
-  #mBooks p.intro { margin-bottom: 18px; padding-left: 0; text-indent: 0; cursor: default; }
+  /* 책을 읽습니다 (인디자인 7p) : 소개(밑선 356.5) · 목록(둘째 단, 첫 밑선 445, 행간 21). 목록은 위로 스크롤, 끝에서 멈춤. 3D 책은 화면 정중앙, 글 뒤 */
+  #mBooks { left: 13px; right: 13px; top: 13px; bottom: 13px; padding-top: calc(var(--mid) - 78px); box-sizing: border-box; overflow-x: hidden; overflow-y: auto; z-index: 2; font-size: 14px; line-height: 21px; letter-spacing: -.1px; word-break: keep-all; }
+  #mBooks p { margin-left: calc(59px + var(--g)); cursor: pointer; }
+  #mBooks p.intro { margin: 0 0 46.5px; cursor: default; }
   #mBooks p:not(.intro)::after { content: " ¶"; opacity: 0; transition: opacity .2s ease; }
   #mBooks p.on::after { opacity: 1; }
-  #mB3 { position: absolute; left: 50%; width: 0; height: 0; z-index: 1; perspective: 1400px; pointer-events: none; }
+  #mB3 { position: absolute; left: 50%; top: var(--mid); width: 0; height: 0; z-index: 1; perspective: 1400px; pointer-events: none; }
   #mB3 .b3 { position: absolute; transform-style: preserve-3d; animation: mb3In .5s ease; }
   @keyframes mb3In { from { opacity: 0; } }
   #mB3 .f { position: absolute; overflow: hidden; backface-visibility: hidden; background: #000 center / 100% 100% no-repeat; color: #fff; }
@@ -1957,8 +1957,8 @@
       <div id="about" hidden></div>
       <div id="film" hidden></div>
       <div id="photo" hidden></div>
-      <div id="mB3" hidden></div>
     </div>
+    <div id="mB3" hidden></div>
     <div class="scr" id="mBooks" hidden></div>
     <div class="scr" id="phScroll" hidden></div>
   </section>
@@ -2106,11 +2106,9 @@
   const paintB = () => { if (bk.el) bk.el.style.transform = `rotateY(${bk.ry}deg)`; };
   function closeBook() { mB3.hidden = true; mB3.textContent = ''; bk.el = null; cancelAnimationFrame(bk.raf); mBooks.querySelectorAll('p').forEach(p => p.classList.remove('on')); stage.classList.remove('bookdrag'); }
   function openBookM(b) {
-    // 메뉴 아래(215)와 Grid 위(가운데 - 13) 사이 빈 곳에 맞는 크기
-    const mid = stage.offsetHeight / 2, room = Math.max(60, mid - 13 - 215 - 16);
-    const K = Math.min(0.62, room / b.height), W = b.width * K, H = b.height * K, D = thick(b.pages) * K;
+    // 인디자인 7p : 책 높이 = 화면 높이의 47%, 폭은 화면 안
+    const K = Math.min(stage.offsetHeight * 0.47 / b.height, stage.offsetWidth * 0.7 / b.width), W = b.width * K, H = b.height * K, D = thick(b.pages) * K;
     mB3.textContent = ''; mB3.hidden = false; stage.classList.add('bookdrag');
-    mB3.style.top = (215 + mid - 13) / 2 + 'px';
     const box = el('div', 'b3', mB3); bk.el = box;
     const img = u => u ? `url("${u}?w=900&fit=max&auto=format")` : 'none';
     const face = (cls, w, h, t, bg) => { const f = el('div', 'f ' + cls, box); f.style.cssText = `width:${w}px;height:${h}px;margin-left:${-w / 2}px;margin-top:${-h / 2}px;transform:${t};background-image:${bg || 'none'}`; return f; };
@@ -2130,12 +2128,12 @@
     if (!on) return;
     if (!bookData) { try { bookData = await (await fetch('/api/books')).json(); } catch { bookData = []; } }
     mBooks.textContent = '';
-    el('p', 'intro', mBooks, '소장 중인 책입니다. 교환 독서는 언제나 환영합니다.');
-    bookData.forEach(b => { const p = el('p', '', mBooks, bLine(b)); p.addEventListener('click', () => { const on = p.classList.contains('on'); closeBook(); if (!on) { p.classList.add('on'); openBookM(b); } }); });
+    const intro = el('p', 'intro', mBooks, '소장 중인 책입니다.'); el('br', '', intro); intro.append('교환 독서는 언제나 환영합니다.');
+    bookData.forEach(b => { const p = el('p', '', mBooks, `${b.author}, 『${b.title}』,`); el('br', '', p); p.append([b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.'); p.addEventListener('click', () => { const on = p.classList.contains('on'); closeBook(); if (!on) { p.classList.add('on'); openBookM(b); } }); });
     mBooks.scrollTop = 0;
   }
   /* 손가락·마우스로 좌우 드래그 = 회전 (위아래는 고정). 목록·버튼 위에서는 회전하지 않음 */
-  stage.addEventListener('pointerdown', e => { if (!bk.el || e.target.closest('.btn, #mBooks')) return; cancelAnimationFrame(bk.raf); bk.drag = true; bk.px = e.clientX; bk.vx = 0; });
+  stage.addEventListener('pointerdown', e => { if (!bk.el || e.target.closest('.btn, #mBooks p')) return; cancelAnimationFrame(bk.raf); bk.drag = true; bk.px = e.clientX; bk.vx = 0; });
   addEventListener('pointermove', e => { if (!bk.drag) return; const k = stage.getBoundingClientRect().width / stage.offsetWidth; const dx = (e.clientX - bk.px) / k; bk.px = e.clientX; bk.vx = dx * 0.6; bk.ry += bk.vx; paintB(); });
   ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { if (!bk.drag) return; bk.drag = false;
     (function coast() { if (bk.drag) return; bk.ry += bk.vx; bk.vx *= .94; paintB(); if (Math.abs(bk.vx) > .05) bk.raf = requestAnimationFrame(coast); })(); }));
