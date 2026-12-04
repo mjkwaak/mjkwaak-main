@@ -2157,6 +2157,9 @@
   const mBooks = $('mBooks'), mB3 = $('mB3');
   let bookData = null, bk = { ry: 28, vx: 0, drag: false, px: 0, raf: 0, el: null };
   const thick = p => (p || 0) / 2 * 0.15 + 2;
+  /* 표지·책등 이미지 : 폭이 아니라 화면에 뜨는 높이(화면의 47%) x 기기 배율로 요청. 폭 900 으로 받던 책등은 아주 길쭉한 큰 이미지가 와서 느렸음 */
+  const bImg = u => `${u}?h=${Math.min(1600, Math.ceil(stage.offsetHeight * 0.47 * (stage.getBoundingClientRect().height / stage.offsetHeight) * (devicePixelRatio || 2)))}&fit=max&auto=format`;
+  const bPre = new Set(), preB = b => [b.front, b.spine, b.back].forEach(u => { if (u && !bPre.has(u)) { bPre.add(u); new Image().src = bImg(u); } });
   const bLine = b => [b.author, `『${b.title}』`, b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.';
   const paintB = () => { if (bk.el) bk.el.style.transform = `rotateY(${bk.ry}deg)`; };
   function closeBook() { mB3.hidden = true; mB3.textContent = ''; bk.el = null; cancelAnimationFrame(bk.raf); mBooks.querySelectorAll('p').forEach(p => p.classList.remove('on')); stage.classList.remove('bookdrag'); }
@@ -2165,7 +2168,7 @@
     const K = Math.min(stage.offsetHeight * 0.47 / b.height, stage.offsetWidth * 0.7 / b.width), W = b.width * K, H = b.height * K, D = thick(b.pages) * K;
     mB3.textContent = ''; mB3.hidden = false; stage.classList.add('bookdrag');
     const box = el('div', 'b3', mB3); bk.el = box;
-    const img = u => u ? `url("${u}?w=900&fit=max&auto=format")` : 'none';
+    const img = u => u ? `url("${bImg(u)}")` : 'none';
     const face = (cls, w, h, t, bg) => { const f = el('div', 'f ' + cls, box); f.style.cssText = `width:${w}px;height:${h}px;margin-left:${-w / 2}px;margin-top:${-h / 2}px;transform:${t};background-image:${bg || 'none'}`; return f; };
     const fr = face(b.front ? '' : 'blank', W, H, `translateZ(${D / 2}px)`, img(b.front)); if (!b.front) el('span', 'tt', fr, b.title);
     face(b.back ? '' : 'blank', W, H, `rotateY(180deg) translateZ(${D / 2}px)`, img(b.back));
@@ -2186,6 +2189,8 @@
     const intro = el('p', 'intro', mBooks, '소장 중인 책입니다.'); el('br', '', intro); intro.append('교환 독서는 언제나 환영합니다.');
     bookData.forEach(b => { const p = el('p', '', mBooks, `${b.author}, 『${b.title}』,`); el('br', '', p); p.append([b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.'); p.addEventListener('click', () => { if (bk.moved) { bk.moved = false; return; } const on = p.classList.contains('on'); closeBook(); if (!on) { p.classList.add('on'); openBookM(b); } }); });
     mBooks.scrollTop = 0;
+    // 목록이 뜨면 책등·표지를 미리 받아 둠 (누르는 순간 바로 보이게)
+    setTimeout(() => bookData.forEach(preB), 300);
   }
   /* 손가락·마우스로 좌우 드래그 = 회전 (위아래는 고정). 목록·버튼 위에서는 회전하지 않음 */
   /* 손가락을 처음 6px 움직인 방향으로 판단 : 가로 = 책 회전, 세로 = 목록 스크롤(브라우저 기본), 거의 안 움직이면 = 누르기 */
