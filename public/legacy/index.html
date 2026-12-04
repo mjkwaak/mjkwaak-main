@@ -8,6 +8,8 @@
   /* fe 의 /me 로 바로 열릴 때 : 홈 화면의 위쪽 컬러바가 먼저 보였다가 오른쪽으로 옮겨 가지 않게, 처음부터 나 화면의 컬러바로 그림 */
   if (window.top !== window && new URLSearchParams(location.search).get('view') === 'me') document.documentElement.classList.add('boot-me');
 </script>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="preconnect" href="https://p.typekit.net" crossorigin>
 <script>
   (function(d) {
     var config = {
