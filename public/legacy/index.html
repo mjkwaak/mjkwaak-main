@@ -1837,7 +1837,7 @@
   .flow .fav { padding-left: 24px; text-indent: -12px; }
 
   /* 책을 읽습니다 (인디자인 7p) : 소개(밑선 356.5) · 목록(둘째 단, 첫 밑선 445, 행간 21). 목록은 위로 스크롤, 끝에서 멈춤. 3D 책은 화면 정중앙, 글 뒤 */
-  #mBooks { left: 13px; right: 13px; top: 13px; bottom: 13px; padding-top: calc(var(--mid) - 78px); box-sizing: border-box; overflow-x: hidden; overflow-y: auto; z-index: 2; font-size: 14px; line-height: 21px; letter-spacing: -.1px; word-break: keep-all; }
+  #mBooks { left: 13px; right: 13px; top: 13px; bottom: 13px; padding-top: calc(var(--mid) - 78px); box-sizing: border-box; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; z-index: 2; font-size: 14px; line-height: 21px; letter-spacing: -.1px; word-break: keep-all; }
   #mBooks p { margin-left: calc(59px + var(--g)); cursor: pointer; }
   #mBooks p.intro { margin: 0 0 46.5px; cursor: default; }
   #mBooks p:not(.intro)::after { content: " ¶"; opacity: 0; transition: opacity .2s ease; }
@@ -2184,13 +2184,16 @@
     if (!bookData) { try { bookData = await (await fetch('/api/books')).json(); } catch { bookData = []; } }
     mBooks.textContent = '';
     const intro = el('p', 'intro', mBooks, '소장 중인 책입니다.'); el('br', '', intro); intro.append('교환 독서는 언제나 환영합니다.');
-    bookData.forEach(b => { const p = el('p', '', mBooks, `${b.author}, 『${b.title}』,`); el('br', '', p); p.append([b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.'); p.addEventListener('click', () => { const on = p.classList.contains('on'); closeBook(); if (!on) { p.classList.add('on'); openBookM(b); } }); });
+    bookData.forEach(b => { const p = el('p', '', mBooks, `${b.author}, 『${b.title}』,`); el('br', '', p); p.append([b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.'); p.addEventListener('click', () => { if (bk.moved) { bk.moved = false; return; } const on = p.classList.contains('on'); closeBook(); if (!on) { p.classList.add('on'); openBookM(b); } }); });
     mBooks.scrollTop = 0;
   }
   /* 손가락·마우스로 좌우 드래그 = 회전 (위아래는 고정). 목록·버튼 위에서는 회전하지 않음 */
-  stage.addEventListener('pointerdown', e => { if (!bk.el || e.target.closest('.btn, #mBooks p')) return; cancelAnimationFrame(bk.raf); bk.drag = true; bk.px = e.clientX; bk.vx = 0; });
-  addEventListener('pointermove', e => { if (!bk.drag) return; const k = stage.getBoundingClientRect().width / stage.offsetWidth; const dx = (e.clientX - bk.px) / k; bk.px = e.clientX; bk.vx = dx * 0.6; bk.ry += bk.vx; paintB(); });
-  ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { if (!bk.drag) return; bk.drag = false;
+  /* 손가락을 처음 6px 움직인 방향으로 판단 : 가로 = 책 회전, 세로 = 목록 스크롤(브라우저 기본), 거의 안 움직이면 = 누르기 */
+  stage.addEventListener('pointerdown', e => { if (!bk.el || e.target.closest('.btn')) return; bk.sx = e.clientX; bk.sy = e.clientY; bk.px = e.clientX; bk.pend = true; bk.moved = false; });
+  addEventListener('pointermove', e => {
+    if (bk.pend) { const dx = Math.abs(e.clientX - bk.sx), dy = Math.abs(e.clientY - bk.sy); if (dx < 6 && dy < 6) return; bk.pend = false; if (dx <= dy) return; cancelAnimationFrame(bk.raf); bk.drag = true; bk.moved = true; bk.vx = 0; }
+    if (!bk.drag) return; const k = stage.getBoundingClientRect().width / stage.offsetWidth; const dx = (e.clientX - bk.px) / k; bk.px = e.clientX; bk.vx = dx * 0.6; bk.ry += bk.vx; paintB(); });
+  ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { bk.pend = false; if (!bk.drag) return; bk.drag = false;
     (function coast() { if (bk.drag) return; bk.ry += bk.vx; bk.vx *= .94; paintB(); if (Math.abs(bk.vx) > .05) bk.raf = requestAnimationFrame(coast); })(); }));
 
   /* ───── 그림 : 연필(색 고르기) · 지우개. 도구를 고른 뒤 손가락으로 그림. 다른 화면으로 가면 지워짐 ───── */
