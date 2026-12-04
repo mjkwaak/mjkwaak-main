@@ -1906,7 +1906,7 @@
 
   /* Grid / Captions : 사진·표 위에 놓일 때는 옅은 바탕 */
   .tool { left: 13px; z-index: 4; }
-  #gridBtn > span { font-size: 13px; letter-spacing: -.6px; }      /* Grid (off ) 가 첫 단(54) 안에 들어오게 */
+  #gridBtn > span { font-size: 13px; letter-spacing: -.6px; }      /* Grid (off ) 가 첫 단(54) 안에 들어오게 */
   .tool span { position: relative; }
   .tool.t { height: 26px; }
   .tool.t::before { height: 18px; }          /* 글자를 누르는 칸(높이 26)의 가운데에 둠 : 두 버튼의 칸이 겹치지 않아 잘못 눌리지 않음 */
@@ -1990,7 +1990,7 @@
 
   <!-- Grid · Captions -->
   <div class="fg" style="z-index:4">
-    <span class="t btn tool" id="gridBtn" role="button" hidden><span>Grid (off )</span></span>
+    <span class="t btn tool" id="gridBtn" role="button" hidden><span>Grid (off )</span></span>
     <span class="t btn tool" id="capBtn" role="button" style="top:var(--mid)" hidden><span>Captions (on)</span></span>
   </div>
 </div>
@@ -2309,13 +2309,13 @@ ASCII effect|Motion|2025|After Effects 튜토리얼
   }
   $('me').addEventListener('click', () => go('me'));
   $('work').addEventListener('click', () => go('work'));
-  $('gridBtn').addEventListener('click', () => { const on = body.classList.toggle('grid'); $('gridBtn').firstElementChild.textContent = on ? 'Grid (on)' : 'Grid (off )'; });
+  $('gridBtn').addEventListener('click', () => { const on = body.classList.toggle('grid'); $('gridBtn').firstElementChild.textContent = on ? 'Grid (on)' : 'Grid (off )'; });
 
   addEventListener('resize', fit); fit(); render();
 
   /* ───── 창 크기가 바뀌어 컴퓨터 ↔ 모바일 화면이 전환될 때, 보고 있던 페이지를 이어서 보여 줌 ───── */
   const D = s => document.querySelector(s), ME = MENU.map(m => m[0]);
-  const gridText = () => $('gridBtn').firstElementChild.textContent = body.classList.contains('grid') ? 'Grid (on)' : 'Grid (off )';
+  const gridText = () => $('gridBtn').firstElementChild.textContent = body.classList.contains('grid') ? 'Grid (on)' : 'Grid (off )';
   function fromDesktop() {
     const b = document.body, v = b.dataset.view;
     const me = ME.find(k => D(`#list .btn.on[data-${k}]`)) || '';
