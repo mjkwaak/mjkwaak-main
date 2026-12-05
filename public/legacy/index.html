@@ -1742,7 +1742,7 @@
   ];
   const root = document.getElementById('photo');
   const el = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent.appendChild(e); return e; };
-  const line = (parent, text, base, cls = '') => { const e = el('span', 'ph-ln ' + cls, parent, text); if (base !== undefined) e.style.top = base - 16 + 'px'; return e; };
+  const line = (parent, text, base, cls = '') => { const e = el('span', 'ph-ln ' + cls, parent, text); if (base !== undefined) e.style.top = base - 16 + 'px'; if (text === 'Canon autoboy') e.style.letterSpacing = '-.45px'; return e; };   // Canon autoboy : y 가 단 안에 들어오게 자간만 살짝
 
   const items = [];
   COLS.forEach(c => {
@@ -2235,7 +2235,7 @@
     const b = el('div', 'cam', photo); b.setAttribute('role', 'button');
     b.style.cssText = `left:calc(${x + 6}px + var(--g) * ${x > 100 ? 3 : 1});top:${base[0] - 14}px`;
     el('span', 't sym', b);
-    lines.forEach((t, i) => { el('span', 't', b, t).style.height = (i < lines.length - 1 ? base[i + 1] - base[i] : 21) + 'px'; });
+    lines.forEach((t, i) => { const e = el('span', 't', b, t); e.style.height = (i < lines.length - 1 ? base[i + 1] - base[i] : 21) + 'px'; if (t === 'Canon autoboy') e.style.letterSpacing = '-.26px'; });   // Canon autoboy : 4단 시작선 앞에서 끝나게
     b.addEventListener('click', () => selectCam(camSel === key ? '' : key));
     return [key, b];
   });
