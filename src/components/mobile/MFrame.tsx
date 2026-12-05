@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 
 import type { MStage } from "./useMobile";
 
@@ -13,6 +13,13 @@ export type MView = "home" | "work" | "me";
 /** 모바일 공통 : 재단선 · 맞춤표 · 컬러바 · 그리드 · 머리글(작업 / 나) */
 export function MFrame({ s, view, grid, children }: { s: MStage; view: MView; grid?: boolean; children?: ReactNode }) {
   const { width: w, height: h } = s;
+  // 메인에서 작업으로 올 때 : 메인의 위쪽 컬러바가 위로 빠지고 왼쪽 컬러바가 들어옴 (정적 사이트 모바일과 같은 움직임)
+  const [fromHome] = useState(() => {
+    const t = window as Window & { __fromHome?: boolean };
+    const v = view === "work" && !!t.__fromHome;
+    if (view === "work") t.__fromHome = false;
+    return v;
+  });
   const cross = (x: number, y: number) => (
     <g key={`${x}-${y}`}>
       <path d={`M${x - 5.5} ${y}h11M${x} ${y - 5.5}v11`} />
@@ -41,8 +48,10 @@ export function MFrame({ s, view, grid, children }: { s: MStage; view: MView; gr
       )}
       {view !== "home" && (
         <>
-          {bar(GRAY, { top: 34, [view === "work" ? "left" : "right"]: 0 }, "side")}
-          {bar(CMYK, { bottom: 33, [view === "work" ? "left" : "right"]: 0 }, "side")}
+          {fromHome && bar(GRAY, { left: 50 + s.e * 0.133 }, "top m-out-up")}
+          {fromHome && bar(CMYK, { left: 230 + s.e * 0.613 }, "top m-out-up")}
+          {bar(GRAY, { top: 34, [view === "work" ? "left" : "right"]: 0 }, `side${view === "work" ? " m-in-left" : ""}`)}
+          {bar(CMYK, { bottom: 33, [view === "work" ? "left" : "right"]: 0 }, `side${view === "work" ? " m-in-left" : ""}`)}
         </>
       )}
       {grid && (

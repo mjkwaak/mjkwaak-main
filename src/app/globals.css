@@ -938,3 +938,25 @@ body.grabbing * {
 html.wf-loading:not(.wf-active) body {
   visibility: hidden;
 }
+
+/* 모바일 작업 진입 : 위쪽 컬러바는 위로 빠지고(9px), 왼쪽 컬러바는 밖에서 안으로(6px) */
+@keyframes m-out-up {
+  99.9% {
+    transform: translateY(-9px);
+  }
+  to {
+    transform: translateY(-9px);
+    visibility: hidden;
+  }
+}
+.m-out-up {
+  animation: m-out-up 0.7s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+@keyframes m-in-left {
+  from {
+    transform: translateX(-6px);
+  }
+}
+.m-in-left {
+  animation: m-in-left 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
