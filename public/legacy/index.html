@@ -2155,11 +2155,11 @@
   }
   function fitL() {
     const g = parseFloat(stage.style.getPropertyValue('--g')) || 0;
-    shadow.querySelectorAll('.fitL').forEach(e => {
-      e.style.fontSize = '';
-      const end = 185 + 3 * g, w = e.offsetWidth, room = end - e.offsetLeft - .2;   // 3단 끝선(4단 앞 두 줄 중 왼쪽 줄)을 넘을 때만
-      if (w > room) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * room / w) + 'px';   // 자간 대신 글자 크기를 같이 줄임
-    });
+    const all = [...$('about').querySelectorAll('.t')]; all.forEach(e => e.style.fontSize = '');
+    if (!$('about').offsetParent && $('about').hidden) return;
+    let r = 1;   // 그래픽 디자인 인턴이 3단 끝선(4단 앞 두 줄 중 왼쪽 줄)을 넘는 만큼, 곽민주입니다 글 전체를 같은 비율로 줄임 (PC 처럼)
+    shadow.querySelectorAll('.fitL').forEach(e => { const w = e.offsetWidth, room = 185 + 3 * g - e.offsetLeft - .2; if (w > room) r = Math.min(r, room / w); });
+    if (r < 1) { const fs = parseFloat(getComputedStyle(all[0]).fontSize) * r; all.forEach(e => e.style.fontSize = fs + 'px'); }
   }
   document.fonts && (document.fonts.ready.then(() => { fitL(); fitMenu(); }), document.fonts.addEventListener("loadingdone", () => { fitL(); fitMenu(); })); [400, 1200, 3200].forEach(t => setTimeout(() => { fitL(); fitMenu(); }, t));   /* 웹폰트가 늦게 적용돼도 다시 맞춤 */
   function drawMarks(w, h) {
