@@ -225,6 +225,7 @@
   #list { position: absolute; left: calc(1599px - var(--gc, 0px)); top: 23px; width: 143px; height: 271px; display: flex; flex-direction: column; align-items: flex-end;
            font-size: 18px; line-height: 30.28px; letter-spacing: -.8px; white-space: nowrap; pointer-events: auto; }
   #list .btn { position: relative; color: #000; transition: color .35s ease; }
+  #list .btn[data-chance], #list .btn[data-balance] { font-size: 17px; }   /* 이 두 줄만 17px (행간은 그대로) */
   #list .btn::before { content: "†"; position: absolute; right: 100%; top: 2px; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-weight: 400; letter-spacing: -1px; text-indent: 0; letter-spacing: 0; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
   #list .btn:hover::before, #list .btn.on::before { opacity: 1; }
   #list.has-sel .btn:not(.on) { color: #8c8c8c; }     /* 인디자인 3p : 선택 안 된 항목은 검정 45% */
@@ -577,7 +578,7 @@
     </div>
   <div class="vb m"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M-2 540.5H24M11.5 527V553"/><circle cx="11.5" cy="540.5" r="7"/></g></svg></div><div class="vb m"><div id="photo"></div><div class="mus" id="musKeys"><p>지정된 키를 눌러<br>연주하세요.</p><p>Space</p><p>Shift</p><p>W</p><p>Enter</p><p>⇧ ⇨ ⇩ ⇦</p></div><div class="mus" id="musType"></div></div><!-- 사진 목록 : Grid 와 같이 늘 화면 세로 중앙을 따라감 --><div class="vb m"><!-- 소개 글 · 작업 Grid 도 같이 -->
   <div class="ab" id="abIntro"><p>곽민주입니다.</p><p>그래픽 · 편집 디자인을 합니다.</p><p>디지털 작업과 수작업, 동적 매체와 정적 매체 가리지 않고 열린 태도로 임합니다.</p></div>
-  <div class="ab" id="abContact"><p class="h">Contact</p><p>Email</p><p class="t16 ind">dicexotice</p><p class="t16 ind">@gmail.com</p><p></p><p>Instagram</p><p class="ind">@dicexotice</p><p class="ind">@mjkwaak</p><p></p><p>Blog</p><p class="ind">@xotjrxo</p><p></p><p>Apple Music</p><p class="md ind">@xotjrcop</p><p></p><p>Watcha Pedia</p><p class="ind">min</p></div>
+  <div class="ab" id="abContact"><p class="h">Contact</p><p>Email</p><p class="t16 ind">dicexotice</p><p class="t16 ind">@gmail.com</p><p></p><p>Instagram</p><p class="ind">@dicexotice</p><p class="ind">@mjkwaak</p><p></p><p>Blog</p><p class="ind">@xotjrxo</p><p></p><p>Apple Music</p><p class="ind">@xotjrcop</p><p></p><p>Watcha Pedia</p><p class="ind">min</p></div>
   <div class="ab" id="abWork"><p class="h">Work Experience</p><p>2026</p><p class="ind">일상의실천</p><p class="ind">그래픽 디자인 인턴</p><p class="ind">(2026.10~)</p><p class="ind">슈퍼샐러드스터프</p><p class="ind">그래픽 디자인 인턴</p><p class="ind">(2026.05~07)</p></div>
     <div class="wonly" id="wWrapM"><div id="capBtn" role="button"><span>Captions (on)</span></div><div id="gridBtnW" role="button"><span>Grid (off<i class="sp"> </i>)</span></div></div></div>
   <div class="vb b">
@@ -2154,7 +2155,7 @@
     .forEach((s, i) => T($('about'), 13, 297 + i * 20, s));
   const column = (parent, x, rows) => rows.forEach(([base, text, ind, md]) => T(parent, x + (ind ? 22.7 : 0), base, text, `letter-spacing:-.1px;${md ? 'font-weight:500' : ''}`));
   column($('about'), 72, [[428.5, 'Work Experience', 0, 1], [461.8, '2026'], [480.8, '일상의실천', 1], [499.8, '그래픽 디자인 인턴', 1], [518.8, '(2026.10~)', 1], [556.8, '슈퍼샐러드스터프', 1], [575.8, '그래픽 디자인 인턴', 1], [594.8, '(2026.05~07)', 1]]);
-  column($('about'), 249, [[428.5, 'Contact', 0, 1], [461.8, 'Email'], [478.4, 'dicexotice', 1], [495, '@gmail.com', 1], [528.2, 'Instagram'], [544.9, '@dicexotice', 1], [561.5, '@mjkwaak', 1], [594.8, 'Blog'], [611.4, '@xotjrxo', 1], [644.6, 'Apple Music'], [661.2, '@xotjrcop', 1, 1], [694.5, 'Watcha Pedia'], [711.1, 'min', 1]]);
+  column($('about'), 249, [[428.5, 'Contact', 0, 1], [461.8, 'Email'], [478.4, 'dicexotice', 1], [495, '@gmail.com', 1], [528.2, 'Instagram'], [544.9, '@dicexotice', 1], [561.5, '@mjkwaak', 1], [594.8, 'Blog'], [611.4, '@xotjrxo', 1], [644.6, 'Apple Music'], [661.2, '@xotjrcop', 1], [694.5, 'Watcha Pedia'], [711.1, 'min', 1]]);
 
 
   /* 곽민주입니다 연락처 링크 (PC #abContact · 모바일 #about 둘 다) */
