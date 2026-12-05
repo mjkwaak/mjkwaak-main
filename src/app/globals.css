@@ -771,7 +771,9 @@ body.grabbing * {
 .m-strip {
   display: flex;
   gap: 5.5px;
-  height: 493.4px;
+  height: 494.4px; /* 사진 493.4 + 아래 1px : 휴대폰 배율에서 사진 밑 테두리가 잘리지 않게 */
+  padding-bottom: 1px;
+  box-sizing: border-box;
   margin: 0 13px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -797,7 +799,7 @@ body.grabbing * {
   display: grid;
   column-gap: 5px;
   align-items: start;
-  margin: 13.6px 13px 0;
+  margin: 12.6px 13px 0; /* 위 줄의 1px 만큼 줄여 캡션 위치는 그대로 */
   font-size: 14px;
   line-height: 21px;
   letter-spacing: -0.1px;
@@ -813,6 +815,10 @@ body.grabbing * {
 
 .m-cap .en {
   letter-spacing: -0.3px;
+  line-height: 19px; /* 영문은 국문(21)보다 살짝 좁게 */
+}
+.m-cap .en p {
+  min-height: 19px;
 }
 
 .m-cap .desc {

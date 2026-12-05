@@ -47,7 +47,8 @@ export function MFrame({ s, view, grid, children }: { s: MStage; view: MView; gr
       {grid && (
         <svg className="m-grid" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
           {Array.from({ length: 12 }, (_, i) => {
-            const x = 13 + Math.floor(i / 2) * (59 + s.g) + (i % 2 ? 54 + s.g : 0);
+            // 선(0.5) 이 단 안쪽 가장자리에 오게 : 이미지 테두리(안쪽 0.5)와 겹침
+            const x = 13 + Math.floor(i / 2) * (59 + s.g) + (i % 2 ? 54 + s.g - 0.25 : 0.25);
             return <line key={i} className={i === 0 || i === 11 ? "mg" : ""} x1={x} x2={x} y1={13} y2={h - 13} />;
           })}
           {[13, h - 12.5].map((y) => <line key={y} className="mg" x1={13} x2={w - 12.5} y1={y} y2={y} />)}
