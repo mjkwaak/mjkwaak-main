@@ -490,6 +490,9 @@
   body.noanim *, body.noanim *::before, body.noanim *::after { transition: none !important; }
   /* 나 화면으로 바로 들어올 때(처음 열기 · 작업에서 오기) : 위쪽 컬러바는 보이지 않게, 오른쪽 컬러바만 바깥에서 안으로 들어옴 */
   html.boot-me .homeonly { visibility: hidden !important; transition: none !important; }
+  /* 나 페이지 안에서 섹션 이동(소개·음악·사진·책 등) 시 서서히 바뀌지 않고 바로 전환 */
+  .ab, .mus, .seq, #photo, #photo.show, #books, #books.show, #slot, #slot.show { transition: none !important; }
+
 </style>
 </head>
 <body data-view="home">
