@@ -53,15 +53,17 @@ export function videoEmbed(url: string) {
   return null;
 }
 
-/** 캡션 끔 화면 목록 : 직접 만든 목록이 없으면 이미지 순서대로 기본 배치 */
+/** 캡션 끔 화면 목록 : 직접 만든 화면 먼저, 그다음 나머지 기본 이미지를 순서대로 */
 export function slidesOf(work: Work): { key: string; layout: Layout; items: MediaItem[] }[] {
   const custom = (work.offSlides || [])
     .map((s: Slide) => ({ key: s._key, layout: s.layout || "single", items: (s.items || []).filter(usable) }))
     .filter((s) => s.items.length);
-  if (custom.length) return custom;
-  const list = (work.media || []).filter(usable);
+  // 직접 만든 화면에 없는 기본 이미지 · 영상은 그 뒤에 이어서 자동 배치 (기본 칸에 새로 넣으면 캡션 끔에도 바로 나옴)
+  const id = (m: MediaItem) => m.src || m.url || m.file || m._key;
+  const used = new Set(custom.flatMap((c) => c.items.map(id)));
+  const list = (work.media || []).filter(usable).filter((m) => !used.has(id(m)));
   const size = work.offDefault === "row" ? 2 : 1;
-  const out: { key: string; layout: Layout; items: MediaItem[] }[] = [];
+  const out: { key: string; layout: Layout; items: MediaItem[] }[] = [...custom];
   for (let i = 0; i < list.length; i += size) {
     const items = list.slice(i, i + size);
     out.push({ key: items[0]._key, layout: items.length > 1 ? "row" : "single", items });
