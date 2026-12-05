@@ -103,7 +103,8 @@ export function CaptionsOff({ work, stage }: { work: Work; stage: Stage }) {
     // 다음 화면 이미지를 미리 받아 빈 화면이 보이지 않게 함
     slides.forEach((s) => s.items.forEach((m) => m._type === "image" && (new Image().src = imageUrl(m))));
     const onClick = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest("button, a, input, video, iframe")) return;
+      const t = e.target;
+      if (t instanceof Element && t.closest("button, a, input, video, iframe")) return;   // 글자 등 Element 가 아닌 곳을 눌러도 오류 없이
       setIndex((i) => (i + 1) % Math.max(1, slides.length));
     };
     window.addEventListener("click", onClick);

@@ -934,9 +934,15 @@ body.grabbing * {
   line-height: 31px;
 }
 
-/* 서체 준비 전에는 숨김 (layout.tsx 의 스크립트 · Typekit 이 wf-active 를 붙이면 보임) */
-html.wf-loading:not(.wf-active) body {
+/* 서체 준비 전에는 숨김 : Typekit 이 html 에 wf-active 를 붙이면 보임. 서체가 안 오면 3초 뒤 그냥 보여 줌 (스크립트 없이) */
+html:not(.wf-active) body {
   visibility: hidden;
+  animation: wf-show 0s 3s forwards;
+}
+@keyframes wf-show {
+  to {
+    visibility: visible;
+  }
 }
 
 /* 모바일 작업 진입 : 위쪽 컬러바는 위로 빠지고(9px), 왼쪽 컬러바는 밖에서 안으로(6px) */
