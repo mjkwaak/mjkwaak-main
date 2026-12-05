@@ -117,6 +117,16 @@ export function CaptionsOff({ work, stage }: { work: Work; stage: Stage }) {
       {boxes.map((box, i) => (
         <MediaView key={`${slide.key}-${slide.items[i]._key}`} item={slide.items[i]} box={box} label={`${work.title || ""} ${i + 1}`} />
       ))}
+      {/* 사진 번호 : Captions 버튼에서 두 줄 띄우고 세로로 하나씩, 지금 화면에 칼표. 누르면 그 화면으로 */}
+      {slides.length > 1 && (
+        <div className="tool small off-nav" style={{ left: colX(stage, 1), top: stage.mid + 15 + 25 * 3 }}>
+          {slides.map((sl, i) => (
+            <button key={sl.key} className={`mi${i === index % slides.length ? " sel" : ""}`} onClick={() => setIndex(i)}>
+              {i + 1}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
