@@ -817,11 +817,12 @@ body.grabbing * {
   white-space: pre-line;
 }
 
+/* 캡션 끔 : 위 47.5 · 아래 여백선(12.5)까지, 높이가 정수라 맨 아래까지 내리면 마지막 사진 밑선이 여백선과 딱 맞음 */
 .m-vert {
   left: 0;
   right: 0;
-  top: 47.7px;
-  bottom: 13px;
+  top: 47.5px;
+  bottom: 12.5px;
 }
 
 .m-vert > * {
@@ -893,6 +894,18 @@ body.grabbing * {
   }
 }
 
+@keyframes bars-out-up {
+  99.9% {
+    transform: translateY(-14px);
+  }
+  to {
+    transform: translateY(-14px);
+    visibility: hidden;
+  }
+}
+.bars-out-up {
+  animation: bars-out-up 0.7s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
 .bars-in-left {
   animation: bars-in-left 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
 }

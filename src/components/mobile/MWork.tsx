@@ -25,7 +25,8 @@ const Lines = ({ text, className }: { text?: string | null; className?: string }
 /** 이미지 · 영상 하나. 가로 줄에서는 높이 고정, 세로 줄에서는 폭 고정 */
 function Media({ m, label, height, width }: { m: MediaItem; label: string; height?: number; width?: number }) {
   const r = ratioOf(m);
-  const size = height ? { height, width: height / r } : { width, height: (width || 0) * r };
+  // 세로 줄은 높이를 정수로 : 스크롤 끝에서 마지막 사진 밑선이 그리드 여백선과 어긋나지 않게
+  const size = height ? { height, width: height / r } : { width, height: Math.round((width || 0) * r) };
   if (m._type === "image")
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={imageUrl(m)} alt={m.alt || label} draggable={false} loading="lazy" style={size} />;
@@ -34,6 +35,12 @@ function Media({ m, label, height, width }: { m: MediaItem; label: string; heigh
   if (m.file) return <video src={m.file} controls playsInline preload="metadata" style={size} />;
   return null;
 }
+
+/** 캡션 끔 세로 줄 전체 높이(사진 + 간격 5.5)를 정수로 맞추는 위쪽 여백 : 스크롤 끝에서 마지막 사진 밑선 = 여백선 */
+const vPad = (list: MediaItem[], width: number) => {
+  const total = list.reduce((sum, m) => sum + Math.round(width * ratioOf(m)), 0) + 5.5 * Math.max(0, list.length - 1);
+  return Math.ceil(total) - total;
+};
 
 /** 모바일 작업 : 표(7p) → 상세(9p 캡션 켬 = 가로 / 10p 캡션 끔 = 세로) */
 /** PC 화면과 같은 상태를 씀 : 창 폭을 바꿔 화면이 바뀌어도 보던 작업·검색어가 그대로 */
@@ -145,7 +152,7 @@ export function MWork({ s, works, st }: { s: MStage; st: WorkState } & WorkPageD
         </div>
       )}
       {work && !captions && (
-        <div className="m-scr m-vert" key={`${work._id}-v`}>
+        <div className="m-scr m-vert" key={`${work._id}-v`} style={{ paddingTop: vPad(media, 349 + s.e) }}>
           {media.map((m, i) => <Media key={m._key} m={m} label={`${label} ${i + 1}`} width={349 + s.e} />)}
         </div>
       )}

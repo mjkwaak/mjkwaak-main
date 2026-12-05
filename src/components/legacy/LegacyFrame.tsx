@@ -21,7 +21,11 @@ export function LegacyFrame() {
 
   // 정적 사이트 안에서 "작업" 을 누르면 다시 불러오지 않고 fe 안에서 이동
   useEffect(() => {
-    (window as TopWindow).feNavigate = (p: string) => router.push(p);
+    (window as TopWindow).feNavigate = (p: string) => {
+      // 메인 화면에서 작업으로 갈 때 : 작업 페이지가 위쪽 컬러바를 이어받아 빠지게 함
+      if (p === "/work" && prev.current === "home") (window as Window & { __fromHome?: boolean }).__fromHome = true;
+      router.push(p);
+    };
   }, [router]);
 
   // 주소가 바뀌면 화면을 맞춤 (화면에 그리기 전에). 작업에서 나로 올 때는 위쪽 컬러바 없이 오른쪽 컬러바만 들어옴

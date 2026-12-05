@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { colAt, COL, MARGIN, type Stage } from "./grid";
 
 const GRAY = ["#231f20", "#414042", "#58595b", "#6d6e71", "#808285", "#939598", "#a7a9ac", "#bcbec0", "#d1d3d4", "#e6e7e8", "#ffffff"];
@@ -6,6 +8,13 @@ const CMYK = ["#fff200", "#ec008c", "#00aeef", "#2e3192", "#00a651", "#ed1c24", 
 /** 재단선 · 맞춤표 · 컬러바 · 그리드 */
 export function Frame({ stage, bars, grid }: { stage: Stage; bars: "home" | "work" | "me"; grid?: boolean }) {
   const { width: w, height: h, mid } = stage;
+  // 메인에서 작업으로 넘어올 때 : 메인의 위쪽 컬러바가 위로 빠지며 사라짐 (정적 사이트의 나 페이지 전환과 같은 움직임)
+  const [fromHome] = useState(() => {
+    const t = window as Window & { __fromHome?: boolean };
+    const v = !!t.__fromHome;
+    t.__fromHome = false;
+    return v;
+  });
   const cross = (x: number, y: number) => (
     <g key={`${x}-${y}`}>
       <path d={`M${x - 13.5} ${y}h26M${x} ${y - 13}v26`} />
@@ -27,10 +36,18 @@ export function Frame({ stage, bars, grid }: { stage: Stage; bars: "home" | "wor
             </>
           ) : bars === "work" ? (
             // 작업 페이지 : 왼쪽 컬러바가 화면 바깥에서 안으로 들어옴 (정적 사이트와 같은 움직임)
+            <>
+            {fromHome && (
+              <g className="bars-out-up">
+                {GRAY.map((c, i) => <rect key={`hg${i}`} x={w / 2 - 508 + i * 10} y="0" width="10" height="10" fill={c} />)}
+                {CMYK.map((c, i) => <rect key={`hc${i}`} x={w / 2 + 399 + i * 10} y="0" width="10" height="10" fill={c} />)}
+              </g>
+            )}
             <g className="bars-in-left">
               {GRAY.map((c, i) => <rect key={`g${i}`} x="0" y={30 + i * 10} width="10" height="10" fill={c} />)}
               {CMYK.map((c, i) => <rect key={`c${i}`} x="0" y={h - 144 + i * 10} width="10" height="10" fill={c} />)}
             </g>
+            </>
           ) : (
             <>
               {GRAY.map((c, i) => <rect key={`g${i}`} x={w / 2 - 508 + i * 10} y="0" width="10" height="10" fill={c} />)}
