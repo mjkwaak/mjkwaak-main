@@ -1934,7 +1934,7 @@
   /* 음악 (모바일) : Grid 아래 안내 문장(고정), 그 아래 첫 단 = 누르는 키, 둘째 단부터 = 누른 키가 입력됨 (아래 여백선까지 차면 한 줄씩 위로, Grid 줄 아래에서 잘림) */
   #mMus { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-size: 14px; line-height: 21px; letter-spacing: -.1px; }
   /* 인디자인 [메인웹_모바일_375_812] 3p : 안내 x13 y167 (폭 113, 두 줄), 키 목록 x13 y433, 입력 상자 x131 y433 폭 172 */
-  #mMusHd { position: absolute; left: 13px; top: calc(var(--mid) - 239px); width: 113px; word-break: keep-all; }
+  #mMusHd { position: absolute; left: 13px; top: calc(var(--mid) - 73px);   /* 인디자인 글상자(y167~375)는 아래 정렬 : 두 줄의 밑이 375 (Grid 바로 위) */ width: 113px; word-break: keep-all; }
   #mKeys { position: absolute; left: 13px; top: calc(var(--mid) + 27px); width: 54px; pointer-events: auto; }
   #mKeys span { display: block; padding: 4px 0; margin: -4px 0; cursor: pointer; -webkit-user-select: none; user-select: none; transition: color .12s; }
   #mKeys span.hit { color: #8c8c8c; }
@@ -2252,7 +2252,7 @@
   const mk = (parent, label, drum, typed) => { const b = el('span', '', parent, label); b.setAttribute('role', 'button');
     b.addEventListener('pointerdown', e => { e.preventDefault(); window.legacyDrum && window.legacyDrum(drum); mType.append(typed + ' '); mType.scrollTop = mType.scrollHeight;
       b.classList.add('hit'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('hit'), 120); }); };
-  [['Space', 'bass'], ['Shift', 'hihat'], ['W', 'crash'], ['⇧', 'tomS'], ['⇨', 'tomF'], ['⇩', 'tomM'], ['⇦', 'snare']].forEach(([l, d]) => mk(mKeys, l, d, l));   // 인디자인 3p 순서대로 한 줄에 하나씩
+  [['Space', 'bass'], ['Shift', 'hihat'], ['W', 'crash'], ['⇦', 'snare'], ['⇧', 'tomS'], ['⇩', 'tomM'], ['⇨', 'tomF']].forEach(([l, d]) => mk(mKeys, l, d, l));   // 인디자인 3p 순서대로 한 줄에 하나씩
 
   /* ───── 밸런스 (모바일) : 데스크톱과 같은 물리, 막대 폭 = 화면 폭의 80% ───── */
   const mBal = $('mBal'), mBar = $('mBar'), mBall = $('mBall'), mScore = $('mScore');
