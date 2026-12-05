@@ -1831,8 +1831,10 @@
   /* 영화를 봅니다 : 왼쪽 여백선부터 흐르는 글 */
   /* 소개는 Grid 버튼 위에서 끝나고(아래 맞춤), Favorites 는 버튼 아래에서 시작 */
   .flow { position: absolute; left: 13px; right: 13px; line-height: 20px; letter-spacing: -.2px; font-weight: 500; word-break: keep-all; }
-  .flow.intro { top: 386px; transform: translateY(-100%); }
-  .flow.favs { top: 426px; }
+  .flow.intro { display: none; }
+  /* 영화 (인디자인 6p) : 위 Favorites (틀 윗선 165), Grid 아래 영화 (433 ~ 아래 여백선) */
+  .flow.favs { top: 165px; }
+  #mFilmV { position: absolute; left: 13px; right: 13px; top: 433px; height: calc(var(--h) - 446px - var(--dy)); width: calc(100% - 26px); object-fit: cover; background: #000; pointer-events: auto; }
   .flow .fav { padding-left: 24px; text-indent: -12px; }
 
   /* 책을 읽습니다 (인디자인 7p) : 소개(밑선 356.5) · 목록(둘째 단, 첫 밑선 445, 행간 21). 목록은 위로 스크롤, 끝에서 멈춤. 3D 책은 화면 정중앙, 글 뒤 */
@@ -1841,7 +1843,7 @@
   #mBooks p.intro { margin: 0 0 46.5px; cursor: default; }
   #mBooks p:not(.intro)::after { content: " ¶"; opacity: 0; transition: opacity .2s ease; }
   #mBooks p.on::after { opacity: 1; }
-  #mB3 { position: absolute; left: 50%; top: var(--mid); width: 0; height: 0; z-index: 1; opacity: .7; perspective: 1400px; pointer-events: none; }
+  #mB3 { position: absolute; left: 50%; top: var(--mid); width: 0; height: 0; z-index: 1; perspective: 1400px; pointer-events: none; }
   /* 밸런스 : 막대는 화면 정중앙, 손가락을 좌우로 끌면 그 방향으로 기울어짐 */
   #mBal { position: absolute; inset: 0; z-index: 2; pointer-events: auto; touch-action: none; overflow: hidden; }
   #mBar { position: absolute; left: 50%; top: var(--mid); height: 26px; margin-top: -13px; box-sizing: border-box; border: 1px solid #000; transform-origin: 50% 50%; }
@@ -1849,9 +1851,9 @@
   #mBall { position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: center / 100% 100% no-repeat; display: none; }
   #mScore { position: absolute; left: 0; right: 0; bottom: 13px; text-align: center; line-height: 20px; }
   #mB3 .b3 { position: absolute; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; will-change: transform; }
-  #mB3.in { animation: mb3In .5s ease; }   /* 나타나는 효과는 바깥 틀에 : 3D 본체에 걸면 아이폰에서 효과 동안 평면으로 그려져 책등이 늦게 보임 */
+  #mB3.in .f { animation: mb3In .5s ease; }   /* 나타나는 효과는 바깥 틀에 : 3D 본체에 걸면 아이폰에서 효과 동안 평면으로 그려져 책등이 늦게 보임 */
   @keyframes mb3In { from { opacity: 0; } }
-  #mB3 .f { position: absolute; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #000 center / 100% 100% no-repeat; color: #fff; }
+  #mB3 .f { position: absolute; opacity: .7; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #000 center / 100% 100% no-repeat; color: #fff; }
   #mB3 .f.blank { background-color: #fff; color: #000; box-shadow: inset 0 0 0 .5px #000; }
   #mB3 .f .tt { position: absolute; inset: 6px; font-size: 10px; line-height: 1.2; word-break: keep-all; }
   #mB3 .f.sp { display: flex; justify-content: center; }
@@ -2065,6 +2067,10 @@
   const favs = ['Favorites', 'The Coffee Table, Caye Casas, 2022', 'Gattaca, Andrew Niccol, 1997', 'Amadeus, Milos Forman, 1984', 'The Substance, Coralie Fargeat, 2024', 'Eternal Sunshine, Michel Gondry, 2004', 'Fight Club, David Fincher, 1999', 'Everything Everywhere All at Once,', 'Daniel Kwan & Daniel Scheinert, 2022', 'Princess Mononoke, Hayao Miyazaki, 1997', 'Bones and All, Luca Guadagnino, 2022', 'The End of Evangelion,', 'Hideaki Anno & Kazuya Tsurumaki, 1997', 'Summer Wars, Mamoru Hosoda, 2009'];
   el('p', '', favBox, favs[0]);
   favs.slice(1).join('\n').replace('at Once,\n', 'at Once, ').split('\n').forEach(s => el('p', 'fav', favBox, s));
+  /* 영화 : 소리 없이 자동 재생, 누르면 소리 켜기/끄기. 다른 화면으로 가면 멈춤 */
+  const mFilmV = el('video', '', $('film')); mFilmV.id = 'mFilmV'; mFilmV.muted = true; mFilmV.loop = true; mFilmV.playsInline = true; mFilmV.preload = 'none';
+  mFilmV.setAttribute('playsinline', ''); mFilmV.src = document.getElementById('filmV').getAttribute('src');
+  mFilmV.addEventListener('click', () => { mFilmV.muted = !mFilmV.muted; mFilmV.play().catch(() => {}); });
 
   /* 사진을 찍습니다 (3p) : 목록은 위에 고정, 사진은 그 밑으로 세로 스크롤 */
   const photo = $('photo'), phScroll = $('phScroll');
@@ -2104,6 +2110,7 @@
     selectCam('');
     setDraw(key === 'draw');
     setBal(key === 'balance');
+    if (key === 'film') mFilmV.play().catch(() => {}); else mFilmV.pause();
     render();
   }
 
