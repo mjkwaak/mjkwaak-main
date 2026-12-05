@@ -1399,7 +1399,7 @@
   const DCOL = [['Cyan', '#00aeef'], ['Magenta', '#ec008c'], ['Yellow', '#fff200'], ['Key', '#231f20'], ['Red', '#ed1c24'], ['Green', '#00a651'], ['Blue', '#2e3192']];
   const drawUi = document.getElementById('drawUi'), dBtns = [];
   const dEl = (parent, txt, key, fn) => { const p = document.createElement('p'); p.className = 'dw'; p.innerHTML = '<i>†</i>'; p.append(txt); parent.appendChild(p); dBtns.push([key, p]); p.addEventListener('click', fn); return p; };
-  const dSel = key => dBtns.forEach(([k, p]) => { p.classList.toggle('on', k === key); const c = DCOL.find(d => d[0] === k); p.style.color = k === key && c ? c[1] : ''; });
+  const dSel = key => dBtns.forEach(([k, p]) => { p.classList.toggle('on', k === key); const c = DCOL.find(d => d[0] === k); p.firstChild.style.color = k === key && c ? c[1] : ''; });   // 글자는 그대로, † 만 그 색
   { const hd = document.createElement('p'); hd.textContent = 'Draw'; drawUi.appendChild(hd);
     DCOL.forEach(([n, c]) => dEl(drawUi, n, n, () => { color = c; setTool('pen'); dSel(n); }));
     const c2 = document.createElement('div'); c2.className = 'c2'; drawUi.appendChild(c2);
@@ -2014,6 +2014,8 @@
   /* 그림 (인디자인 모바일 5p) : Grid 아래, 2단 Draw + 색 이름, 3단 Eraser, 4단 Clear All */
   #drawUI { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
   #mSw, #mPen, #mEra { display: none !important; }
+  #mDrawL .dsym { position: absolute; left: .5px; top: 0; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-size: 14.5px; font-style: normal; opacity: 0; }
+  #mDrawL .on > .dsym { opacity: 1; }
   #mDrawL { position: absolute; left: 0; top: calc(var(--dy) + 178.9px); }
   .dt { position: absolute; left: 13px; width: 34px; height: 34px; z-index: 8; cursor: pointer; pointer-events: auto; transition: opacity .35s; }
   .dt svg { width: 100%; height: 100%; display: block; }
@@ -2474,8 +2476,8 @@
   }
   /* 글자 버튼 (사진 페이지 카메라 목록과 같은 방식) */
   const MCOL = [['Cyan', '#00aeef'], ['Magenta', '#ec008c'], ['Yellow', '#fff200'], ['Key', '#231f20'], ['Red', '#ed1c24'], ['Green', '#00a651'], ['Blue', '#2e3192']], mdB = [];
-  const mdEl = (x, base, txt, key, fn) => { const b = el('div', 'cam', $('mDrawL')); b.setAttribute('role', 'button'); b.style.cssText = `left:calc(${x - 17}px + var(--g) * ${Math.max(0, Math.floor((x - 13) / 59 + .3))});top:${base - 14}px`; el('span', 't sym', b); el('span', 't', b, txt).style.height = '20px'; b.addEventListener('click', fn); mdB.push([key, b]); return b; };
-  const mdSel = key => mdB.forEach(([k, b]) => { b.classList.toggle('on', k === key); const c = MCOL.find(d => d[0] === k); b.style.color = k === key && c ? c[1] : ''; });
+  const mdEl = (x, base, txt, key, fn) => { const b = el('div', 'cam', $('mDrawL')); b.setAttribute('role', 'button'); b.style.cssText = `left:calc(${x - 17}px + var(--g) * ${Math.max(0, Math.floor((x - 13) / 59 + .3))});top:${base - 14}px`; el('span', 't dsym', b, '†'); el('span', 't', b, txt).style.height = '20px'; b.addEventListener('click', fn); mdB.push([key, b]); return b; };
+  const mdSel = key => mdB.forEach(([k, b]) => { b.classList.toggle('on', k === key); const c = MCOL.find(d => d[0] === k); b.firstChild.style.color = k === key && c ? c[1] : ''; });   // 글자는 그대로, † 만 그 색
   T($('mDrawL'), 72, 267.6, 'Draw');
   MCOL.forEach(([n, c], i) => mdEl(95, 286.6 + i * 20, n, n, () => { pickColor(c); setTool('pen'); mdSel(n); }));
   mdEl(131, 267.6, 'Eraser', 'erase', () => { setTool('erase'); mdSel('erase'); });
