@@ -2013,7 +2013,7 @@
   /* 밸런스 : 막대는 화면 정중앙, 손가락을 좌우로 끌면 그 방향으로 기울어짐 */
   /* 우연성 (인디자인 메인웹 모바일 10p) : 글 + 의지하기, 3~4단 정사각형 3칸에 릴 (테두리 없음). 화면이 낮으면 칸을 줄여 아래 여백선 안에 */
   #mCh { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-  #mChL { position: absolute; left: 0; top: var(--dy); }
+  #mChL { position: absolute; left: 0; top: max(var(--dy), 0px); }   /* 낮은 화면에서도 인디자인 위치(165)보다 위로 올라가지 않음 */
   #mChL .ch-go { pointer-events: auto; cursor: pointer; padding: 4px 0; margin: -4px 0; }
   #mChL .ch-go .dsym { position: absolute; left: 100%; margin-left: 3px; top: 11px; line-height: 20px; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-style: normal; opacity: 0; }
   #mChL .ch-go.on .dsym { opacity: 1; }   /* 누르면 오른쪽에 칼표 */
