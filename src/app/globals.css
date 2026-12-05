@@ -966,3 +966,8 @@ html:not(.wf-active) body {
 .m-in-left {
   animation: m-in-left 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
 }
+
+/* 영상 썸네일 (누르면 재생) */
+.v-facade { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
+.v-facade img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v-play { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(-35%, -50%); border-style: solid; border-width: 14px 0 14px 24px; border-color: transparent transparent transparent #fff; filter: drop-shadow(0 0 3px rgba(0,0,0,.5)); }

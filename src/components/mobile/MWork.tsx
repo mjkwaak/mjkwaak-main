@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import type { MediaItem, Work, WorkPageData } from "@/sanity/types";
 
 import { imageUrl, ratioOf, usable, videoEmbed } from "../media";
+import { VideoFacade } from "../VideoFacade";
 import { MFrame } from "./MFrame";
 import { mX, type MStage } from "./useMobile";
 
@@ -31,7 +32,9 @@ function Media({ m, label, height, width }: { m: MediaItem; label: string; heigh
   if (m._type === "image")
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={imageUrl(m)} alt={m.alt || label} draggable={false} loading="lazy" className={line} style={size} />;
-  const embed = m._type === "videoItem" && m.url ? videoEmbed(m.url) : m._type === "linkEmbed" ? m.url : null;
+  const video = m.url ? videoEmbed(m.url) : null;
+  if (video) return <VideoFacade embed={video} label={label} className={line} style={size} />;
+  const embed = m._type === "linkEmbed" ? m.url : null;
   if (embed) return <iframe src={embed} title={label} className={line} style={size} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen />;
   if (m.file) return <video src={m.file} controls playsInline preload="metadata" className={line} style={size} />;
   return null;
