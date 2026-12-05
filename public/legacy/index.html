@@ -2210,7 +2210,7 @@
   const filmBox = el('div', 'flow intro', $('film')), favBox = el('div', 'flow favs', $('film'));
   el('p', '', filmBox, '영화를 봅니다.');
   el('p', '', filmBox, ['영화를 봅니다.', '좋아하는 취미지만 많은 영화를 보진 않았습니다.', '그래서 영화를 좋아한다고 말하기 부끄러워지는 때가 종종 찾아오더군요.', '최근엔 보고 싶었던 영화의 재개봉이 잦아져 놓치지 않기 위해 노력하고', '있습니다. 거리가 가장 가까운 라이카 시네마를 자주 갑니다.'].slice(1).join(' '));
-  favBox.innerHTML = '<p><i>Night of the Living Dead</i> (George A. Romero, 1968)</p>';   /* 책 페이지 소개 글과 같은 자리 */
+  favBox.innerHTML = '<p><i>Night of the Living Dead</i><br>(George A. Romero, 1968)</p>';   /* 책 페이지 소개 글과 같은 자리 */
   /* 영화 : 소리 없이 자동 재생, 누르면 소리 켜기/끄기. 다른 화면으로 가면 멈춤 */
   const mFilmV = el('video', '', $('film')); mFilmV.id = 'mFilmV'; mFilmV.muted = true; mFilmV.loop = true; mFilmV.playsInline = true; mFilmV.preload = 'none';
   mFilmV.setAttribute('playsinline', ''); mFilmV.src = document.getElementById('filmV').getAttribute('src');
