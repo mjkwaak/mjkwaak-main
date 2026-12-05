@@ -923,3 +923,7 @@ body.grabbing * {
   z-index: 1;
   background: #fff;
 }
+/* Caption off 사진 번호 : 행간을 조금 더 */
+.off-nav .mi {
+  line-height: 31px;
+}
