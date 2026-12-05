@@ -2372,7 +2372,7 @@
     if (!bookData) { try { bookData = await (await fetch('/api/books')).json(); } catch { bookData = []; } }
     mBooks.textContent = '';
     const intro = el('p', 'intro', mBooks, '소장 중인 책입니다.'); el('br', '', intro); intro.append('교환 독서는 언제나 환영합니다.');
-    bookData.forEach(b => { const p = el('p', '', mBooks, `${b.author}, 『${b.title}』,`); el('br', '', p); p.append([b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.'); p.addEventListener('click', () => { if (bk.moved) { bk.moved = false; return; } const on = p.classList.contains('on'); closeBook(); if (!on) { p.classList.add('on'); openBookM(b); } }); });
+    bookData.forEach(b => { const p = el('p', '', mBooks); const l1 = el('span', '', p, `${b.author}, 『${b.title}』,`); if (l1.getClientRects().length > 1) p.append(' '); else el('br', '', p);   /* 제목이 이미 두 줄이면 강제 줄바꿈 없이 이어 씀 */ p.append([b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.'); p.addEventListener('click', () => { if (bk.moved) { bk.moved = false; return; } const on = p.classList.contains('on'); closeBook(); if (!on) { p.classList.add('on'); openBookM(b); } }); });
     mBooks.scrollTop = 0;
     // 목록이 뜨면 책등·표지를 미리 받아 둠 (누르는 순간 바로 보이게)
     setTimeout(() => bookData.forEach(preB), 300);
