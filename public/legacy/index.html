@@ -328,6 +328,23 @@
   #musType::-webkit-scrollbar { display: none; }
   #musType.show { pointer-events: auto; }
   /* 그림 (인디자인 [메인웹_1128] 4p) : 셋째 단 Draw + 색 이름, 넷째 단 Eraser · Clear All. 색 이름을 누르면 글자가 그 색이 되고 그 색으로 그림 */
+  /* 우연성 (인디자인 메인웹 11p) : 둘째 단 글 + 의지하기, 5~8단 정사각형 칸에 릴 (칸 테두리는 보이지 않음) */
+  #slot { display: none !important; }
+  #chUi { left: calc(180px + var(--gc, 0px)); width: 143px; white-space: normal; word-break: keep-all; }
+  #chUi.show { opacity: 1; }
+  #chUi .ch-go { position: relative; cursor: pointer; pointer-events: auto; }
+  #chUi .ch-go i { position: absolute; right: 100%; margin-right: 4px; top: 0; font-style: normal; font-family: "AppleMyungjo", "Apple Myungjo", serif; opacity: 0; transition: opacity .2s; }
+  #chUi .ch-go:hover i { opacity: 1; }
+  #chReels { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+  #chReels.show { opacity: 1; }
+  #chReels .reel { position: absolute; top: 529.5px; width: calc(143.23px + var(--gc, 0px)); height: calc(143.23px + var(--gc, 0px)); overflow: hidden; }
+  #chReels .reel:nth-child(1) { left: calc(652.6px + 4 * var(--gc, 0px)); }
+  #chReels .reel:nth-child(2) { left: calc(810px + 5 * var(--gc, 0px)); }
+  #chReels .reel:nth-child(3) { left: calc(967.4px + 6 * var(--gc, 0px)); }
+  #chReels .reel:nth-child(4) { left: calc(1124.8px + 7 * var(--gc, 0px)); }
+  #chReels .strip { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
+  #chReels .cell { width: 100%; display: flex; align-items: center; justify-content: center; }
+  #chReels .cell svg { width: 78%; height: 78%; }
   #drawUi { left: calc(337.5px + 2 * var(--gc, 0px)); white-space: nowrap; z-index: 12; }
   #drawUi.show { pointer-events: auto; }
   #drawUi .c2 { position: absolute; left: calc(157.4px + var(--gc, 0px)); top: 0; }
@@ -604,6 +621,8 @@
   </div>
   <div class="vb m"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M-2 540.5H24M11.5 527V553"/><circle cx="11.5" cy="540.5" r="7"/></g></svg></div><div class="vb m"><div id="photo"></div><div class="mus" id="musKeys"><p>지정된 키를 눌러<br>연주하세요.</p><p>&nbsp;</p><p>Space</p><p>Shift</p><p>W</p><p>Enter</p><p>⇧ ⇨ ⇩ ⇦</p></div><div class="mus" id="musType"></div><div class="mus" id="drawUi"></div></div><!-- 사진 목록 : Grid 와 같이 늘 화면 세로 중앙을 따라감 --><div class="vb m"><!-- 소개 글 · 작업 Grid 도 같이 -->
   <div class="film-cap" id="filmCap"><span class="it">Night of the Living Dead</span><span class="sp"> </span><span class="rg">(George A. Romero, 1968)</span></div>
+  <div class="mus" id="chUi"><p>언젠가 좋은 게 나올지도...</p><p>&nbsp;</p><p><span class="ch-go" role="button"><i>†</i>의지하기</span></p></div>
+  <div id="chReels"><div class="reel"></div><div class="reel"></div><div class="reel"></div><div class="reel"></div></div>
   <div class="ab" id="abIntro"><p>곽민주입니다.</p><p>그래픽 · 편집 디자인을 합니다.</p><p>디지털 작업과 수작업, 동적 매체와 정적 매체 가리지 않고 열린 태도로 임합니다.</p><p>외주, 협업을 포함한 모든 문의는 메일로 부탁드립니다.</p></div>
   <div class="ab" id="abContact"><p class="h">Contact</p><p>Email</p><p class="t16 ind">dicexotice</p><p class="t16 ind">@gmail.com</p><p></p><p>Instagram</p><p class="ind">@dicexotice</p><p class="ind">@mjkwaak</p><p></p><p>Blog</p><p class="ind">@xotjrxo</p><p></p><p>Apple Music</p><p class="ind">@xotjrcop</p><p></p><p>Watcha Pedia</p><p class="ind">min</p></div>
   <div class="ab" id="abWork"><p class="h">Work Experience</p><p>2026</p><p class="ind">일상의실천</p><p class="ind">그래픽 디자인 인턴 (2026.10~)</p><p class="ind">슈퍼샐러드스터프</p><p class="ind">그래픽 디자인 인턴 (2026.05~07)</p></div>
@@ -831,35 +850,43 @@
     /* 수박 */ `<svg viewBox="0 0 100 100">${SD}<path d="M4 30A46 46 0 0 0 96 30Z" fill="#000"/><path d="M11 30A39 39 0 0 0 89 30Z" fill="#fff"/><path d="M16 30A34 34 0 0 0 84 30Z" fill="url(#g7)" stroke="#000" stroke-width="1.4"/><g fill="#000"><ellipse cx="33" cy="42" rx="2.4" ry="4" transform="rotate(-25 33 42)"/><ellipse cx="50" cy="48" rx="2.4" ry="4"/><ellipse cx="67" cy="42" rx="2.4" ry="4" transform="rotate(25 67 42)"/><ellipse cx="42" cy="62" rx="2.4" ry="4" transform="rotate(-15 42 62)"/><ellipse cx="58" cy="62" rx="2.4" ry="4" transform="rotate(15 58 62)"/></g><path d="M4 30H96" stroke="#000" stroke-width="4"/></svg>`,
   ];
   const N = SYM.length, REPEAT = 3;
-  const reels = [...slot.querySelectorAll('.reel')].map((el, i) => ({ el, strip: el.firstElementChild, pos: 0, i }));
-  reels.forEach(r => { r.strip.innerHTML = Array.from({ length: N * REPEAT }, (_, k) => `<div class="cell">${SYM[k % N]}</div>`).join(''); });
-  let spinning = false, slRaf = 0;
-  const cellH = r => r.el.clientHeight;
-  const paintReel = r => { const h = cellH(r); r.strip.style.height = h * N * REPEAT + 'px'; r.strip.querySelectorAll('.cell').forEach(c => c.style.height = h + 'px');
-    const p = ((r.pos % N) + N) % N; r.strip.style.transform = `translateY(${-(p + N) * h}px)`; };
-  function drawResult() {                 // 같은 그림은 최대 2개까지만 : 3개 모두 같은 조합은 다시 뽑는다
-    let a, b, c; do { a = Math.random() * N | 0; b = Math.random() * N | 0; c = Math.random() * N | 0; } while (a === b && b === c);
-    return [a, b, c];
-  }
-  function setResultInstant(t) { reels.forEach((r, i) => { r.pos = t[i]; paintReel(r); }); }
-  const slBall = document.getElementById('slBall'), slM = document.getElementById('slM');
-  // 손잡이 : 암은 앞으로 눕듯 짧아지고(원근), 공은 둥근 채로 커지며 내려온다
-  function setPull(p) {
-    const th = p * 80 * Math.PI / 180, c = Math.cos(th), sn = Math.sin(th), H = slM.clientHeight;
-    slLever.style.transform = `scale(${1 + .3 * sn}, ${c})`;
-    slBall.style.transform = `translateY(${(323 - 774) / 1434 * H * (c - 1)}px) scale(${1 + .55 * sn})`;
-  }
-  window.__setPull = setPull;
-  function animatePull() {
-    const T1 = 430, HOLD = 140, T2 = 620, t0 = performance.now();
-    (function f(now) {
-      const t = now - t0; let p;
-      if (t < T1) { const u = t / T1; p = u * u * (3 - 2 * u); }
-      else if (t < T1 + HOLD) p = 1;
-      else if (t < T1 + HOLD + T2) { const u = (t - T1 - HOLD) / T2; p = 1 - (1 - Math.pow(1 - u, 3)); p = Math.pow(1 - u, 2.2) ; }
-      else { setPull(0); return; }
-      setPull(p); requestAnimationFrame(f);
-    })(t0);
+  /* 우연성 (인디자인 메인웹 11p · 모바일 10p) : 그리드 칸에 릴만 보이게 돌림. 상자 테두리 없음. PC · 모바일이 같은 엔진 · 같은 소리 */
+  function makeSlot(reelEls) {
+    const reels = reelEls.map((el, i) => { let strip = el.firstElementChild; if (!strip) { strip = document.createElement('div'); strip.className = 'strip'; el.append(strip); }
+      strip.innerHTML = Array.from({ length: N * REPEAT }, (_, k) => `<div class="cell">${SYM[k % N]}</div>`).join(''); return { el, strip, pos: 0, i }; });
+    let spinning = false, raf = 0;
+    const paint = r => { const h = r.el.clientHeight; r.strip.style.height = h * N * REPEAT + 'px'; r.strip.querySelectorAll('.cell').forEach(c => c.style.height = h + 'px');
+      const q = ((r.pos % N) + N) % N; r.strip.style.transform = `translateY(${-(q + N) * h}px)`; };
+    const draw = () => { let t; do { t = reels.map(() => Math.random() * N | 0); } while (t.every(v => v === t[0])); return t; };   // 전부 같은 그림은 다시 뽑음
+    const set = t => reels.forEach((r, i) => { r.pos = t[i]; paint(r); });
+    function spin() {
+      if (spinning) return; spinning = true;
+      ensureAudio(); setBus(2.8); if (actx) { startClick(); rumbleOn(); }
+      const target = draw(), t0 = performance.now(), DUR = 800, SPEED = 16;
+      reels.forEach(r => { r.speed = SPEED; r.state = 'run'; r.last = t0; });
+      cancelAnimationFrame(raf);
+      (function tick(now) {
+        let done = true;
+        reels.forEach((r, i) => {
+          if (r.state === 'run') {
+            r.pos += r.speed * (now - r.last) / 1000; r.last = now; done = false;
+            if (now - t0 > 1100 + i * 700) {       // 왼쪽(위) 릴부터 차례로 감속 → 목표 그림에서 정지
+              const base = Math.ceil(r.pos) + 2; let end = base; while (((end % N) + N) % N !== target[i]) end++;
+              r.from = r.pos; r.end = end; r.t1 = now; r.state = 'stop';
+            }
+          } else if (r.state === 'stop') {
+            const t = Math.min(1, (now - r.t1) / DUR), e = 1 - Math.pow(1 - t, 3);
+            r.pos = r.from + (r.end - r.from) * e;
+            if (t >= 1) { r.state = 'done'; r.pos = r.end; if (actx) reelStopSound(i); if (i === reels.length - 1) rumbleOff(); } else done = false;
+          }
+          paint(r);
+        });
+        if (done) { spinning = false; return; }
+        raf = requestAnimationFrame(tick);
+      })(t0);
+    }
+    function halt() { cancelAnimationFrame(raf); spinning = false; if (actx) rumbleOff(); reels.forEach(r => { r.state = 'done'; r.pos = Math.round(r.pos); paint(r); }); }
+    return { spin, halt, shuffle: () => set(draw()), repaint: () => reels.forEach(paint) };
   }
   /* 슬롯 효과음 : 기계식 래칫·금속 소리만 (가볍고 캐주얼한 코인/멜로디 소리는 쓰지 않음) */
   let rumble = null;
@@ -903,38 +930,14 @@
     master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + .08);
     src.stop(t + .12); lfo.stop(t + .12);
   }
-  function pullLever() {
-    if (spinning) return; spinning = true;
-    ensureAudio(); setBus(2.8); if (actx) { leverSound(); setTimeout(rumbleOn, 600); }
-    animatePull();
-    const target = drawResult(), t0 = performance.now(), STOP = [1300, 2100, 2900], DUR = 800, SPEED = 16;
-    reels.forEach(r => { r.speed = SPEED; r.state = 'run'; r.last = t0; });
-    cancelAnimationFrame(slRaf);
-    (function tick(now) {
-      let done = true;
-      reels.forEach((r, i) => {
-        if (r.state === 'run') {
-          r.pos += r.speed * (now - r.last) / 1000; r.last = now; done = false;
-          if (actx && Math.floor(r.pos) !== r.cell) { r.cell = Math.floor(r.pos); if (now - t0 > 550) reelTick(); }
-          if (now - t0 > STOP[i]) {       // 왼쪽 릴부터 차례로 감속 → 목표 그림에서 정지
-            const base = Math.ceil(r.pos) + 2; let end = base; while (((end % N) + N) % N !== target[i]) end++;
-            r.from = r.pos; r.end = end; r.t1 = now; r.state = 'stop'; r.cell = Math.floor(r.pos);
-          }
-        } else if (r.state === 'stop') {
-          const t = Math.min(1, (now - r.t1) / DUR), e = 1 - Math.pow(1 - t, 3);
-          r.pos = r.from + (r.end - r.from) * e;
-          if (actx && Math.floor(r.pos) !== r.cell) { r.cell = Math.floor(r.pos); reelTick(); }
-          if (t >= 1) { r.state = 'done'; r.pos = r.end; if (actx) reelStopSound(i); if (i === reels.length - 1) rumbleOff(); } else done = false;
-        }
-        paintReel(r);
-      });
-      if (done) { spinning = false; return; }
-      slRaf = requestAnimationFrame(tick);
-    })(t0);
-  }
-  slLever.addEventListener('click', pullLever); slBall.addEventListener('click', pullLever);
-  function startSlot() { slot.classList.add('show'); setResultInstant(drawResult()); }
-  function stopSlot() { if (actx) rumbleOff(); slot.classList.remove('show'); cancelAnimationFrame(slRaf); spinning = false; setPull(0); }
+  function startClick() { const t = actx.currentTime; noise(t, 'bandpass', 2900, 6, .14, .03); tone(t, 1500, 900, .02, .05, 'triangle'); }   // 돌기 시작 : 짧은 금속 "딸깍"
+  window.legacySlot = makeSlot;
+  const chUi = document.getElementById('chUi'), chReels = document.getElementById('chReels');
+  const pcSlot = makeSlot([...chReels.children]);
+  chUi.querySelector('.ch-go').addEventListener('click', () => pcSlot.spin());
+  addEventListener('resize', () => pcSlot.repaint());
+  function startSlot() { chUi.classList.add('show'); chReels.classList.add('show'); pcSlot.shuffle(); }
+  function stopSlot() { pcSlot.halt(); chUi.classList.remove('show'); chReels.classList.remove('show'); }
 
   /* ───────── 책을 읽습니다 : 책장 → 책등(호버) → 책 3D(드래그 회전) ───────── */
   const books = document.getElementById('books'), shelf = document.getElementById('shelf');
@@ -2001,6 +2004,19 @@
   #gridBtn.right { left: auto; right: 13px; text-align: right; }
   #mType { left: calc(190px + 3 * var(--g)); width: calc(113px + 2 * var(--g));   /* 입력 칸 : 4~5단 */ top: calc(var(--mid) + 24.9px); bottom: 13px; overflow-y: auto; overflow-x: hidden; word-break: keep-all; }
   /* 밸런스 : 막대는 화면 정중앙, 손가락을 좌우로 끌면 그 방향으로 기울어짐 */
+  /* 우연성 (인디자인 메인웹 모바일 10p) : 글 + 의지하기, 3~4단 정사각형 3칸에 릴 (테두리 없음). 화면이 낮으면 칸을 줄여 아래 여백선 안에 */
+  #mCh { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  #mChL { position: absolute; left: 0; top: var(--dy); }
+  #mChL .ch-go { pointer-events: auto; cursor: pointer; padding: 4px 0; margin: -4px 0; }
+  #mChL .ch-go .dsym { position: relative; display: inline-block; width: 0; left: -11.5px; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-style: normal; opacity: 0; }
+  #mChL .ch-go.on { color: #8c8c8c; }   /* 도는 동안 회색 (왼쪽 여백선 밖으로 칼표를 내지 않음) */
+  #mCh .reel { position: absolute; left: calc(131px + 2 * var(--g) + (113px + 2 * var(--g) - var(--chs, 113px)) / 2); width: var(--chs, 113px); height: var(--chs, 113px); overflow: hidden; }
+  #mCh .reel:nth-of-type(2) { top: calc(var(--dy) + 437.5px); }
+  #mCh .reel:nth-of-type(3) { top: calc(var(--dy) + 437.5px + var(--chs, 113px) + 11.2px); }
+  #mCh .reel:nth-of-type(4) { top: calc(var(--dy) + 437.5px + 2 * (var(--chs, 113px) + 11.2px)); }
+  #mCh .strip { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
+  #mCh .cell { width: 100%; display: flex; align-items: center; justify-content: center; }
+  #mCh .cell svg { width: 78%; height: 78%; }
   #mBal { position: absolute; inset: 0; z-index: 2; pointer-events: auto; touch-action: none; overflow: hidden; }
   #mBar { position: absolute; left: 50%; top: var(--mid); height: 26px; margin-top: -13px; box-sizing: border-box; border: .35px solid #000;   /* 재단선보다 살짝 얇게 */ transform-origin: 50% 50%; }
   #mBar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -2134,6 +2150,7 @@
     <div id="mB3" hidden></div>
     <div class="scr" id="mBooks" hidden></div>
     <div id="mMus" hidden><p id="mMusHd">지정된 키를 눌러 연주하세요.</p><div id="mKeys"></div><div class="scr" id="mType"></div></div>
+    <div id="mCh" hidden><div id="mChL"></div><div class="reel"></div><div class="reel"></div><div class="reel"></div></div>
     <div id="mBal" hidden><div id="mBar"></div><div id="mBall"></div><span id="mScore">점수 0</span></div>
     <div class="scr" id="phScroll" hidden></div>
   </section>
@@ -2354,6 +2371,7 @@
     selectCam('');
     setDraw(key === 'draw');
     setBal(key === 'balance');
+    setCh(key === 'chance');
     $('mMus').hidden = key !== 'music'; if (key === 'music') $('mType').textContent = '';
     $('gridBtn').classList.add('right');   // 나 페이지 Grid 는 늘 오른쪽 여백선
     if (key === 'film') { const rnd = () => { try { mFilmV.currentTime = Math.random() * Math.max(0, mFilmV.duration - 5); } catch (e) {} }; if (isFinite(mFilmV.duration)) rnd(); else mFilmV.addEventListener('loadedmetadata', rnd, { once: true }); mFilmV.play().catch(() => {}); } else mFilmV.pause();   /* 아무 지점에서 재생 */
@@ -2379,6 +2397,21 @@
     mBar.innerHTML = `<svg viewBox=".5 .5 ${w - 1} 25" fill="none" stroke="#000" stroke-width=".35" vector-effect="non-scaling-stroke">${sym(24 * k)}${sym(w - 24 * k)}</svg>`;
   }
   function mSpawn() { mb.x = stage.offsetWidth / 2; mb.y = -MR * 2; mb.vx = mb.vy = 0; mb.falling = true; mBall.style.display = 'block'; }
+  /* ───── 우연성 (모바일) ───── */
+  const mCh = $('mCh'), mChL = $('mChL');
+  T(mChL, 13, 180.2, '언젠가 좋은 게'); T(mChL, 13, 200.2, '나올지도...');
+  const mGo = T(mChL, 13, 240.2, '의지하기'); mGo.classList.add('ch-go', 'btn'); mGo.setAttribute('role', 'button');
+  const mSlot = window.legacySlot([...mCh.querySelectorAll('.reel')]);
+  mGo.addEventListener('click', () => { mGo.classList.add('on'); clearTimeout(mGo._t); mGo._t = setTimeout(() => mGo.classList.remove('on'), 3600); mSlot.spin(); });
+  function fitCh() {
+    if (mCh.hidden) return;
+    const g = parseFloat(stage.style.getPropertyValue('--g')) || 0, dy = parseFloat(stage.style.getPropertyValue('--dy')) || 0, h = parseFloat(stage.style.getPropertyValue('--h')) || 812;
+    const room = h - 23 - (dy + 437.5) - 2 * 11.2;   // 아래 여백선 위까지
+    stage.style.setProperty('--chs', Math.max(40, Math.min(113 + 2 * g, room / 3)) + 'px');
+    mSlot.repaint();
+  }
+  addEventListener('resize', fitCh);
+  function setCh(on) { if (!on) mSlot.halt(); mCh.hidden = !on; if (on) { fitCh(); mSlot.shuffle(); } }
   function setBal(on) {
     mBal.hidden = !on; cancelAnimationFrame(mb.raf); clearTimeout(mb.wait); mb.on = on;
     if (!on) { mBall.style.display = 'none'; return; }
