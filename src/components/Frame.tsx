@@ -8,6 +8,8 @@ const CMYK = ["#fff200", "#ec008c", "#00aeef", "#2e3192", "#00a651", "#ed1c24", 
 /** 재단선 · 맞춤표 · 컬러바 · 그리드 */
 export function Frame({ stage, bars, grid }: { stage: Stage; bars: "home" | "work" | "me"; grid?: boolean }) {
   const { width: w, height: h, mid } = stage;
+  // 오른쪽 여백선(마지막 단 오른쪽 끝 선)과 같은 x : 재단선을 그리드 여백선에 딱 맞춤
+  const xr = colAt(stage, stage.cols - 1) + COL + stage.gc - 0.5;
   // 메인에서 작업으로 넘어올 때 : 메인의 위쪽 컬러바가 위로 빠지며 사라짐 (정적 사이트의 나 페이지 전환과 같은 움직임)
   const [fromHome] = useState(() => {
     const t = window as Window & { __fromHome?: boolean };
@@ -25,7 +27,7 @@ export function Frame({ stage, bars, grid }: { stage: Stage; bars: "home" | "wor
     <>
       <svg className="frame" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
         <g fill="none" stroke="#000" strokeWidth="1" shapeRendering="crispEdges">
-          <path d={`M23.5 0V23.5H0M${w - 22.5} 0V23.5H${w}M23.5 ${h}V${h - 22.5}H0M${w - 22.5} ${h}V${h - 22.5}H${w}`} />
+          <path d={`M23.5 0V23.5H0M${xr} 0V23.5H${w}M23.5 ${h}V${h - 22.5}H0M${xr} ${h}V${h - 22.5}H${w}`} />
           {[cross(w / 2 + 0.5, 13.5), cross(w / 2 + 0.5, h - 12.5), cross(11.5, mid + 0.5), cross(w - 10.5, mid + 0.5)]}
         </g>
         <g shapeRendering="crispEdges">
@@ -62,7 +64,7 @@ export function Frame({ stage, bars, grid }: { stage: Stage; bars: "home" | "wor
             const x = colAt(stage, Math.floor(i / 2)) + (i % 2 ? COL + stage.gc - 0.5 : 0.5);
             return <line key={i} className={i === 0 || i === stage.cols * 2 - 1 ? "mg" : ""} x1={x} x2={x} y1={MARGIN + 0.5} y2={h - MARGIN + 0.5} />;
           })}
-          {[MARGIN + 0.5, h - MARGIN + 0.5].map((y) => <line key={y} className="mg" x1={MARGIN + 0.5} x2={w - MARGIN + 0.5} y1={y} y2={y} />)}
+          {[MARGIN + 0.5, h - MARGIN + 0.5].map((y) => <line key={y} className="mg" x1={MARGIN + 0.5} x2={xr} y1={y} y2={y} />)}
         </svg>
       )}
     </>
