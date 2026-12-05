@@ -2358,6 +2358,7 @@
   function setBal(on) {
     mBal.hidden = !on; cancelAnimationFrame(mb.raf); clearTimeout(mb.wait); mb.on = on;
     if (!on) { mBall.style.display = 'none'; return; }
+    askTilt();
     if (!mBall.style.backgroundImage) mBall.style.backgroundImage = getComputedStyle(document.getElementById('ball')).backgroundImage;
     mb.ang = mb.tgt = 0; mb.score = 0; mb.shown = 0; mScore.textContent = '점수 0'; mSpawn();
     mb.t = performance.now(); mb.raf = requestAnimationFrame(mLoop);
@@ -2390,6 +2391,20 @@
     }
     mb.raf = requestAnimationFrame(mLoop);
   }
+  /* 휴대폰을 좌우로 기울인 만큼 막대도 기울어짐 (손가락으로 끄는 중에는 손가락 우선). 아이폰은 처음 한 번 허용을 물음 */
+  let tiltAsked = false;
+  function askTilt() {
+    if (tiltAsked) return; tiltAsked = true;
+    const D = window.DeviceOrientationEvent;
+    if (D && typeof D.requestPermission === 'function') D.requestPermission().catch(() => { tiltAsked = false; });
+  }
+  addEventListener('deviceorientation', e => {
+    if (!mb.on || mb.drag || e.gamma == null) return;
+    const turned = (screen.orientation && screen.orientation.angle) || window.orientation || 0;   // 가로로 들었을 때는 앞뒤 기울기가 좌우
+    const tilt = turned === 90 ? e.beta : turned === -90 || turned === 270 ? -e.beta : e.gamma;
+    mb.tgt = Math.max(-MMAX, Math.min(MMAX, tilt * 1.2));
+  });
+  mBal.addEventListener('pointerdown', askTilt);
   /* 손가락으로 끈 만큼 기울기 (오른쪽으로 끌면 오른쪽이 내려감). 손을 떼도 그 기울기 유지 */
   mBal.addEventListener('pointerdown', e => { mb.drag = true; mb.px = e.clientX; mBal.setPointerCapture(e.pointerId); });
   mBal.addEventListener('pointermove', e => { if (!mb.drag) return; const k = stage.getBoundingClientRect().width / stage.offsetWidth; mb.tgt = Math.max(-MMAX, Math.min(MMAX, mb.tgt + (e.clientX - mb.px) / k * 0.35)); mb.px = e.clientX; });
