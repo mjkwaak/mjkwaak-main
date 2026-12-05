@@ -1208,6 +1208,7 @@
     ride: t => { metal(t, .09, 1.1, 5000, 9000); osc(t, 'sine', 3100, 3050, .2, .05, .001, .9); nz(t, 0, 'highpass', 9000, .6, .06, .001, .25); },
     tomS: t => drumTom(t, 210, .55), tomM: t => drumTom(t, 150, .75), tomF: t => drumTom(t, 98, 1.05)
   };
+  window.legacyDrum = name => { ensureAudio(); if (!actx) return; kit(); setBus(.28); DRUM[name](actx.currentTime + .005); };
   // [소리, 입력되는 글자, 왼쪽 목록 줄 번호]
   const KEYS = { Space: ['bass', 'Space', 1], ShiftLeft: ['hihat', 'Shift', 2], ShiftRight: ['hihat', 'Shift', 2], KeyW: ['crash', 'W', 3], Enter: ['ride', 'Enter', 4], NumpadEnter: ['ride', 'Enter', 4],
     ArrowLeft: ['snare', '⇦', 5], ArrowUp: ['tomS', '⇧', 5], ArrowDown: ['tomM', '⇩', 5], ArrowRight: ['tomF', '⇨', 5] };
@@ -1909,6 +1910,9 @@
   .flow.intro { display: none; }
   /* 영화 (인디자인 6p) : 위 Favorites (틀 윗선 165), Grid 아래 영화 (433 ~ 아래 여백선) */
   .flow.favs { top: 165px; }
+  #mFilmT { position: absolute; left: 13px; right: 13px; top: 446px; text-align: center; color: #fff; mix-blend-mode: difference; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 1; }
+  #mFilmT.on { opacity: 1; }
+  #mFilmV { touch-action: pan-y; }
   #mFilmV { position: absolute; left: 13px; right: 13px; top: 433px; height: calc(var(--h) - 446px - var(--dy)); width: calc(100% - 26px); object-fit: cover; background: #000; pointer-events: auto; }
   .flow .fav { padding-left: 24px; text-indent: -12px; }
 
@@ -1919,6 +1923,15 @@
   #mBooks p:not(.intro)::after { content: " ¶"; opacity: 0; transition: opacity .2s ease; }
   #mBooks p.on::after { opacity: 1; }
   #mB3 { position: absolute; left: 50%; top: var(--mid); width: 0; height: 0; z-index: 1; perspective: 1400px; pointer-events: none; }
+  /* 음악 (모바일) : Grid 아래 안내 문장(고정), 그 아래 첫 단 = 누르는 키, 둘째 단부터 = 누른 키가 입력됨 (아래 여백선까지 차면 한 줄씩 위로, Grid 줄 아래에서 잘림) */
+  #mMus { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-size: 14px; line-height: 21px; letter-spacing: -.1px; }
+  #mMusHd { position: absolute; left: 13px; top: calc(var(--mid) + 27px); white-space: nowrap; }
+  #mKeys { position: absolute; left: 13px; top: calc(var(--mid) + 59px); width: 54px; pointer-events: auto; }
+  #mKeys span { display: block; padding: 4px 0; margin: -4px 0; cursor: pointer; -webkit-user-select: none; user-select: none; transition: color .12s; }
+  #mKeys .ar { display: flex; justify-content: space-between; }
+  #mKeys .ar span { display: inline-block; padding: 4px 3px; margin: -4px -3px; }
+  #mKeys span.hit { color: #8c8c8c; }
+  #mType { left: calc(72px + var(--g)); right: 13px; top: calc(var(--mid) + 59px); bottom: 13px; overflow-y: auto; overflow-x: hidden; word-break: keep-all; }
   /* 밸런스 : 막대는 화면 정중앙, 손가락을 좌우로 끌면 그 방향으로 기울어짐 */
   #mBal { position: absolute; inset: 0; z-index: 2; pointer-events: auto; touch-action: none; overflow: hidden; }
   #mBar { position: absolute; left: 50%; top: var(--mid); height: 26px; margin-top: -13px; box-sizing: border-box; border: 1px solid #000; transform-origin: 50% 50%; }
@@ -2044,6 +2057,7 @@
     </div>
     <div id="mB3" hidden></div>
     <div class="scr" id="mBooks" hidden></div>
+    <div id="mMus" hidden><p id="mMusHd">지정된 키를 눌러 연주하세요.</p><div id="mKeys"></div><div class="scr" id="mType"></div></div>
     <div id="mBal" hidden><div id="mBar"></div><div id="mBall"></div><span id="mScore">점수 0</span></div>
     <div class="scr" id="phScroll" hidden></div>
   </section>
@@ -2145,7 +2159,24 @@
   /* 영화 : 소리 없이 자동 재생, 누르면 소리 켜기/끄기. 다른 화면으로 가면 멈춤 */
   const mFilmV = el('video', '', $('film')); mFilmV.id = 'mFilmV'; mFilmV.muted = true; mFilmV.loop = true; mFilmV.playsInline = true; mFilmV.preload = 'none';
   mFilmV.setAttribute('playsinline', ''); mFilmV.src = document.getElementById('filmV').getAttribute('src');
-  mFilmV.addEventListener('click', () => { mFilmV.muted = !mFilmV.muted; mFilmV.play().catch(() => {}); });
+  /* 한 번 누르기 = 소리 켜기/끄기, 손가락을 좌우로 끌기 = 앞뒤로 이동 (화면 1칸 = 1초) */
+  const mFilmT = el('span', '', $('film')); mFilmT.id = 'mFilmT';
+  const tfmt = x => { x = Math.max(0, Math.floor(x)); const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), s2 = x % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s2).padStart(2, '0'); };
+  const fv = { down: false, sx: 0, sy: 0, t0: 0, seek: false };
+  mFilmV.addEventListener('pointerdown', e => { fv.down = true; fv.seek = false; fv.sx = e.clientX; fv.sy = e.clientY; fv.t0 = mFilmV.currentTime; });
+  mFilmV.addEventListener('pointermove', e => {
+    if (!fv.down) return; const k = stage.getBoundingClientRect().width / stage.offsetWidth, dx = (e.clientX - fv.sx) / k;
+    if (!fv.seek && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - fv.sy) / k) { fv.seek = true; mFilmV.setPointerCapture(e.pointerId); }
+    if (!fv.seek) return;
+    const d = mFilmV.duration || 0, t = Math.max(0, Math.min(d ? d - 1 : 1e9, fv.t0 + dx));
+    mFilmV.currentTime = t; mFilmT.textContent = tfmt(t) + (d ? ' / ' + tfmt(d) : ''); mFilmT.classList.add('on');
+  });
+  ['pointerup', 'pointercancel'].forEach(n => mFilmV.addEventListener(n, () => {
+    if (!fv.down) return; fv.down = false;
+    if (fv.seek) { setTimeout(() => mFilmT.classList.remove('on'), 700); mFilmV.play().catch(() => {}); return; }
+    mFilmV.muted = !mFilmV.muted; mFilmV.play().catch(() => {});
+    mFilmT.textContent = mFilmV.muted ? '소리 끔' : '소리 켬'; mFilmT.classList.add('on'); clearTimeout(fv.tm); fv.tm = setTimeout(() => mFilmT.classList.remove('on'), 700);
+  }));
 
   /* 사진을 찍습니다 (3p) : 목록은 위에 고정, 사진은 그 밑으로 세로 스크롤 */
   const photo = $('photo'), phScroll = $('phScroll');
@@ -2185,9 +2216,18 @@
     selectCam('');
     setDraw(key === 'draw');
     setBal(key === 'balance');
+    $('mMus').hidden = key !== 'music'; if (key === 'music') $('mType').textContent = '';
     if (key === 'film') mFilmV.play().catch(() => {}); else mFilmV.pause();
     render();
   }
+
+  /* ───── 음악 (모바일) : 키보드 대신 키 이름을 손가락으로 누름 ───── */
+  const mKeys = $('mKeys'), mType = $('mType');
+  const mk = (parent, label, drum, typed) => { const b = el('span', '', parent, label); b.setAttribute('role', 'button');
+    b.addEventListener('pointerdown', e => { e.preventDefault(); window.legacyDrum && window.legacyDrum(drum); mType.append(typed + ' '); mType.scrollTop = mType.scrollHeight;
+      b.classList.add('hit'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('hit'), 120); }); };
+  [['Space', 'bass'], ['Shift', 'hihat'], ['W', 'crash'], ['Enter', 'ride']].forEach(([l, d]) => mk(mKeys, l, d, l));
+  const ar = el('div', 'ar', mKeys); [['⇧', 'tomS'], ['⇨', 'tomF'], ['⇩', 'tomM'], ['⇦', 'snare']].forEach(([l, d]) => mk(ar, l, d, l));
 
   /* ───── 밸런스 (모바일) : 데스크톱과 같은 물리, 막대 폭 = 화면 폭의 80% ───── */
   const mBal = $('mBal'), mBar = $('mBar'), mBall = $('mBall'), mScore = $('mScore');
