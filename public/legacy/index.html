@@ -342,6 +342,8 @@
   #chReels .reel:nth-child(2) { left: calc(810px + 5 * var(--gc, 0px)); }
   #chReels .reel:nth-child(3) { left: calc(967.4px + 6 * var(--gc, 0px)); }
   #chReels .reel:nth-child(4) { left: calc(1124.8px + 7 * var(--gc, 0px)); }
+  /* 영화 · 우연성 : 누르면 바로 나타나고 바로 사라짐 (페이드 없음) */
+  #film, #filmCap, #filmIcon, #chUi, #chReels { transition: none !important; }
   #chReels .strip { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
   #chReels .cell { width: 100%; display: flex; align-items: center; justify-content: center; }
   #chReels .reel { container-type: size; }
