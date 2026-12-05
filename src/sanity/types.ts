@@ -11,6 +11,10 @@ export type MediaItem = {
   height?: number | null;
   url?: string | null;
   file?: string | null;
+  /** Sanity 크롭 (0~1 비율) */
+  crop?: { top?: number; bottom?: number; left?: number; right?: number } | null;
+  /** 시계 방향 회전 0 · 90 · 180 · 270 */
+  rotate?: number | null;
 };
 
 export type Layout = "single" | "row" | "column";

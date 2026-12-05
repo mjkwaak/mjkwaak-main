@@ -9,12 +9,31 @@ export const usable = (m: MediaItem | null | undefined): m is MediaItem =>
 
 /** 세로 / 가로 */
 export function ratioOf(m: MediaItem) {
-  if (m._type === "image") return m.width && m.height ? m.height / m.width : 1.414;
+  if (m._type === "image") {
+    const r = imageRect(m);
+    if (!r) return 1.414;
+    return m.rotate === 90 || m.rotate === 270 ? r[2] / r[3] : r[3] / r[2];
+  }
   const [w, h] = (m.ratio || (m._type === "videoItem" ? "16:9" : "4:3")).split(":").map(Number);
   return w && h ? h / w : 9 / 16;
 }
 
-export const imageUrl = (m: MediaItem) => `${m.src}?w=1800&fit=max&auto=format&q=85`;
+/** 크롭 적용 후 잘라낼 픽셀 범위 [x, y, w, h] */
+function imageRect(m: MediaItem) {
+  if (!m.width || !m.height) return null;
+  const c = m.crop || {};
+  const x = Math.round((c.left || 0) * m.width), y = Math.round((c.top || 0) * m.height);
+  const w = Math.max(1, Math.round((1 - (c.left || 0) - (c.right || 0)) * m.width));
+  const h = Math.max(1, Math.round((1 - (c.top || 0) - (c.bottom || 0)) * m.height));
+  return [x, y, w, h] as const;
+}
+
+export const imageUrl = (m: MediaItem) => {
+  const r = imageRect(m);
+  const cropped = r && (r[0] || r[1] || r[2] !== m.width || r[3] !== m.height);
+  const or = m.rotate && [90, 180, 270].includes(m.rotate) ? `&or=${m.rotate}` : "";
+  return `${m.src}?${cropped ? `rect=${r.join(",")}&` : ""}w=1800&fit=max&auto=format&q=85${or}`;
+};
 
 /** YouTube · Vimeo 주소를 끼워 넣기용 주소로 */
 export function videoEmbed(url: string) {

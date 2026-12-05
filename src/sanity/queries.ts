@@ -6,7 +6,8 @@ const media = `{
   "width": asset->metadata.dimensions.width,
   "height": asset->metadata.dimensions.height,
   url,
-  "file": file.asset->url
+  "file": file.asset->url,
+  crop, rotate
 }`;
 
 export const WORK_PAGE_QUERY = defineQuery(`{
