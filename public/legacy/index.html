@@ -518,7 +518,7 @@
         <div class="tv" id="tv">
           <img src="assets/img/tv.jpg" alt="">
           <div class="tv-glass"><video id="filmV" playsinline preload="metadata" preload="none"
-            src="https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_720p_512kb.mp4"></video></div>
+            src="assets/video/notld.mp4"></video></div>
           <div class="dial" id="knobVol" style="left:27.3%;top:76.7%"><i></i></div>
           <div class="dial" id="knobSeek" style="left:70.6%;top:76.9%"><i></i></div>
         </div>
@@ -1931,7 +1931,7 @@
   .flow { position: absolute; left: 13px; right: 13px; line-height: 20px; letter-spacing: -.2px; font-weight: 500; word-break: keep-all; }
   .flow.intro { display: none; }
   /* 영화 (인디자인 6p) : 위 Favorites (틀 윗선 165), Grid 아래 영화 (433 ~ 아래 여백선) */
-  .flow.favs { top: 165px; }
+  .flow.favs { top: 340.6px; font-weight: 400; font-size: 14px; line-height: 21px; letter-spacing: -.1px; }   /* 책 소개와 같은 위치 : mid - 65 */
   #mFilmT { position: absolute; left: 13px; right: 13px; top: 446px; text-align: center; color: #fff; mix-blend-mode: difference; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 1; }
   #mFilmT.on { opacity: 1; }
   #mFilmV { touch-action: pan-y; }
@@ -1948,7 +1948,7 @@
   /* 음악 (모바일) : Grid 아래 안내 문장(고정), 그 아래 첫 단 = 누르는 키, 둘째 단부터 = 누른 키가 입력됨 (아래 여백선까지 차면 한 줄씩 위로, Grid 줄 아래에서 잘림) */
   #mMus { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-size: 14px; line-height: 21px; letter-spacing: -.1px; }
   /* 인디자인 [메인웹_모바일_375_812] 3p : 안내 x13 y167 (폭 113, 두 줄), 키 목록 x13 y433, 입력 상자 x131 y433 폭 172 */
-  #mMusHd { position: absolute; left: calc(72px + var(--g));   /* 사진 페이지 글(2단)과 같은 단 */ top: calc(var(--mid) - 72.1px);   /* 인디자인 글상자(y167~375)는 아래 정렬 : 두 줄의 밑이 375 (Grid 바로 위) */ width: 113px; word-break: keep-all; }
+  #mMusHd { position: absolute; left: 13px; top: calc(var(--mid) - 65px); line-height: 21px; letter-spacing: -.1px;   /* 책 소개 글과 같은 위치·행간 */ word-break: keep-all; }
   #mKeys { position: absolute; left: calc(72px + var(--g)); top: calc(var(--mid) + 24.9px); width: 54px; pointer-events: auto; }
   #mKeys span { display: block; padding: 4px 0; margin: -4px 0; cursor: pointer; -webkit-user-select: none; user-select: none; transition: color .12s; }
   #mKeys span.hit { color: #8c8c8c; }
@@ -1960,7 +1960,7 @@
   #mBar { position: absolute; left: 50%; top: var(--mid); height: 26px; margin-top: -13px; box-sizing: border-box; border: .35px solid #000;   /* 재단선보다 살짝 얇게 */ transform-origin: 50% 50%; }
   #mBar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #mBall { position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: center / 100% 100% no-repeat; display: none; }
-  #mScore { position: absolute; left: 13px; top: calc(var(--mid) + 10px);   /* Grid 바로 아랫줄, 왼쪽 여백선 */ text-align: left; line-height: 20px; }
+  #mScore { position: absolute; right: 13px; top: calc(var(--mid) + 29px);   /* Grid 아래 한 줄 띄움, 오른쪽 여백선 */ text-align: right; line-height: 20px; }
   #mB3 .b3 { position: absolute; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; will-change: transform; }
   #mB3.in .f { animation: mb3In .5s ease; }   /* 나타나는 효과는 바깥 틀에 : 3D 본체에 걸면 아이폰에서 효과 동안 평면으로 그려져 책등이 늦게 보임 */
   @keyframes mb3In { from { opacity: 0; } }
@@ -2080,7 +2080,7 @@
     </div>
     <div id="mB3" hidden></div>
     <div class="scr" id="mBooks" hidden></div>
-    <div id="mMus" hidden><p id="mMusHd">지정된 키를 눌러 연주하세요.</p><div id="mKeys"></div><div class="scr" id="mType"></div></div>
+    <div id="mMus" hidden><p id="mMusHd">지정된 키를 눌러<br>연주하세요.</p><div id="mKeys"></div><div class="scr" id="mType"></div></div>
     <div id="mBal" hidden><div id="mBar"></div><div id="mBall"></div><span id="mScore">점수 0</span></div>
     <div class="scr" id="phScroll" hidden></div>
   </section>
@@ -2112,7 +2112,7 @@
 
   <!-- Grid · Captions -->
   <div class="fg" style="z-index:4">
-    <span class="t btn tool" id="gridBtn" role="button" hidden><span>Grid (off )</span></span>
+    <span class="t btn tool right" id="gridBtn" role="button" hidden><span>Grid (off )</span></span>
     <span class="t btn tool" id="capBtn" role="button" style="top:var(--mid)" hidden><span>Captions (on)</span></span>
   </div>
 </div>
@@ -2210,9 +2210,7 @@
   const filmBox = el('div', 'flow intro', $('film')), favBox = el('div', 'flow favs', $('film'));
   el('p', '', filmBox, '영화를 봅니다.');
   el('p', '', filmBox, ['영화를 봅니다.', '좋아하는 취미지만 많은 영화를 보진 않았습니다.', '그래서 영화를 좋아한다고 말하기 부끄러워지는 때가 종종 찾아오더군요.', '최근엔 보고 싶었던 영화의 재개봉이 잦아져 놓치지 않기 위해 노력하고', '있습니다. 거리가 가장 가까운 라이카 시네마를 자주 갑니다.'].slice(1).join(' '));
-  const favs = ['Favorites', 'The Coffee Table, Caye Casas, 2022', 'Gattaca, Andrew Niccol, 1997', 'Amadeus, Milos Forman, 1984', 'The Substance, Coralie Fargeat, 2024', 'Eternal Sunshine, Michel Gondry, 2004', 'Fight Club, David Fincher, 1999', 'Everything Everywhere All at Once,', 'Daniel Kwan & Daniel Scheinert, 2022', 'Princess Mononoke, Hayao Miyazaki, 1997', 'Bones and All, Luca Guadagnino, 2022', 'The End of Evangelion,', 'Hideaki Anno & Kazuya Tsurumaki, 1997', 'Summer Wars, Mamoru Hosoda, 2009'];
-  el('p', '', favBox, favs[0]);
-  favs.slice(1).join('\n').replace('at Once,\n', 'at Once, ').split('\n').forEach(s => el('p', 'fav', favBox, s));
+  favBox.innerHTML = '<p><i>Night of the Living Dead</i> (George A. Romero, 1968)</p>';   /* 책 페이지 소개 글과 같은 자리 */
   /* 영화 : 소리 없이 자동 재생, 누르면 소리 켜기/끄기. 다른 화면으로 가면 멈춤 */
   const mFilmV = el('video', '', $('film')); mFilmV.id = 'mFilmV'; mFilmV.muted = true; mFilmV.loop = true; mFilmV.playsInline = true; mFilmV.preload = 'none';
   mFilmV.setAttribute('playsinline', ''); mFilmV.src = document.getElementById('filmV').getAttribute('src');
@@ -2232,7 +2230,6 @@
     if (!fv.down) return; fv.down = false;
     if (fv.seek) { setTimeout(() => mFilmT.classList.remove('on'), 700); mFilmV.play().catch(() => {}); return; }
     mFilmV.muted = !mFilmV.muted; mFilmV.play().catch(() => {});
-    mFilmT.textContent = mFilmV.muted ? '소리 끔' : '소리 켬'; mFilmT.classList.add('on'); clearTimeout(fv.tm); fv.tm = setTimeout(() => mFilmT.classList.remove('on'), 700);
   }));
 
   /* 사진을 찍습니다 (3p) : 목록은 위에 고정, 사진은 그 밑으로 세로 스크롤 */
@@ -2275,7 +2272,7 @@
     setDraw(key === 'draw');
     setBal(key === 'balance');
     $('mMus').hidden = key !== 'music'; if (key === 'music') $('mType').textContent = '';
-    $('gridBtn').classList.toggle('right', key === 'music');   // 음악 화면만 Grid 를 오른쪽 여백선에 맞춤
+    $('gridBtn').classList.add('right');   // 나 페이지 Grid 는 늘 오른쪽 여백선
     if (key === 'film') mFilmV.play().catch(() => {}); else mFilmV.pause();
     render();
   }
