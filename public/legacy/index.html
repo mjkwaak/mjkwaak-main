@@ -1980,7 +1980,7 @@
   .cam .t.sym { position: absolute; left: .5px; top: 0; font-size: 14.5px; }
   #photo.has-sel .cam:not(.on) { color: #8c8c8c; }
   #phScroll { left: 0; right: 0; top: 13px; bottom: 13px; overflow-x: hidden; overflow-y: auto; z-index: 1; }
-  #phList { padding-top: calc(434.4px + var(--dy)); animation: phIn .25s ease both; }          /* 첫 사진 윗선 = 432.9 */
+  #phList { padding-top: calc(439px + var(--dy));   /* 첫 사진 윗선 : Film 과 Canon 줄 사이 */ animation: phIn .25s ease both; }          /* 첫 사진 윗선 = 432.9 */
   #phList img { display: block; width: calc(231px + var(--g) * 4); height: auto; margin-left: calc(72px + var(--g)); -webkit-user-drag: none; }
   #phList img + img { margin-top: 5px; }
   @keyframes phIn { from { opacity: 0; } to { opacity: 1; } }
