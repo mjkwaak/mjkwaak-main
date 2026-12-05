@@ -55,7 +55,9 @@ export function slidesOf(work: Work): { key: string; layout: Layout; items: Medi
  * 위·아래 여백선 안에 들어가는 가장 넓은 단 수를 골라 가운데에 놓음. 어떤 비율의 이미지를 올려도 자동으로 적용.
  */
 export function slideBoxes(s: Stage, layout: Layout, items: MediaItem[]): Box[] {
-  const room = s.height - 2 * MARGIN;
+  // 위쪽은 캡션 켬 이미지 시작선(60)보다 올라가지 않게, 아래쪽은 여백선까지
+  const TOP = 60;
+  const room = s.height - TOP - MARGIN;
   const ratios = items.map(ratioOf);
   const pair = items.length > 1;
   const row = pair && layout !== "column";
@@ -71,10 +73,10 @@ export function slideBoxes(s: Stage, layout: Layout, items: MediaItem[]): Box[] 
   const w = span(s, n) * fit;
   if (row) {
     const first = Math.floor(s.cols / 2) - n;
-    return ratios.map((r, i) => ({ left: colAt(s, first + i * n), top: (s.height - w * r) / 2, width: w, height: w * r }));
+    return ratios.map((r, i) => ({ left: colAt(s, first + i * n), top: TOP + (room - w * r) / 2, width: w, height: w * r }));
   }
   const left = colAt(s, Math.floor((s.cols - n) / 2));
-  let top = (s.height - heightFor(n) * fit) / 2;
+  let top = TOP + (room - heightFor(n) * fit) / 2;
   return ratios.map((r) => {
     const box = { left, top, width: w, height: w * r };
     top += w * r + GUTTER;
