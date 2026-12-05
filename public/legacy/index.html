@@ -475,6 +475,8 @@
   body.b12[data-view="me"] #b12 li { pointer-events: auto; }
   #b12 li::after { content: " ¶"; opacity: 0; transition: opacity .2s ease; }
   #b12 li:hover::after, #b12 li.sel::after { opacity: 1; }
+  #b12 li { transition: color .2s ease; }
+  #b12 ul:has(li.sel) li:not(.sel) { color: #8c8c8c; }   /* 책 하나를 고르면 나머지 문장은 회색 */
 
 
   /* ───────── 우연성 : 슬롯머신 ───────── */
@@ -2002,6 +2004,8 @@
   #mBooks p.no3d { cursor: default; }
   #mBooks p:not(.intro)::after { content: " ¶"; display: inline-block; width: 0; white-space: pre; opacity: 0;   /* 폭 0 : ¶ 때문에 줄이 넘어가지 않게 */ transition: opacity .2s ease; }
   #mBooks p.on::after { opacity: 1; }
+  #mBooks p { transition: color .2s ease; }
+  #mBooks:has(p.on) p:not(.on):not(.intro) { color: #8c8c8c; }   /* 책 하나를 고르면 나머지 문장은 회색 */
   #mB3 { position: absolute; left: 50%; top: var(--mid); width: 0; height: 0; z-index: 1; pointer-events: none; }
   /* 음악 (모바일) : Grid 아래 안내 문장(고정), 그 아래 첫 단 = 누르는 키, 둘째 단부터 = 누른 키가 입력됨 (아래 여백선까지 차면 한 줄씩 위로, Grid 줄 아래에서 잘림) */
   #mMus { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-size: 14px; line-height: 21px; letter-spacing: -.1px; }
