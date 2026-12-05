@@ -41,6 +41,7 @@ export type WorkPageData = {
 export type Book = {
   _id: string;
   title: string;
+  no3d?: boolean | null;
   author: string;
   translator?: string;
   publisher: string;

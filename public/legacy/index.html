@@ -1902,6 +1902,7 @@
     ul.textContent = '';
     data.forEach(b => {
       const li = document.createElement('li'); li.textContent = line(b); ul.appendChild(li);
+      if (b.no3d) { li.style.cursor = 'default'; return; }   /* Sanity '3D 책 쓰지 않기' : 목록에만 */
       li.addEventListener('click', () => {
         const on = li.classList.contains('sel');
         window.clearList12();
@@ -1972,6 +1973,7 @@
   #mBooks { left: 13px; right: 13px; top: 13px; bottom: 13px; padding-top: calc(var(--mid) - 78px); box-sizing: border-box; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; z-index: 2; font-size: 14px; line-height: 21px; letter-spacing: -.1px; word-break: keep-all; }
   #mBooks p { margin-left: calc(59px + var(--g)); margin-right: calc(59px + var(--g)); cursor: pointer; }   /* 가운데 4단 (2~5단)만 */
   #mBooks p.intro { margin: 0 0 46.5px; cursor: default; }
+  #mBooks p.no3d { cursor: default; }
   #mBooks p:not(.intro)::after { content: " ¶"; display: inline-block; width: 0; white-space: pre; opacity: 0;   /* 폭 0 : ¶ 때문에 줄이 넘어가지 않게 */ transition: opacity .2s ease; }
   #mBooks p.on::after { opacity: 1; }
   #mB3 { position: absolute; left: 50%; top: var(--mid); width: 0; height: 0; z-index: 1; pointer-events: none; }
@@ -2479,7 +2481,7 @@
     if (!bookData) { try { bookData = await (await fetch('/api/books')).json(); } catch { bookData = []; } }
     mBooks.textContent = '';
     const intro = el('p', 'intro', mBooks, '소장 중인 책입니다.'); el('br', '', intro); intro.append('교환 독서는 언제나 환영합니다.');
-    bookData.forEach(b => { const p = el('p', '', mBooks); const l1 = el('span', '', p, `${b.author}, 『${b.title}』,`); p.append(' '); const l2 = el('span', '', p, [b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.'); p._l1 = l1; p._l2 = l2; p.addEventListener('click', () => { if (bk.moved) { bk.moved = false; return; } const on = p.classList.contains('on'); closeBook(); if (!on) { p.classList.add('on'); openBookM(b); } }); });
+    bookData.forEach(b => { const p = el('p', '', mBooks); const l1 = el('span', '', p, `${b.author}, 『${b.title}』,`); p.append(' '); const l2 = el('span', '', p, [b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.'); p._l1 = l1; p._l2 = l2; if (b.no3d) { p.classList.add('no3d'); return; } p.addEventListener('click', () => { if (bk.moved) { bk.moved = false; return; } const on = p.classList.contains('on'); closeBook(); if (!on) { p.classList.add('on'); openBookM(b); } }); });
     bookBreaks();
     mBooks.scrollTop = 0;
     // 목록이 뜨면 책등·표지를 미리 받아 둠 (누르는 순간 바로 보이게)

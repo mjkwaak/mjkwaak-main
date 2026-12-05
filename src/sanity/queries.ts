@@ -1,7 +1,7 @@
 import { defineQuery } from "next-sanity";
 
 const media = `{
-  _key, _type, alt, title, ratio, outline,
+  _key, _type, alt, title, ratio, "outline": noOutline != true,
   "src": asset->url,
   "width": asset->metadata.dimensions.width,
   "height": asset->metadata.dimensions.height,
@@ -25,7 +25,7 @@ export const WORK_PAGE_QUERY = defineQuery(`{
 
 /** 나 Me › 책을 읽습니다 */
 export const BOOKS_QUERY = defineQuery(`*[_type == "book" && hidden != true] | order(orderRank) {
-  _id, title, author, translator, publisher, year, pages, width, height,
+  _id, title, author, translator, publisher, year, pages, width, height, no3d,
   "front": front.asset->url, "spine": spine.asset->url, "back": back.asset->url
 }`);
 
