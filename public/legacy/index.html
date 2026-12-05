@@ -306,7 +306,7 @@
   body.drawing.erasing { cursor: cell; }
   .knob-lb { position: absolute; transform: translateX(-50%); font-size: 18px; letter-spacing: -0.05em; white-space: nowrap; pointer-events: none; }
   /* 음악 (인디자인 [메인웹_1128] 13p) : 왼쪽 둘째 단 = 안내·키 목록(고정), 셋째~아홉째 단 상자 = 누른 키가 입력됨 (상자를 넘으면 앞에서부터 지워짐) */
-  .mus { position: absolute; top: 529px; font-size: 18px; line-height: 29px; letter-spacing: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+  .mus { position: absolute; top: 523.3px; font-size: 18px; line-height: 29px; letter-spacing: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
   .mus.show { opacity: 1; }
   #musKeys { left: calc(337px + 2 * var(--gc, 0px));   /* 한 단 오른쪽 */ width: 143px; white-space: nowrap; }
   #musKeys p { transition: color .15s ease; }
@@ -596,7 +596,7 @@
   <div class="vb t"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M1897.13 0V23.5H1920"/></g></svg><svg class="sv slidein" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><rect x="1910" y="30" width="10" height="10" fill="#231f20"/><rect x="1910" y="40" width="10" height="10" fill="#414042"/><rect x="1910" y="50" width="10" height="10" fill="#58595b"/><rect x="1910" y="60" width="10" height="10" fill="#6d6e71"/><rect x="1910" y="70" width="10" height="10" fill="#808285"/><rect x="1910" y="80" width="10" height="10" fill="#939598"/><rect x="1910" y="90" width="10" height="10" fill="#a7a9ac"/><rect x="1910" y="100" width="10" height="10" fill="#bcbec0"/><rect x="1910" y="110" width="10" height="10" fill="#d1d3d4"/><rect x="1910" y="120" width="10" height="10" fill="#e6e7e8"/><rect x="1910" y="130" width="10" height="10" fill="#ffffff"/></svg>
     <div class="tx" id="me" data-go="me"><span>나</span><span class="l2"><i class="sym">‡</i>Me</span></div>
     <div id="wdDescWrap"><div class="wd-txt" id="wdDesc"><p>《부서지는 색의 언어》는 색이 해체되는 순간에 주목하는 가상의 전시입니다. 디지털 노이즈, 염료의 번짐, 빛의 파편을 통해 색이 부서지고 흩어지는 과정을 시각화하며 분해, 해체, 균열과 재구성, 픽셀, 글리치, 불완전함 등의 키워드를 중심으로 키비주얼을 제작하였습니다. 전시 컨셉 및 이미지, 텍스트 정보는 ChatGPT로 만들어진 가상의 정보입니다.</p><p></p><p>노트폴리오 장르에 대응하는 그래픽 디자인 워크숍 1기 수강 결과물입니다.</p><p></p><p>디자인. @dicexotice</p><p>멘토. @limminjae.kr</p><p></p><p class="en">The Language of Shattered Colors is a fictional exhibition that focuses on the moment color comes apart. Through digital noise, bleeding dyes, and fragments of light, it visualizes the process of color breaking and scattering, and the key visual was created around keywords such as decomposition, deconstruction, cracks and reconstruction, pixels, glitches, and imperfection. The exhibition concept, images, and text information are fictional, generated with ChatGPT.</p><p class="en"></p><p class="en">Work from the 1st Notefolio Graphic Design Workshop, responding to genre.</p><p class="en"></p><p class="en">Design. @dicexotice</p><p class="en">Mentor. @limminjae.kr</p></div></div>
-    <div class="meonly" id="listWrap"><div id="list"><span class="btn" data-about>곽민주입니다.</span><span class="btn" data-photo>사진을 찍습니다.</span><span class="btn" data-draw>그림을 그립니다.</span><span class="btn" data-music>음악을 듣습니다.</span><span class="btn" data-film>영화를 봅니다.</span><span class="btn" data-book>책을 읽습니다.</span><span class="btn" data-chance>우연성에 의지합니다.</span><span class="btn" data-balance>밸런스는 중요합니다.</span></div></div>
+    <div class="meonly" id="listWrap"><div id="list"><span class="btn" data-about>곽민주입니다.</span><span class="btn" data-photo>사진을 찍습니다.</span><span class="btn" data-draw>그림을 그립니다.</span><span class="btn" data-music>드럼을 칩니다.</span><span class="btn" data-film>영화를 봅니다.</span><span class="btn" data-book>책을 읽습니다.</span><span class="btn" data-chance>우연성에 의지합니다.</span><span class="btn" data-balance>밸런스는 중요합니다.</span></div></div>
     </div>
   <div class="vb m"><div class="meonly" id="gridWrap"><div id="gridBtn" class="btn" role="button"><span>Grid (off<i class="sp"> </i>)</span></div></div></div>
   <div class="vb m"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M1896 540.5H1922M1909.5 527V553"/><circle cx="1909.5" cy="540.5" r="7"/></g></svg>
@@ -1949,18 +1949,18 @@
   #mMus { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-size: 14px; line-height: 21px; letter-spacing: -.1px; }
   /* 인디자인 [메인웹_모바일_375_812] 3p : 안내 x13 y167 (폭 113, 두 줄), 키 목록 x13 y433, 입력 상자 x131 y433 폭 172 */
   #mMusHd { position: absolute; left: calc(72px + var(--g));   /* 사진 페이지 글(2단)과 같은 단 */ top: calc(var(--mid) - 72.1px);   /* 인디자인 글상자(y167~375)는 아래 정렬 : 두 줄의 밑이 375 (Grid 바로 위) */ width: 113px; word-break: keep-all; }
-  #mKeys { position: absolute; left: calc(72px + var(--g)); top: calc(var(--mid) + 22.4px); width: 54px; pointer-events: auto; }
+  #mKeys { position: absolute; left: calc(72px + var(--g)); top: calc(var(--mid) + 24.9px); width: 54px; pointer-events: auto; }
   #mKeys span { display: block; padding: 4px 0; margin: -4px 0; cursor: pointer; -webkit-user-select: none; user-select: none; transition: color .12s; }
   #mKeys span.hit { color: #8c8c8c; }
   #mKeys span { font-size: 14.5px; line-height: 25px; }   /* 키 버튼만 0.5 크게, 행간 넓게 */
   #gridBtn.right { left: auto; right: 13px; text-align: right; }
-  #mType { left: calc(190px + 3 * var(--g)); width: calc(113px + 2 * var(--g));   /* 입력 칸 : 4~5단 */ top: calc(var(--mid) + 22.4px); bottom: 13px; overflow-y: auto; overflow-x: hidden; word-break: keep-all; }
+  #mType { left: calc(190px + 3 * var(--g)); width: calc(113px + 2 * var(--g));   /* 입력 칸 : 4~5단 */ top: calc(var(--mid) + 24.9px); bottom: 13px; overflow-y: auto; overflow-x: hidden; word-break: keep-all; }
   /* 밸런스 : 막대는 화면 정중앙, 손가락을 좌우로 끌면 그 방향으로 기울어짐 */
   #mBal { position: absolute; inset: 0; z-index: 2; pointer-events: auto; touch-action: none; overflow: hidden; }
   #mBar { position: absolute; left: 50%; top: var(--mid); height: 26px; margin-top: -13px; box-sizing: border-box; border: .35px solid #000;   /* 재단선보다 살짝 얇게 */ transform-origin: 50% 50%; }
   #mBar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #mBall { position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: center / 100% 100% no-repeat; display: none; }
-  #mScore { position: absolute; left: 0; right: 0; bottom: 13px; text-align: center; line-height: 20px; }
+  #mScore { position: absolute; left: 0; right: 0; top: calc(var(--mid) + 26.9px);   /* Grid 아래 한 줄 띄움 : 사진 글 첫 줄과 같은 높이 */ text-align: center; line-height: 20px; }
   #mB3 .b3 { position: absolute; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; will-change: transform; }
   #mB3.in .f { animation: mb3In .5s ease; }   /* 나타나는 효과는 바깥 틀에 : 3D 본체에 걸면 아이폰에서 효과 동안 평면으로 그려져 책등이 늦게 보임 */
   @keyframes mb3In { from { opacity: 0; } }
@@ -2157,7 +2157,7 @@
   el('b', '', $('grid')).style.top = '13px'; el('b', '', $('grid')).style.bottom = '12.5px';
 
   /* ───────── 나 : 목록 (2p) ───────── */
-  const MENU = [['about', '곽민주입니다.'], ['photo', '사진을 찍습니다.'], ['draw', '그림을 그립니다.'], ['music', '음악을 듣습니다.'], ['film', '영화를 봅니다.'], ['book', '책을 읽습니다.'], ['chance', '우연성에 의지합니다.'], ['balance', '밸런스는 중요합니다.']];
+  const MENU = [['about', '곽민주입니다.'], ['photo', '사진을 찍습니다.'], ['draw', '그림을 그립니다.'], ['music', '드럼을 칩니다.'], ['film', '영화를 봅니다.'], ['book', '책을 읽습니다.'], ['chance', '우연성에 의지합니다.'], ['balance', '밸런스는 중요합니다.']];
   const list = $('list');
   let meSel = '';
   const menuBtns = MENU.map(([key, label], i) => {
