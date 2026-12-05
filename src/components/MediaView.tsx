@@ -6,7 +6,7 @@ import { type Box, imageUrl, videoEmbed } from "./media";
 export function MediaView({ item, box, label }: { item: MediaItem; box: Box; label: string }) {
   const video = item._type === "videoItem" && item.url ? videoEmbed(item.url) : null;
   return (
-    <div className="wd-media" style={box}>
+    <div className={`wd-media${item.outline === false ? " no-line" : ""}`} style={box}>
       {item._type === "image" && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={imageUrl(item)} alt={item.alt || label} draggable={false} />

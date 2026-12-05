@@ -26,13 +26,14 @@ const Lines = ({ text, className }: { text?: string | null; className?: string }
 function Media({ m, label, height, width }: { m: MediaItem; label: string; height?: number; width?: number }) {
   const r = ratioOf(m);
   // 세로 줄은 높이를 정수로 : 스크롤 끝에서 마지막 사진 밑선이 그리드 여백선과 어긋나지 않게
+  const line = m.outline === false ? "no-line" : undefined;
   const size = height ? { height, width: height / r } : { width, height: Math.round((width || 0) * r) };
   if (m._type === "image")
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={imageUrl(m)} alt={m.alt || label} draggable={false} loading="lazy" style={size} />;
+    return <img src={imageUrl(m)} alt={m.alt || label} draggable={false} loading="lazy" className={line} style={size} />;
   const embed = m._type === "videoItem" && m.url ? videoEmbed(m.url) : m._type === "linkEmbed" ? m.url : null;
-  if (embed) return <iframe src={embed} title={label} style={size} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen />;
-  if (m.file) return <video src={m.file} controls playsInline preload="metadata" style={size} />;
+  if (embed) return <iframe src={embed} title={label} className={line} style={size} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen />;
+  if (m.file) return <video src={m.file} controls playsInline preload="metadata" className={line} style={size} />;
   return null;
 }
 

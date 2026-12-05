@@ -2,6 +2,8 @@ export type MediaItem = {
   _key: string;
   _type: "image" | "videoItem" | "linkEmbed";
   alt?: string | null;
+  /** false 면 테두리 선 없음 (없으면 켬) */
+  outline?: boolean | null;
   title?: string | null;
   ratio?: string | null;
   src?: string | null;

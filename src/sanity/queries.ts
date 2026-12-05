@@ -1,7 +1,7 @@
 import { defineQuery } from "next-sanity";
 
 const media = `{
-  _key, _type, alt, title, ratio,
+  _key, _type, alt, title, ratio, outline,
   "src": asset->url,
   "width": asset->metadata.dimensions.width,
   "height": asset->metadata.dimensions.height,

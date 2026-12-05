@@ -59,7 +59,7 @@ export function Frame({ stage, bars, grid }: { stage: Stage; bars: "home" | "wor
       {grid && (
         <svg className="grid" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
           {Array.from({ length: stage.cols * 2 }, (_, i) => {
-            const x = colAt(stage, Math.floor(i / 2)) + (i % 2 ? COL + stage.gc : 0) + 0.5;
+            const x = colAt(stage, Math.floor(i / 2)) + (i % 2 ? COL + stage.gc - 0.5 : 0.5);
             return <line key={i} className={i === 0 || i === stage.cols * 2 - 1 ? "mg" : ""} x1={x} x2={x} y1={MARGIN + 0.5} y2={h - MARGIN + 0.5} />;
           })}
           {[MARGIN + 0.5, h - MARGIN + 0.5].map((y) => <line key={y} className="mg" x1={MARGIN + 0.5} x2={w - MARGIN + 0.5} y1={y} y2={y} />)}

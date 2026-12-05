@@ -493,6 +493,10 @@
   /* 나 페이지 안에서 섹션 이동(소개·음악·사진·책 등) 시 서서히 바뀌지 않고 바로 전환 */
   .ab, .mus, .seq, #photo, #photo.show, #books, #books.show, #slot, #slot.show, #b12, .page, .meonly, .wonly { transition: none !important; }
 
+  /* 곽민주입니다 연락처 : 누르면 각 링크로, 호버하면 칼표(†) */
+  a.ab-ln { color: inherit; text-decoration: none; pointer-events: auto; cursor: pointer; position: relative; }
+  #abContact a.ab-ln::after { content: "†"; position: absolute; left: 100%; top: 0; margin-left: 4px; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-weight: 400; letter-spacing: -1px; text-indent: 0; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+  #abContact a.ab-ln:hover::after { opacity: 1; }
 </style>
 </head>
 <body data-view="home">
@@ -2152,6 +2156,24 @@
   column($('about'), 72, [[428.5, 'Work Experience', 0, 1], [461.8, '2026'], [480.8, '일상의실천', 1], [499.8, '그래픽 디자인 인턴', 1], [518.8, '(2026.10~)', 1], [556.8, '슈퍼샐러드스터프', 1], [575.8, '그래픽 디자인 인턴', 1], [594.8, '(2026.05~07)', 1]]);
   column($('about'), 249, [[428.5, 'Contact', 0, 1], [461.8, 'Email'], [478.4, 'dicexotice', 1], [495, '@gmail.com', 1], [528.2, 'Instagram'], [544.9, '@dicexotice', 1], [561.5, '@mjkwaak', 1], [594.8, 'Blog'], [611.4, '@xotjrxo', 1], [644.6, 'Apple Music'], [661.2, '@xotjrcop', 1, 1], [694.5, 'Watcha Pedia'], [711.1, 'min', 1]]);
 
+
+  /* 곽민주입니다 연락처 링크 (PC #abContact · 모바일 #about 둘 다) */
+  (() => {
+    const LINKS = { 'dicexotice': 'mailto:dicexotice@gmail.com', '@gmail.com': 'mailto:dicexotice@gmail.com',
+      '@dicexotice': 'https://www.instagram.com/dicexotice/', '@mjkwaak': 'https://www.instagram.com/mjkwaak/',
+      '@xotjrxo': 'https://blog.naver.com/xotjrxo', '@xotjrcop': 'https://music.apple.com/profile/xotjrcop',
+      'min': 'https://pedia.watcha.com/ko-KR/users/36lvXbjaaJxXd' };
+    const wrap = root => root && [...root.querySelectorAll('*')].forEach(e => {
+      if (e.children.length || e.closest('a')) return;
+      const url = LINKS[e.textContent.trim()]; if (!url) return;
+      const a = document.createElement('a'); a.className = 'ab-ln'; a.href = url;
+      if (!url.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      a.addEventListener('click', ev => ev.stopPropagation());
+      a.append(...e.childNodes); e.append(a);
+    });
+    wrap(document.getElementById('abContact')); wrap($('about'));
+    const st = document.createElement('style'); st.textContent = 'a.ab-ln{color:inherit;text-decoration:none;pointer-events:auto;cursor:pointer}'; shadow.appendChild(st);
+  })();
   /* 영화를 봅니다 (4p) */
   const filmBox = el('div', 'flow intro', $('film')), favBox = el('div', 'flow favs', $('film'));
   el('p', '', filmBox, '영화를 봅니다.');
