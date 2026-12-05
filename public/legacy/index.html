@@ -308,7 +308,11 @@
   #musKeys { left: calc(180px + var(--gc, 0px)); width: 143px; white-space: nowrap; }
   #musKeys p { transition: color .15s ease; }
   #musKeys p.hit { color: #8c8c8c; }
-  #musType { left: calc(495px + 3 * var(--gc, 0px)); width: calc(1087.6px + 7 * var(--gc, 0px)); height: 515px; overflow: hidden; word-break: keep-all; }
+  /* 입력 상자 : 위·아래 여백선(화면 끝에서 23) 사이 전체가 스크롤 영역. 첫 줄은 Grid 줄(529)에서 시작, 아래 여백선까지 차면 한 줄씩 위로 올라가고 위 여백선에서 잘림. 휠로 지난 글 보기 */
+  #musType { left: calc(495px + 3 * var(--gc, 0px)); width: calc(1087.6px + 7 * var(--gc, 0px)); top: calc(23px - var(--m, 0px)); height: calc(var(--vh, 1080px) - 46px);
+             padding-top: calc(506px + var(--m, 0px)); box-sizing: border-box; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; word-break: keep-all; }
+  #musType::-webkit-scrollbar { display: none; }
+  #musType.show { pointer-events: auto; }
   .seq { position: absolute; left: 348px; top: 236px; width: 1224px; height: 700px;
          opacity: 0; transform: translateY(14px); pointer-events: none;
          transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -1212,9 +1216,7 @@
     const k = KEYS[code]; if (!k) return false;
     ensureAudio(); if (actx) { kit(); DRUM[k[0]](actx.currentTime + .005); }
     musType.append(k[1] + ' ');
-    while (musType.scrollHeight > musType.clientHeight + 1 && musType.firstChild) {          // 상자를 넘치면 앞의 한 단어씩 지움
-      const t = musType.textContent; const i = t.indexOf(' '); musType.textContent = i < 0 ? '' : t.slice(i + 1);
-    }
+    musType.scrollTop = musType.scrollHeight;                                   // 늘 마지막 줄이 보이게 (아래 여백선까지 차면 위로 한 줄씩)
     const line = musKeys.children[k[2]]; line.classList.add('hit'); clearTimeout(line._t); line._t = setTimeout(() => line.classList.remove('hit'), 120);
     return true;
   }
