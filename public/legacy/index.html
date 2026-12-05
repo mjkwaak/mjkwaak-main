@@ -1918,6 +1918,7 @@
 (() => {
   const URL_ = '/api/books';                              // fe/src/app/api/books (Sanity)
   const thickness = p => (p || 0) / 2 * 0.15 + 2;        // 쪽수 → 두께(mm). be/schemaTypes/book.ts 와 같은 식
+  const depthOf = b => b.spine && b.spineRatio ? b.height * b.spineRatio : thickness(b.pages);   // 책등 이미지가 있으면 그 비율대로 (이미지가 늘어나지 않게)
   const ul = document.getElementById('b12List');
   let data = null;
   const line = b => [b.author, `『${b.title}』`, b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.';
@@ -1933,7 +1934,7 @@
         window.clearList12();
         if (on) { document.getElementById('books').classList.remove('open'); return; }
         li.classList.add('sel');
-        open({ ...b, depth: thickness(b.pages) });
+        open({ ...b, depth: depthOf(b) });
       });
     });
   };
@@ -2484,6 +2485,7 @@
   const mBooks = $('mBooks'), mB3 = $('mB3');
   let bookData = null, bk = { ry: 28, vx: 0, drag: false, px: 0, raf: 0, el: null };
   const thick = p => (p || 0) / 2 * 0.15 + 2;
+  const depthB = b => b.spine && b.spineRatio ? b.height * b.spineRatio : thick(b.pages);   // 책등 이미지가 있으면 그 비율대로
   /* 표지·책등 이미지 : 폭이 아니라 화면에 뜨는 높이(화면의 47%) x 기기 배율로 요청. 폭 900 으로 받던 책등은 아주 길쭉한 큰 이미지가 와서 느렸음 */
   const bImg = u => `${u}?h=${Math.min(1600, Math.ceil(stage.offsetHeight * 0.47 * (stage.getBoundingClientRect().height / stage.offsetHeight) * (devicePixelRatio || 2)))}&fit=max&auto=format`;
   const bPre = new Set(), preB = b => [b.front, b.spine, b.back].forEach(u => { if (u && !bPre.has(u)) { bPre.add(u); new Image().src = bImg(u); } });
@@ -2495,11 +2497,11 @@
     // 책 앞면 폭 = 그리드 가운데 4단 (2단 시작 ~ 5단 끝), 너무 길면 화면 높이 안
     // 기준 : 처음 등장해 멈춘 각도(28°)에서 화면에 보이는 책 전체 폭이 가운데 4단에 딱 맞게 (원근 1400 포함)
     const g = (stage.offsetWidth - 375) / 6, room = 231 + 4 * g, P = 1400, a = 28 * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
-    const span = K => { const w = b.width * K / 2, d = thick(b.pages) * K / 2; const xs = [[-w, d], [w, d], [-w, -d], [w, -d]].map(([x, z]) => { const x2 = x * c + z * sn, z2 = -x * sn + z * c; return x2 * P / (P - z2); }); return [Math.min(...xs), Math.max(...xs)]; };
+    const span = K => { const w = b.width * K / 2, d = depthB(b) * K / 2; const xs = [[-w, d], [w, d], [-w, -d], [w, -d]].map(([x, z]) => { const x2 = x * c + z * sn, z2 = -x * sn + z * c; return x2 * P / (P - z2); }); return [Math.min(...xs), Math.max(...xs)]; };
     let K = room / b.width; for (let i = 0; i < 6; i++) { const [l, r] = span(K); K *= room / (r - l); }
     K = Math.min(K, (stage.offsetHeight - 120) / b.height);
     const [sl, sr] = span(K); mB3.style.marginLeft = -(sl + sr) / 2 + 'px';   // 보이는 책의 가운데를 화면 가운데로
-    const W = b.width * K, H = b.height * K, D = thick(b.pages) * K;
+    const W = b.width * K, H = b.height * K, D = depthB(b) * K;
     mB3.textContent = ''; mB3.hidden = false; stage.classList.add('bookdrag'); mB3.classList.remove('in'); void mB3.offsetWidth; mB3.classList.add('in');
     const box = el('div', 'b3', mB3); bk.el = box;
     const img = u => u ? `url("${bImg(u)}")` : 'none';

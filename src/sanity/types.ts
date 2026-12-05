@@ -55,5 +55,7 @@ export type Book = {
   height: number;
   front?: string;
   spine?: string;
+  /** 책등 이미지 가로 ÷ 세로 : 3D 책 두께를 이 비율에 맞춤 */
+  spineRatio?: number;
   back?: string;
 };
