@@ -2143,8 +2143,19 @@
     /* 그리드 : 여백 13, 6단, 간격 5 */
     const px = k * (window.devicePixelRatio || 1), snap = v => Math.round(v * px) / px, lw = Math.max(1, Math.round(.5 * px)) / px;   // 선을 화면 픽셀에 맞춰 모든 선이 같은 굵기로
     [...$('grid').querySelectorAll('i')].forEach((l, i) => { l.style.left = snap(13 + Math.floor(i / 2) * (59 + e / 6) + (i % 2 ? 54 + e / 6 - lw : 0)) + 'px'; l.style.width = lw + 'px'; });
+    fitL();
     $('grid').querySelectorAll('b').forEach((b, i) => { b.style.height = lw + 'px'; if (i) b.style.bottom = (H / k - snap(H / k - 12.5)) + 'px'; else b.style.top = snap(13) + 'px'; });
   }
+  /* 그래픽 디자인 인턴 : 글이 놓인 단의 끝선(두 줄 중 왼쪽 줄)을 넘을 때만 자간을 살짝 줄임 */
+  function fitL() {
+    const g = parseFloat(stage.style.getPropertyValue('--g')) || 0;
+    shadow.querySelectorAll('.fitL').forEach(e => {
+      e.style.letterSpacing = '-.1px';
+      const r = e.offsetLeft + e.offsetWidth, end = 185 + 3 * g, over = r - end + .2;   // 3단 끝선(4단 앞 두 줄 중 왼쪽 줄)을 넘을 때만
+      if (over > 0) e.style.letterSpacing = (-.1 - over / e.textContent.length) + 'px';
+    });
+  }
+  document.fonts && document.fonts.ready.then(() => fitL());
   function drawMarks(w, h) {
     const cross = (x, y) => `<path d="M${x - 5.5} ${y}h11M${x} ${y - 5.5}v11"/><circle cx="${x}" cy="${y}" r="2.9"/>`;
     $('marks').innerHTML = `<g fill="none" stroke="#000" stroke-width=".5"><path d="M13.25 0v13.25H0M${w - 13.25} 0v13.25H${w}M13.25 ${h}v-12.75H0M${w - 13.25} ${h}v-12.75H${w}"/>${cross(w / 2, 5.2)}${cross(w / 2, h - 5.9)}${cross(5.1, h / 2)}${cross(w - 5.5, h / 2)}</g>`;
@@ -2172,8 +2183,8 @@
   /* 곽민주입니다 (2p) */
   ['곽민주입니다.', '그래픽 · 편집 디자인을 합니다.', '디지털 작업과 수작업, 동적 매체와 정적 매체', '가리지 않고 열린 태도로 임합니다.', '외주, 협업을 포함한 모든 문의는 메일로 부탁드립니다.']
     .forEach((s, i) => T($('about'), 13, 293 + i * 20, s));   // Grid 위 글 : 밑줄이 Grid 줄에서 16.6 위
-  const column = (parent, x, rows) => rows.forEach(([base, text, ind, md, ls = -.1]) => T(parent, x + (ind ? 22.7 : 0), base + BELOW, text, `letter-spacing:${ls}px;${md ? 'font-weight:500' : ''}`));   // ls : 자간 (그래픽 디자인 인턴은 4단 시작선 앞에서 끝나게 -1.9)
-  column($('about'), 72, [[428.5, 'Work Experience', 0, 1], [461.8, '2026'], [480.8, '일상의실천', 1], [499.8, '그래픽 디자인 인턴', 1, 0, -1.9], [518.8, '(2026.10~)', 1], [556.8, '슈퍼샐러드스터프', 1], [575.8, '그래픽 디자인 인턴', 1, 0, -1.9], [594.8, '(2026.05~07)', 1]]);
+  const column = (parent, x, rows) => rows.forEach(([base, text, ind, md, ls = -.1]) => { const e = T(parent, x + (ind ? 22.7 : 0), base + BELOW, text, `letter-spacing:${ls === 'fit' ? -.1 : ls}px;${md ? 'font-weight:500' : ''}`); if (ls === 'fit') e.classList.add('fitL'); });   // ls 'fit' : 단 끝선을 넘을 때만 자간을 줄임 (fitL)
+  column($('about'), 72, [[428.5, 'Work Experience', 0, 1], [461.8, '2026'], [480.8, '일상의실천', 1], [499.8, '그래픽 디자인 인턴', 1, 0, 'fit'], [518.8, '(2026.10~)', 1], [556.8, '슈퍼샐러드스터프', 1], [575.8, '그래픽 디자인 인턴', 1, 0, 'fit'], [594.8, '(2026.05~07)', 1]]);
   column($('about'), 249, [[428.5, 'Contact', 0, 1], [461.8, 'Email'], [478.4, 'dicexotice', 1], [495, '@gmail.com', 1], [528.2, 'Instagram'], [544.9, '@dicexotice', 1], [561.5, '@mjkwaak', 1], [594.8, 'Blog'], [611.4, '@xotjrxo', 1], [644.6, 'Apple Music'], [661.2, '@xotjrcop', 1], [694.5, 'Watcha Pedia'], [711.1, 'min', 1]]);
 
 
@@ -2258,6 +2269,7 @@
     menuBtns.forEach(([k, b]) => b.classList.toggle('on', k === key));
     list.classList.toggle('has-sel', !!key);
     ['about', 'film', 'photo'].forEach(id => $(id).hidden = id !== key);
+    if (key === 'about') fitL();
     showBooks(key === 'book');
     selectCam('');
     setDraw(key === 'draw');
