@@ -318,13 +318,14 @@
   #musType::-webkit-scrollbar { display: none; }
   #musType.show { pointer-events: auto; }
   /* 그림 (인디자인 [메인웹_1128] 4p) : 셋째 단 Draw + 색 이름, 넷째 단 Eraser · Clear All. 색 이름을 누르면 글자가 그 색이 되고 그 색으로 그림 */
-  #drawUi { left: calc(337px + 2 * var(--gc, 0px)); white-space: nowrap; z-index: 12; }
+  #drawUi { left: calc(337.5px + 2 * var(--gc, 0px)); white-space: nowrap; z-index: 12; }
   #drawUi.show { pointer-events: auto; }
   #drawUi .c2 { position: absolute; left: calc(157.4px + var(--gc, 0px)); top: 0; }
-  #drawUi .dw { position: relative; display: block; padding-left: 18px; cursor: pointer; }
+  #drawUi .dw { position: relative; display: block; padding-left: 23px; cursor: pointer; }   /* 사진 페이지 카메라 목록과 같은 들여쓰기 */
   #drawUi .c2 .dw { padding-left: 0; }
-  #drawUi .dw i { position: absolute; left: .5px; top: 0; font-style: normal; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-size: 16px; opacity: 0; }
+  #drawUi .dw i { position: absolute; left: 5.5px; top: 0; font-style: normal; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-size: 16px; opacity: 0; }
   #drawUi .c2 .dw i { left: -17.5px; }
+  #drawUi .c2 .dw.clr { position: absolute; left: calc(157.4px + var(--gc, 0px)); top: 0; }   /* Clear All : Eraser 오른쪽 단 */
   #drawUi .dw:hover i, #drawUi .dw.on i { opacity: 1; }
   .pen.show, .era.show, .swwrap .sw.open { display: none; }   /* 예전 연필 · 지우개 버튼은 쓰지 않음 */
   .seq { position: absolute; left: 348px; top: 236px; width: 1224px; height: 700px;
@@ -1404,7 +1405,7 @@
     DCOL.forEach(([n, c]) => dEl(drawUi, n, n, () => { color = c; setTool('pen'); dSel(n); }));
     const c2 = document.createElement('div'); c2.className = 'c2'; drawUi.appendChild(c2);
     dEl(c2, 'Eraser', 'erase', () => { setTool('erase'); dSel('erase'); });
-    dEl(c2, 'Clear All', 'clear', () => { strokes = []; redraw(); const p = dBtns.find(b => b[0] === 'clear')[1]; p.classList.add('on'); setTimeout(() => p.classList.remove('on'), 300); }); }
+    dEl(c2, 'Clear All', 'clear', () => { strokes = []; redraw(); const p = dBtns.find(b => b[0] === 'clear')[1]; p.classList.add('on'); setTimeout(() => p.classList.remove('on'), 300); }); dBtns.find(b => b[0] === 'clear')[1].classList.add('clr'); }
   function startDraw() {
     drawUi.classList.add('show'); dSel('');
     drawing = true; penBtn.classList.add('show'); eraBtn.classList.add('show'); color = '#000'; tool = null;
@@ -2478,8 +2479,7 @@
   const MCOL = [['Cyan', '#00aeef'], ['Magenta', '#ec008c'], ['Yellow', '#fff200'], ['Key', '#231f20'], ['Red', '#ff0000'], ['Green', '#00ff00'], ['Blue', '#0000ff']], mdB = [];
   const mdEl = (x, base, txt, key, fn) => { const b = el('div', 'cam', $('mDrawL')); b.setAttribute('role', 'button'); b.style.cssText = `left:calc(${x - 17}px + var(--g) * ${Math.max(0, Math.floor((x - 13) / 59 + .3))});top:${base - 14}px`; el('span', 't dsym', b, '†'); const tt = el('span', 't', b, txt); tt.style.height = '20px'; if (txt === 'Magenta') tt.style.letterSpacing = '-.15px';   /* 2단 끝선 안으로 */ b.addEventListener('click', fn); mdB.push([key, b]); return b; };
   const mdSel = key => mdB.forEach(([k, b]) => { b.classList.toggle('on', k === key); const c = MCOL.find(d => d[0] === k); b.firstChild.style.color = k === key && c ? c[1] : ''; });   // 글자는 그대로, † 만 그 색
-  T($('mDrawL'), 72, 267.6, 'Draw');
-  MCOL.forEach(([n, c], i) => mdEl(72, 286.6 + i * 20, n, n, () => { pickColor(c); setTool('pen'); mdSel(n); }));
+  MCOL.forEach(([n, c], i) => mdEl(72, 267.6 + i * 20,   /* 모바일은 Draw 없이 바로 색 이름 */ n, n, () => { pickColor(c); setTool('pen'); mdSel(n); }));
   mdEl(131, 267.6, 'Eraser', 'erase', () => { setTool('erase'); mdSel('erase'); });
   mdEl(190, 267.6, 'Clear All', 'clear', () => { strokes = []; cx.clearRect(0, 0, cv.width, cv.height); const b = mdB.find(d => d[0] === 'clear')[1]; b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 300); });
   function setDraw(on) {
