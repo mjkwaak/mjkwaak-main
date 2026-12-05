@@ -224,8 +224,8 @@
   /* 나 페이지 : 메뉴 목록 (2p) 16.5pt -> 17px · 행간 26 · 자간 -15 -> 0 · 오른쪽 정렬 */
   #list { position: absolute; left: calc(1599px - var(--gc, 0px)); top: 23px; width: 143px; height: 271px; display: flex; flex-direction: column; align-items: flex-end;
            font-size: 18px; line-height: 30.28px; letter-spacing: -.8px; white-space: nowrap; pointer-events: auto; }
-  #list .btn { position: relative; color: #000; transition: color .35s ease; }
-  #list .btn[data-chance], #list .btn[data-balance] { font-size: 17.5px; letter-spacing: -1.5px; margin-right: 1.5px; }   /* 끝 글자 뒤 자간만큼 오른쪽을 비워 온점이 선에 안 걸침 */   /* 이 두 줄만 17.5px, 자간을 줄여 한 단(143px) 안에 (행간은 그대로) */
+  #list .btn { position: relative; color: #000; transition: color .35s ease; margin-right: 2.8px; }   /* 온점이 오른쪽 그리드 선(1739.7) 안쪽에서 끝나게 */
+  #list .btn[data-chance], #list .btn[data-balance] { font-size: 17.5px; letter-spacing: -1.5px; }   /* 이 두 줄만 17.5px, 자간을 줄여 한 단(143px) 안에 (행간은 그대로) */
   #list .btn::before { content: "†"; position: absolute; right: 100%; top: 2px; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-weight: 400; letter-spacing: -1px; text-indent: 0; letter-spacing: 0; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
   #list .btn:hover::before, #list .btn.on::before { opacity: 1; }
   #list.has-sel .btn:not(.on) { color: #8c8c8c; }     /* 인디자인 3p : 선택 안 된 항목은 검정 45% */
