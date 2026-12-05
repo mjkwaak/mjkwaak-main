@@ -333,8 +333,8 @@
   #chUi { left: calc(180px + var(--gc, 0px)); width: 143px; white-space: normal; word-break: keep-all; }
   #chUi.show { opacity: 1; }
   #chUi .ch-go { position: relative; cursor: pointer; pointer-events: auto; }
-  #chUi .ch-go i { position: absolute; right: 100%; margin-right: 4px; top: 0; font-style: normal; font-family: "AppleMyungjo", "Apple Myungjo", serif; opacity: 0; transition: opacity .2s; }
-  #chUi .ch-go:hover i { opacity: 1; }
+  #chUi .ch-go i { position: absolute; left: 100%; margin-left: 4px; top: 0; font-style: normal; font-family: "AppleMyungjo", "Apple Myungjo", serif; opacity: 0; transition: opacity .2s; }
+  #chUi .ch-go:hover i, #chUi .ch-go.on i { opacity: 1; }
   #chReels { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
   #chReels.show { opacity: 1; }
   #chReels .reel { position: absolute; top: 529.5px; width: calc(143.23px + var(--gc, 0px)); height: calc(143.23px + var(--gc, 0px)); overflow: hidden; }
@@ -622,7 +622,7 @@
   </div>
   <div class="vb m"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M-2 540.5H24M11.5 527V553"/><circle cx="11.5" cy="540.5" r="7"/></g></svg></div><div class="vb m"><div id="photo"></div><div class="mus" id="musKeys"><p>지정된 키를 눌러<br>연주하세요.</p><p>&nbsp;</p><p>Space</p><p>Shift</p><p>W</p><p>Enter</p><p>⇧ ⇨ ⇩ ⇦</p></div><div class="mus" id="musType"></div><div class="mus" id="drawUi"></div></div><!-- 사진 목록 : Grid 와 같이 늘 화면 세로 중앙을 따라감 --><div class="vb m"><!-- 소개 글 · 작업 Grid 도 같이 -->
   <div class="film-cap" id="filmCap"><span class="it">Night of the Living Dead</span><span class="sp"> </span><span class="rg">(George A. Romero, 1968)</span></div>
-  <div class="mus" id="chUi"><p>언젠가 좋은 게 나올지도...</p><p>&nbsp;</p><p><span class="ch-go" role="button"><i>†</i>의지하기</span></p></div>
+  <div class="mus" id="chUi"><p>언젠가 좋은 게 나올지도...</p><p>&nbsp;</p><p><span class="ch-go" role="button">의지하기<i>†</i></span></p></div>
   <div id="chReels"><div class="reel"></div><div class="reel"></div><div class="reel"></div><div class="reel"></div></div>
   <div class="ab" id="abIntro"><p>곽민주입니다.</p><p>그래픽 · 편집 디자인을 합니다.</p><p>디지털 작업과 수작업, 동적 매체와 정적 매체 가리지 않고 열린 태도로 임합니다.</p><p>외주, 협업을 포함한 모든 문의는 메일로 부탁드립니다.</p></div>
   <div class="ab" id="abContact"><p class="h">Contact</p><p>Email</p><p class="t16 ind">dicexotice</p><p class="t16 ind">@gmail.com</p><p></p><p>Instagram</p><p class="ind">@dicexotice</p><p class="ind">@mjkwaak</p><p></p><p>Blog</p><p class="ind">@xotjrxo</p><p></p><p>Apple Music</p><p class="ind">@xotjrcop</p><p></p><p>Watcha Pedia</p><p class="ind">min</p></div>
@@ -937,7 +937,7 @@
   window.legacySlot = makeSlot;
   const chUi = document.getElementById('chUi'), chReels = document.getElementById('chReels');
   const pcSlot = makeSlot([...chReels.children]);
-  chUi.querySelector('.ch-go').addEventListener('click', () => pcSlot.spin());
+  { const go = chUi.querySelector('.ch-go'); go.addEventListener('click', () => { go.classList.add('on'); clearTimeout(go._t); go._t = setTimeout(() => go.classList.remove('on'), 3600); pcSlot.spin(); }); }
   addEventListener('resize', () => pcSlot.repaint());
   function startSlot() { chUi.classList.add('show'); chReels.classList.add('show'); pcSlot.shuffle(); }
   function stopSlot() { pcSlot.halt(); chUi.classList.remove('show'); chReels.classList.remove('show'); }
@@ -2011,8 +2011,8 @@
   #mCh { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
   #mChL { position: absolute; left: 0; top: var(--dy); }
   #mChL .ch-go { pointer-events: auto; cursor: pointer; padding: 4px 0; margin: -4px 0; }
-  #mChL .ch-go .dsym { position: relative; display: inline-block; width: 0; left: -11.5px; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-style: normal; opacity: 0; }
-  #mChL .ch-go.on { color: #8c8c8c; }   /* 도는 동안 회색 (왼쪽 여백선 밖으로 칼표를 내지 않음) */
+  #mChL .ch-go .dsym { position: absolute; left: 100%; margin-left: 3px; top: 11px; line-height: 20px; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-style: normal; opacity: 0; }
+  #mChL .ch-go.on .dsym { opacity: 1; }   /* 누르면 오른쪽에 칼표 */
   #mCh .reel { position: absolute; left: calc(131px + 2 * var(--g) + (113px + 2 * var(--g) - var(--chs, 113px)) / 2); width: var(--chs, 113px); height: var(--chs, 113px); overflow: hidden; }
   #mCh .reel:nth-of-type(2) { top: calc(var(--dy) + 437.5px); }
   #mCh .reel:nth-of-type(3) { top: calc(var(--dy) + 437.5px + var(--chs, 113px) + 11.2px); }
@@ -2406,6 +2406,7 @@
   T(mChL, 13, 180.2, '언젠가 좋은 게'); T(mChL, 13, 200.2, '나올지도...');
   const mGo = T(mChL, 13, 240.2, '의지하기'); mGo.classList.add('ch-go', 'btn'); mGo.setAttribute('role', 'button');
   { const f = document.getElementById('thrSlot').ownerSVGElement.cloneNode(true); f.setAttribute('width', 0); f.setAttribute('height', 0); f.style.position = 'absolute'; mCh.prepend(f); }   // 그림자 DOM 안에서도 같은 필터를 쓰도록 복사
+  { const d = document.createElement('i'); d.className = 'dsym'; d.textContent = '†'; mGo.append(d); }   // 칼표 : 의지하기 오른쪽
   const mSlot = window.legacySlot([...mCh.querySelectorAll('.reel')]);
   mGo.addEventListener('click', () => { mGo.classList.add('on'); clearTimeout(mGo._t); mGo._t = setTimeout(() => mGo.classList.remove('on'), 3600); mSlot.spin(); });
   function fitCh() {
