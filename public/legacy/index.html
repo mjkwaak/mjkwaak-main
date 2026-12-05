@@ -1940,7 +1940,7 @@
 
   /* 책을 읽습니다 (인디자인 7p) : 소개(밑선 356.5) · 목록(둘째 단, 첫 밑선 445, 행간 21). 목록은 위로 스크롤, 끝에서 멈춤. 3D 책은 화면 정중앙, 글 뒤 */
   #mBooks { left: 13px; right: 13px; top: 13px; bottom: 13px; padding-top: calc(var(--mid) - 78px); box-sizing: border-box; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; z-index: 2; font-size: 14px; line-height: 21px; letter-spacing: -.1px; word-break: keep-all; }
-  #mBooks p { margin-left: calc(59px + var(--g)); cursor: pointer; }
+  #mBooks p { margin-left: calc(59px + var(--g)); margin-right: calc(59px + var(--g)); cursor: pointer; }   /* 가운데 4단 (2~5단)만 */
   #mBooks p.intro { margin: 0 0 46.5px; cursor: default; }
   #mBooks p:not(.intro)::after { content: " ¶"; opacity: 0; transition: opacity .2s ease; }
   #mBooks p.on::after { opacity: 1; }
