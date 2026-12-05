@@ -2155,11 +2155,15 @@
   }
   function fitL() {
     const g = parseFloat(stage.style.getPropertyValue('--g')) || 0;
-    const all = [...$('about').querySelectorAll('.t')]; all.forEach(e => e.style.fontSize = '');
+    const all = [...$('about').querySelectorAll('.t')];
+    all.forEach(e => { e.style.fontSize = ''; if (e.dataset.b === undefined) e.dataset.b = parseFloat(e.style.top) + 20; e.style.top = (e.dataset.b - 20) + 'px'; });
     if (!$('about').offsetParent && $('about').hidden) return;
     let r = 1;   // 그래픽 디자인 인턴이 3단 끝선(4단 앞 두 줄 중 왼쪽 줄)을 넘는 만큼, 곽민주입니다 글 전체를 같은 비율로 줄임 (PC 처럼)
     shadow.querySelectorAll('.fitL').forEach(e => { const w = e.offsetWidth, room = 185 + 3 * g - e.offsetLeft - .2; if (w > room) r = Math.min(r, room / w); });
-    if (r < 1) { const fs = parseFloat(getComputedStyle(all[0]).fontSize) * r; all.forEach(e => e.style.fontSize = fs + 'px'); }
+    if (r < 1) {   // 글자 크기와 행간을 같은 비율로 : Grid 위 소개는 마지막 줄(Grid 쪽)을, Grid 아래 글은 첫 줄을 기준으로 줄임
+      const fs = parseFloat(getComputedStyle(all[0]).fontSize) * r, bs = all.map(e => +e.dataset.b), mid = 405.6, up = Math.max(...bs.filter(b => b < mid)), dn = Math.min(...bs.filter(b => b > mid));
+      all.forEach(e => { const b = +e.dataset.b, A = b < mid ? up : dn; e.style.fontSize = fs + 'px'; e.style.top = (A + (b - A) * r - 20) + 'px'; });
+    }
   }
   document.fonts && (document.fonts.ready.then(() => { fitL(); fitMenu(); }), document.fonts.addEventListener("loadingdone", () => { fitL(); fitMenu(); })); [400, 1200, 3200].forEach(t => setTimeout(() => { fitL(); fitMenu(); }, t));   /* 웹폰트가 늦게 적용돼도 다시 맞춤 */
   function drawMarks(w, h) {
