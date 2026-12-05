@@ -8,7 +8,7 @@ export async function GET() {
   const cams = await sanityFetch<Cam[]>(CAMERAS_QUERY);
   const CAMS = cams.map((c) => ({ key: c._id.replace(/[^a-zA-Z0-9]/g, "_"), group: c.group, lines: [c.name, c.sub].filter(Boolean) }));
   const PHOTOS = Object.fromEntries(
-    cams.map((c, i) => [CAMS[i].key, (c.photos || []).filter((p) => p?.url).map((p) => [`${p.url}?w=1600&auto=format`, p.w, p.h])]),
+    cams.map((c, i) => [CAMS[i].key, (c.photos || []).filter((p) => p?.url).map((p) => [`${p.url}?w=1600&fit=max&auto=format&q=85`, p.w, p.h])]),
   );
   return new Response(`window.CAMS=${JSON.stringify(CAMS)};window.PHOTOS=${JSON.stringify(PHOTOS)};`, {
     headers: { "content-type": "text/javascript; charset=utf-8" },
