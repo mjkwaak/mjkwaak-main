@@ -77,7 +77,7 @@ export function MWork({ s, works, st }: { s: MStage; st: WorkState } & WorkPageD
     <MFrame s={s} view="work" grid={grid && !!work}>
       <button
         className="m-t m-btn"
-        style={{ left: mX(s, 72), top: 2.6, letterSpacing: -0.3 }}
+        style={{ left: mX(s, 72), top: 7.15, letterSpacing: -0.3 }}
         onClick={() => {
           setSelected("");
           setQuery("");
@@ -146,13 +146,13 @@ export function MWork({ s, works, st }: { s: MStage; st: WorkState } & WorkPageD
       )}
       {work && !captions && (
         <div className="m-scr m-vert" key={`${work._id}-v`}>
-          {media.map((m, i) => <Media key={m._key} m={m} label={`${label} ${i + 1}`} width={341 + s.e} />)}
+          {media.map((m, i) => <Media key={m._key} m={m} label={`${label} ${i + 1}`} width={349 + s.e} />)}
         </div>
       )}
 
       {work && (
         <>
-          <button className="m-t m-btn m-tool m-grid-btn" style={{ top: s.mid - 26 }} onClick={() => setGrid((g) => !g)}>
+          <button className="m-t m-btn m-tool m-grid-btn" style={{ top: s.mid - 20 }} onClick={() => setGrid((g) => !g)}>
             <span>Grid ({grid ? "on" : "off"})</span>
           </button>
           <button className="m-t m-btn m-tool" style={{ top: s.mid }} onClick={() => setCaptions((c) => !c)}>

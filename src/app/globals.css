@@ -625,7 +625,7 @@ body.grabbing * {
 
 .m-head {
   /* 글자 윗선이 위쪽 여백선(13)에 맞게 : 원래 사이트 모바일 머리글과 같은 자리 */
-  top: 4.2px;
+  top: 7.55px;
   line-height: 15.4px;
   padding-top: 4.6px;
 }
@@ -679,7 +679,7 @@ body.grabbing * {
 .m-search {
   position: absolute;
   z-index: 5;
-  top: 2.6px;
+  top: 3.85px;
   width: 70px;
   height: 24px;
   outline: 0;
@@ -704,7 +704,6 @@ body.grabbing * {
 
 .m-tool span {
   background: #f4f4f4;
-  box-shadow: 0 0 0 0.5px #f4f4f4;
 }
 
 .m-scr {
@@ -826,7 +825,7 @@ body.grabbing * {
 }
 
 .m-vert > * {
-  margin-left: 17px;
+  margin-left: 13px;
 }
 
 .m-vert > * + * {
