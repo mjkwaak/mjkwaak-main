@@ -2353,7 +2353,13 @@
   function closeBook() { mB3.hidden = true; mB3.textContent = ''; bk.el = null; cancelAnimationFrame(bk.raf); mBooks.querySelectorAll('p').forEach(p => p.classList.remove('on')); stage.classList.remove('bookdrag'); }
   function openBookM(b) {
     // 책 앞면 폭 = 그리드 가운데 4단 (2단 시작 ~ 5단 끝), 너무 길면 화면 높이 안
-    const g = (stage.offsetWidth - 375) / 6, K = Math.min((231 + 4 * g) / b.width, (stage.offsetHeight - 120) / b.height), W = b.width * K, H = b.height * K, D = thick(b.pages) * K;
+    // 기준 : 처음 등장해 멈춘 각도(28°)에서 화면에 보이는 책 전체 폭이 가운데 4단에 딱 맞게 (원근 1400 포함)
+    const g = (stage.offsetWidth - 375) / 6, room = 231 + 4 * g, P = 1400, a = 28 * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
+    const span = K => { const w = b.width * K / 2, d = thick(b.pages) * K / 2; const xs = [[-w, d], [w, d], [-w, -d], [w, -d]].map(([x, z]) => { const x2 = x * c + z * sn, z2 = -x * sn + z * c; return x2 * P / (P - z2); }); return [Math.min(...xs), Math.max(...xs)]; };
+    let K = room / b.width; for (let i = 0; i < 6; i++) { const [l, r] = span(K); K *= room / (r - l); }
+    K = Math.min(K, (stage.offsetHeight - 120) / b.height);
+    const [sl, sr] = span(K); mB3.style.marginLeft = -(sl + sr) / 2 + 'px';   // 보이는 책의 가운데를 화면 가운데로
+    const W = b.width * K, H = b.height * K, D = thick(b.pages) * K;
     mB3.textContent = ''; mB3.hidden = false; stage.classList.add('bookdrag'); mB3.classList.remove('in'); void mB3.offsetWidth; mB3.classList.add('in');
     const box = el('div', 'b3', mB3); bk.el = box;
     const img = u => u ? `url("${bImg(u)}")` : 'none';
