@@ -864,6 +864,24 @@ body.grabbing * {
   margin-left: 13px;
 }
 
+/* 캡션 끔 · 이미지 하나 : 화면 정중앙, 그리드 단에 맞춤 */
+.m-one {
+  position: absolute;
+  z-index: 2;
+}
+
+.m-one > * {
+  display: block;
+  border: 0;
+  outline: 0.5px solid #000;
+  outline-offset: -0.5px;
+  -webkit-user-drag: none;
+}
+
+.m-one > .no-line {
+  outline: 0;
+}
+
 .m-vert > * + * {
   margin-top: 5.5px;
 }

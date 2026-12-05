@@ -155,7 +155,20 @@ export function MWork({ s, works, st }: { s: MStage; st: WorkState } & WorkPageD
           </div>
         </div>
       )}
-      {work && !captions && (
+      {work && !captions && media.length === 1 && (() => {
+        // 이미지 하나 : 화면 세로 정중앙, 가로는 그리드 단에 맞춰 가운데 (위아래 여백선 안에 들어가는 가장 넓은 6 · 4 · 2단)
+        const m = media[0], r = ratioOf(m), col = 54 + s.g, step = 59 + s.g, room = s.height - 60.5 - 12.5;
+        const n = [6, 4, 2].find((c) => (c * col + (c - 1) * 5) * r <= room) ?? 2;
+        let w = n * col + (n - 1) * 5;
+        if (w * r > room) w = room / r;   // 아주 긴 이미지는 높이에 맞춤
+        const left = 13 + ((6 - n) / 2) * step + (n * col + (n - 1) * 5 - w) / 2, top = Math.max(60.5, s.mid - (w * r) / 2);
+        return (
+          <div className="m-one" key={`${work._id}-1`} style={{ left, top }}>
+            <Media m={m} label={`${label} 1`} width={w} />
+          </div>
+        );
+      })()}
+      {work && !captions && media.length !== 1 && (
         <div className="m-scr m-vert" key={`${work._id}-v`} style={{ paddingTop: vPad(media, 349 + s.e) }}>
           {media.map((m, i) => <Media key={m._key} m={m} label={`${label} ${i + 1}`} width={349 + s.e} />)}
         </div>
