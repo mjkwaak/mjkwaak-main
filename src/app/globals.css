@@ -933,3 +933,8 @@ body.grabbing * {
 .off-nav .mi {
   line-height: 31px;
 }
+
+/* 서체 준비 전에는 숨김 (layout.tsx 의 스크립트 · Typekit 이 wf-active 를 붙이면 보임) */
+html.wf-loading:not(.wf-active) body {
+  visibility: hidden;
+}

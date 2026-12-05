@@ -21,6 +21,8 @@
   })(document);
 </script>
 <style>
+  /* 서체(산돌명조)가 준비될 때까지 글을 숨김 : 다른 서체로 먼저 보였다 바뀌는 것 방지 (최대 3초) */
+  html.wf-loading body { visibility: hidden; }
   /* 인디자인 [메인웹_B안_1122] 1p(메인) · 2p(나) · 1920 x 1080 (1pt = 1px). 소수점은 반올림해 정수 px로 */
   :root { --u: calc(100vw / 1920); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1910,7 +1912,7 @@
   #list .sym { position: absolute; right: 100%; top: 0; margin-right: 1px; }
 
   #about, #film { position: relative; top: var(--dy); }
-  #photo { position: relative; top: calc(var(--dy) + 164.4px); }          /* 카메라 목록 : 인디자인 4p, Grid 아래 (틀 윗선 419) */
+  #photo { position: relative; top: calc(var(--dy) + 178.9px); }   /* Grid 아래 글 시작 : 곽민주입니다와 같은 높이 */          /* 카메라 목록 : 인디자인 4p, Grid 아래 (틀 윗선 419) */
 
   /* 영화를 봅니다 : 왼쪽 여백선부터 흐르는 글 */
   /* 소개는 Grid 버튼 위에서 끝나고(아래 맞춤), Favorites 는 버튼 아래에서 시작 */
@@ -1934,11 +1936,11 @@
   /* 음악 (모바일) : Grid 아래 안내 문장(고정), 그 아래 첫 단 = 누르는 키, 둘째 단부터 = 누른 키가 입력됨 (아래 여백선까지 차면 한 줄씩 위로, Grid 줄 아래에서 잘림) */
   #mMus { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-size: 14px; line-height: 21px; letter-spacing: -.1px; }
   /* 인디자인 [메인웹_모바일_375_812] 3p : 안내 x13 y167 (폭 113, 두 줄), 키 목록 x13 y433, 입력 상자 x131 y433 폭 172 */
-  #mMusHd { position: absolute; left: 13px; top: calc(var(--mid) - 73px);   /* 인디자인 글상자(y167~375)는 아래 정렬 : 두 줄의 밑이 375 (Grid 바로 위) */ width: 113px; word-break: keep-all; }
-  #mKeys { position: absolute; left: 13px; top: calc(var(--mid) + 27px); width: 54px; pointer-events: auto; }
+  #mMusHd { position: absolute; left: 13px; top: calc(var(--mid) - 72.1px);   /* 인디자인 글상자(y167~375)는 아래 정렬 : 두 줄의 밑이 375 (Grid 바로 위) */ width: 113px; word-break: keep-all; }
+  #mKeys { position: absolute; left: 13px; top: calc(var(--mid) + 22.4px); width: 54px; pointer-events: auto; }
   #mKeys span { display: block; padding: 4px 0; margin: -4px 0; cursor: pointer; -webkit-user-select: none; user-select: none; transition: color .12s; }
   #mKeys span.hit { color: #8c8c8c; }
-  #mType { left: calc(131px + 2 * var(--g)); width: calc(172px + 3 * var(--g)); top: calc(var(--mid) + 27px); bottom: 13px; overflow-y: auto; overflow-x: hidden; word-break: keep-all; }
+  #mType { left: calc(131px + 2 * var(--g)); width: calc(172px + 3 * var(--g)); top: calc(var(--mid) + 22.4px); bottom: 13px; overflow-y: auto; overflow-x: hidden; word-break: keep-all; }
   /* 밸런스 : 막대는 화면 정중앙, 손가락을 좌우로 끌면 그 방향으로 기울어짐 */
   #mBal { position: absolute; inset: 0; z-index: 2; pointer-events: auto; touch-action: none; overflow: hidden; }
   #mBar { position: absolute; left: 50%; top: var(--mid); height: 26px; margin-top: -13px; box-sizing: border-box; border: 1px solid #000; transform-origin: 50% 50%; }
@@ -1964,7 +1966,7 @@
   .cam .t.sym { position: absolute; left: .5px; top: 0; font-size: 14.5px; }
   #photo.has-sel .cam:not(.on) { color: #8c8c8c; }
   #phScroll { left: 0; right: 0; top: 13px; bottom: 13px; overflow-x: hidden; overflow-y: auto; z-index: 1; }
-  #phList { padding-top: calc(419.9px + var(--dy)); animation: phIn .25s ease both; }          /* 첫 사진 윗선 = 432.9 */
+  #phList { padding-top: calc(434.4px + var(--dy)); animation: phIn .25s ease both; }          /* 첫 사진 윗선 = 432.9 */
   #phList img { display: block; width: calc(231px + var(--g) * 4); height: auto; margin-left: calc(72px + var(--g)); -webkit-user-drag: none; }
   #phList img + img { margin-top: 5px; }
   @keyframes phIn { from { opacity: 0; } to { opacity: 1; } }
@@ -2010,7 +2012,7 @@
 
   /* Grid / Captions : 사진·표 위에 놓일 때는 옅은 바탕 */
   .tool { left: 13px; z-index: 4; }
-  #gridBtn > span { font-size: 13px; letter-spacing: -.6px; }      /* Grid (off ) 가 첫 단(54) 안에 들어오게 */
+  #gridBtn > span { font-size: 14px; letter-spacing: -.3px; }   /* 본문과 같은 글자 크기 */      /* Grid (off ) 가 첫 단(54) 안에 들어오게 */
   .tool span { position: relative; }
   .tool.t { height: 26px; }
   .tool.t::before { height: 18px; }          /* 글자를 누르는 칸(높이 26)의 가운데에 둠 : 두 버튼의 칸이 겹치지 않아 잘못 눌리지 않음 */
@@ -2050,8 +2052,8 @@
 
   <!-- 헤더 -->
   <div class="fg hd">
-    <div class="btn" id="work" role="button" aria-label="작업 Work"><span class="t" style="left:13px;top:7.55px">작업</span><span class="t" style="left:13px;top:22.95px">Work<i class="sym" aria-hidden="true"></i></span></div>
-    <div class="btn" id="me" role="button" aria-label="나 Me"><span class="t" style="right:13px;top:7.55px">나</span><span class="t" style="right:13px;top:22.95px"><i class="sym" aria-hidden="true"></i>Me</span></div>
+    <div class="btn" id="work" role="button" aria-label="작업 Work"><span class="t" style="left:13px;top:3.14px">작업</span><span class="t" style="left:13px;top:19.74px">Work<i class="sym" aria-hidden="true"></i></span></div>
+    <div class="btn" id="me" role="button" aria-label="나 Me"><span class="t" style="right:13px;top:3.14px">나</span><span class="t" style="right:13px;top:19.74px"><i class="sym" aria-hidden="true"></i>Me</span></div>
   </div>
 
   <!-- 나 -->
@@ -2125,11 +2127,13 @@
     stage.style.setProperty('--mid', H / k / 2 + 'px'); stage.style.setProperty('--dy', dy + 'px'); stage.style.setProperty('--dyp', Math.max(dy, Math.min(dy + 14, -30)) + 'px');   // 카메라 목록 : 항상 중앙선 위, 낮은 화면에서는 위 메뉴와 간격을 두도록 14 까지 덜 올림
     drawMarks(375 + e, H / k);
     /* 그리드 : 여백 13, 6단, 간격 5 */
-    [...$('grid').querySelectorAll('i')].forEach((l, i) => l.style.left = 13 + Math.floor(i / 2) * (59 + e / 6) + (i % 2 ? 54 + e / 6 : 0) - .25 + 'px');
+    const px = k * (window.devicePixelRatio || 1), snap = v => Math.round(v * px) / px, lw = Math.max(1, Math.round(.5 * px)) / px;   // 선을 화면 픽셀에 맞춰 모든 선이 같은 굵기로
+    [...$('grid').querySelectorAll('i')].forEach((l, i) => { l.style.left = snap(13 + Math.floor(i / 2) * (59 + e / 6) + (i % 2 ? 54 + e / 6 - lw : 0)) + 'px'; l.style.width = lw + 'px'; });
+    $('grid').querySelectorAll('b').forEach((b, i) => { b.style.height = lw + 'px'; if (i) b.style.bottom = (H / k - snap(H / k - 12.5)) + 'px'; else b.style.top = snap(13) + 'px'; });
   }
   function drawMarks(w, h) {
     const cross = (x, y) => `<path d="M${x - 5.5} ${y}h11M${x} ${y - 5.5}v11"/><circle cx="${x}" cy="${y}" r="2.9"/>`;
-    $('marks').innerHTML = `<g fill="none" stroke="#000" stroke-width=".5"><path d="M12.6 0v12.6H0M${w - 12.6} 0v12.6H${w}M12.6 ${h}v-12.6H0M${w - 12.6} ${h}v-12.6H${w}"/>${cross(w / 2, 5.2)}${cross(w / 2, h - 5.9)}${cross(5.1, h / 2)}${cross(w - 5.5, h / 2)}</g>`;
+    $('marks').innerHTML = `<g fill="none" stroke="#000" stroke-width=".5"><path d="M13.25 0v13.25H0M${w - 13.25} 0v13.25H${w}M13.25 ${h}v-12.75H0M${w - 13.25} ${h}v-12.75H${w}"/>${cross(w / 2, 5.2)}${cross(w / 2, h - 5.9)}${cross(5.1, h / 2)}${cross(w - 5.5, h / 2)}</g>`;
   }
   /* 컬러바 : 컴퓨터 화면과 같은 CMYK 색 (회색 11단계 · 원색 11칸) */
   const GRAY = ['#231f20', '#414042', '#58595b', '#6d6e71', '#808285', '#939598', '#a7a9ac', '#bcbec0', '#d1d3d4', '#e6e7e8', '#ffffff'];
@@ -2149,11 +2153,13 @@
     return [key, b];
   });
 
+  /* Grid 아래 글은 위 글과 같은 간격(16.6)으로 시작 : 곽민주입니다 기준. 다른 화면의 아래 글도 이 값만큼 내림 */
+  const BELOW = 18;
   /* 곽민주입니다 (2p) */
   ['곽민주입니다.', '그래픽 · 편집 디자인을 합니다.', '디지털 작업과 수작업, 동적 매체와 정적 매체', '가리지 않고 열린 태도로 임합니다.', '외주, 협업을 포함한 모든 문의는 메일로 부탁드립니다.']
-    .forEach((s, i) => T($('about'), 13, 297 + i * 20, s));
-  const column = (parent, x, rows) => rows.forEach(([base, text, ind, md]) => T(parent, x + (ind ? 22.7 : 0), base, text, `letter-spacing:-.1px;${md ? 'font-weight:500' : ''}`));
-  column($('about'), 72, [[428.5, 'Work Experience', 0, 1], [461.8, '2026'], [480.8, '일상의실천', 1], [499.8, '그래픽 디자인 인턴 (2026.10~)', 1], [537.8, '슈퍼샐러드스터프', 1], [556.8, '그래픽 디자인 인턴 (2026.05~07)', 1]]);
+    .forEach((s, i) => T($('about'), 13, 293 + i * 20, s));   // Grid 위 글 : 밑줄이 Grid 줄에서 16.6 위
+  const column = (parent, x, rows) => rows.forEach(([base, text, ind, md]) => T(parent, x + (ind ? 22.7 : 0), base + BELOW, text, `letter-spacing:-.1px;${md ? 'font-weight:500' : ''}`));
+  column($('about'), 72, [[428.5, 'Work Experience', 0, 1], [461.8, '2026'], [480.8, '일상의실천', 1], [499.8, '그래픽 디자인 인턴', 1], [518.8, '(2026.10~)', 1], [556.8, '슈퍼샐러드스터프', 1], [575.8, '그래픽 디자인 인턴', 1], [594.8, '(2026.05~07)', 1]]);
   column($('about'), 249, [[428.5, 'Contact', 0, 1], [461.8, 'Email'], [478.4, 'dicexotice', 1], [495, '@gmail.com', 1], [528.2, 'Instagram'], [544.9, '@dicexotice', 1], [561.5, '@mjkwaak', 1], [594.8, 'Blog'], [611.4, '@xotjrxo', 1], [644.6, 'Apple Music'], [661.2, '@xotjrcop', 1], [694.5, 'Watcha Pedia'], [711.1, 'min', 1]]);
 
 

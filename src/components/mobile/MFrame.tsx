@@ -28,7 +28,8 @@ export function MFrame({ s, view, grid, children }: { s: MStage; view: MView; gr
     <main className="m-stage" style={{ width: w, height: h, transform: `scale(${s.k})` }}>
       <svg className="m-marks" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
         <g fill="none" stroke="#000" strokeWidth=".5">
-          <path d={`M12.6 0v12.6H0M${w - 12.6} 0v12.6H${w}M12.6 ${h}v-12.6H0M${w - 12.6} ${h}v-12.6H${w}`} />
+          {/* 재단선 = 그리드 여백선 (선 안쪽 가장자리) */}
+          <path d={`M13.25 0v13.25H0M${w - 13.25} 0v13.25H${w}M13.25 ${h}v-12.75H0M${w - 13.25} ${h}v-12.75H${w}`} />
           {[cross(w / 2, 5.2), cross(w / 2, h - 5.9), cross(5.1, h / 2), cross(w - 5.5, h / 2)]}
         </g>
       </svg>
@@ -45,13 +46,13 @@ export function MFrame({ s, view, grid, children }: { s: MStage; view: MView; gr
         </>
       )}
       {grid && (
-        <svg className="m-grid" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+        <svg className="m-grid" shapeRendering="crispEdges" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
           {Array.from({ length: 12 }, (_, i) => {
             // 선(0.5) 이 단 안쪽 가장자리에 오게 : 이미지 테두리(안쪽 0.5)와 겹침
             const x = 13 + Math.floor(i / 2) * (59 + s.g) + (i % 2 ? 54 + s.g - 0.25 : 0.25);
             return <line key={i} className={i === 0 || i === 11 ? "mg" : ""} x1={x} x2={x} y1={13} y2={h - 13} />;
           })}
-          {[13, h - 12.5].map((y) => <line key={y} className="mg" x1={13} x2={w - 12.5} y1={y} y2={y} />)}
+          {[13.25, h - 12.75].map((y) => <line key={y} className="mg" x1={13} x2={w - 13} y1={y} y2={y} />)}
         </svg>
       )}
 
