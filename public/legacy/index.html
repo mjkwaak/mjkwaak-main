@@ -1240,7 +1240,7 @@
     ensureAudio(); if (actx) { kit(); DRUM[k[0]](actx.currentTime + .005); }
     musType.append(k[1] + ' ');
     musType.scrollTop = musType.scrollHeight;                                   // 늘 마지막 줄이 보이게 (아래 여백선까지 차면 위로 한 줄씩)
-    const line = musKeys.children[k[2]]; line.classList.add('hit'); clearTimeout(line._t); line._t = setTimeout(() => line.classList.remove('hit'), 120);
+    const line = musKeys.children[k[2] + 1];   /* 안내 글 다음 빈 줄(<p>&nbsp;</p>)만큼 한 칸 밀림 */ line.classList.add('hit'); clearTimeout(line._t); line._t = setTimeout(() => line.classList.remove('hit'), 120);
     return true;
   }
   addEventListener('keydown', e => {
