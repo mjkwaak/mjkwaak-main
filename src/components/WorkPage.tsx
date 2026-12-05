@@ -167,7 +167,8 @@ export function WorkPage({ years, types, works }: WorkPageData) {
       </div>
 
       <button className={`tool${work ? " small" : ""}`} style={{ left: colX(stage, 1), top: stage.mid - (work ? 10 : 11) }} onClick={() => setGrid((g) => !g)}>
-        Grid ({grid ? "on" : "off"})
+        {/* off 와 ) 사이를 아주 살짝 띄움 */}
+        Grid ({grid ? "on" : <>off<span style={{ marginRight: 1.5 }} /></>})
       </button>
       {work && slidesOf(work).length > 0 && (
         <button className="tool small" style={{ left: colX(stage, 1), top: stage.mid + 15 }} onClick={() => setCaptions((c) => !c)}>
