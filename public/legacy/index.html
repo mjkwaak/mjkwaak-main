@@ -1978,7 +1978,7 @@
   /* 음악 (모바일) : Grid 아래 안내 문장(고정), 그 아래 첫 단 = 누르는 키, 둘째 단부터 = 누른 키가 입력됨 (아래 여백선까지 차면 한 줄씩 위로, Grid 줄 아래에서 잘림) */
   #mMus { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-size: 14px; line-height: 21px; letter-spacing: -.1px; }
   /* 인디자인 [메인웹_모바일_375_812] 3p : 안내 x13 y167 (폭 113, 두 줄), 키 목록 x13 y433, 입력 상자 x131 y433 폭 172 */
-  #mMusHd { position: absolute; left: 13px; top: calc(var(--mid) - 65px); line-height: 21px; letter-spacing: -.1px;   /* 책 소개 글과 같은 위치·행간 */ word-break: keep-all; }
+  #mMusHd { position: absolute; left: 13px; top: calc(var(--mid) - 44px);   /* 책 소개 둘째 줄(교환 독서는~)과 같은 줄 */ line-height: 21px; letter-spacing: -.1px;   /* 책 소개 글과 같은 위치·행간 */ word-break: keep-all; }
   #mKeys { position: absolute; left: calc(72px + var(--g)); top: calc(var(--mid) + 24.9px); width: 54px; pointer-events: auto; }
   #mKeys span { display: block; padding: 4px 0; margin: -4px 0; cursor: pointer; -webkit-user-select: none; user-select: none; transition: color .12s; }
   #mKeys span.hit { color: #8c8c8c; }
@@ -2283,7 +2283,15 @@
   }));
 
   /* 소리 켜기 · 끄기 (Grid 와 같은 줄) */
-  const sndText = () => $('sndBtn').firstElementChild.textContent = mFilmV.muted ? 'Sound (off )' : 'Sound (on)';
+  const sndText = () => { const sp = $('sndBtn').firstElementChild; sp.textContent = mFilmV.muted ? 'Sound (off )' : 'Sound (on)';; fitSnd(); };
+  /* 1단(첫 단) 끝선을 넘으면 글자 크기를 줄여 그 안에 둠 */
+  function fitSnd() {
+    const sp = $('sndBtn').firstElementChild; sp.style.fontSize = '';
+    if ($('sndBtn').hidden) return;
+    const g = (stage.offsetWidth - 375) / 6, kk = stage.getBoundingClientRect().width / stage.offsetWidth || 1, room = 54 + g - .3;
+    for (let i = 0; i < 3; i++) { const w = sp.getBoundingClientRect().width / kk; if (w <= room + .05) break; const ls = parseFloat(getComputedStyle(sp).letterSpacing) || 0, n = sp.textContent.length; sp.style.fontSize = parseFloat(getComputedStyle(sp).fontSize) * (room - ls * n) / (w - ls * n) + 'px'; }
+  }
+  addEventListener('resize', fitSnd);
   $('sndBtn').addEventListener('click', () => { mFilmV.muted = !mFilmV.muted; mFilmV.play().catch(() => {}); sndText(); });
 
   /* 사진을 찍습니다 (3p) : 목록은 위에 고정, 사진은 그 밑으로 세로 스크롤 */
