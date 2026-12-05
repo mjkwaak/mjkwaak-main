@@ -1756,17 +1756,17 @@
   // col : 인디자인 단 번호(넓은 화면에서 단이 늘어난 만큼 따라 이동), base : 글자 밑선 y
   const COLS = [
     { name: 'Film', x: 337.5, col: 2, items: [
-      { key: 'canon', lines: ['Canon autoboy', 'A panorama'], base: [574.7, 602.7] },
-      { key: 'leica', lines: ['Leica Z2X'], base: [632.7] },
-      { key: 'kodak', lines: ['Kodak', 'daylight39'], base: [662.7, 690.7] } ] },
+      { key: 'canon', lines: ['Canon autoboy', 'A panorama'], base: [574.7, 600.2] },
+      { key: 'leica', lines: ['Leica Z2X'], base: [630.2] },
+      { key: 'kodak', lines: ['Kodak', 'daylight39'], base: [660.2, 685.7] } ] },
     { name: 'Digicam', x: 494.9, col: 3, items: [
       ['olympus', 'Olympus mju 1030sw'], ['rollei', 'Rollei powerflex 800'], ['f100fd', 'Fujifilm finepix F100fd'],
       ['polaroid', 'Polaroid pdc 3070'], ['sony', 'Sony cybershot DSC-T1'], ['a210', 'Fujifilm finepix a210']
     ].map(([key, name], i) => ({ key, lines: [name], base: [574.7 + i * 30] })) }
   ];
-  /* Sanity 에 카메라가 있으면 그 목록으로 : 줄 안 간격 28, 카메라 사이 30 */
+  /* Sanity 에 카메라가 있으면 그 목록으로 : 한 카메라 안 줄바꿈 25.5 (살짝 좁게), 카메라 사이 30 */
   if (window.CAMS) {
-    const build = g => { let y = 574.7 - 30; return window.CAMS.filter(c => c.group === g).map(c => { const base = c.lines.map((_, i) => (y = i ? y + 28 : y + 30)); return { key: c.key, lines: c.lines, base }; }); };
+    const build = g => { let y = 574.7 - 30; return window.CAMS.filter(c => c.group === g).map(c => { const base = c.lines.map((_, i) => (y = i ? y + 25.5 : y + 30)); return { key: c.key, lines: c.lines, base }; }); };
     COLS[0].items = build('film'); COLS[1].items = build('digicam');
   }
   const root = document.getElementById('photo');
