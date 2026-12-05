@@ -628,7 +628,7 @@ body.grabbing * {
 
 .m-head {
   /* 글자 윗선이 위쪽 여백선(13)에 맞게 : 원래 사이트 모바일 머리글과 같은 자리 */
-  top: 7.55px;
+  top: 8.8px; /* 글자 윗부분이 위쪽 여백선(13.25) 안쪽에 오게 */
   line-height: 15.4px;
   padding-top: 4.6px;
 }
@@ -638,7 +638,7 @@ body.grabbing * {
 }
 
 .m-me {
-  right: 13px;
+  right: 13.5px; /* 오른쪽 여백선 안쪽 */
   text-align: right;
 }
 
