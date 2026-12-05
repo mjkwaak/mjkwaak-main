@@ -28,3 +28,9 @@ export const BOOKS_QUERY = defineQuery(`*[_type == "book" && hidden != true] | o
   _id, title, author, translator, publisher, year, pages, width, height,
   "front": front.asset->url, "spine": spine.asset->url, "back": back.asset->url
 }`);
+
+/** 나 › 사진을 찍습니다 : 카메라 목록과 사진 (순서 그대로) */
+export const CAMERAS_QUERY = defineQuery(`*[_type == "camera" && hidden != true] | order(orderRank) {
+  _id, group, name, sub,
+  "photos": photos[]{ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height }
+}`);

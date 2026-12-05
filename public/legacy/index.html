@@ -1745,7 +1745,8 @@
   });
 })();
 </script>
-<script src="photos.js?v=202611291123"></script>
+<script src="/api/photos"></script><!-- Sanity 카메라 · 사진 (사진을 찍습니다) -->
+<script>if (!window.CAMS) document.write('<script src="photos.js?v=202611291123"><\/script>');   /* 불러오지 못하면 예전 목록 */</script>
 <script>
 /* ───────── 사진을 찍습니다 : 카메라 목록 + 가로 스크롤 사진 ─────────
    좌표는 1920x1080 기준 (인디자인 mm × 2.8346 = px). 왼쪽 묶음(#L) 안에 있어 화면 왼쪽 끝에 붙음 */
@@ -1763,6 +1764,11 @@
       ['polaroid', 'Polaroid pdc 3070'], ['sony', 'Sony cybershot DSC-T1'], ['a210', 'Fujifilm finepix a210']
     ].map(([key, name], i) => ({ key, lines: [name], base: [574.7 + i * 30] })) }
   ];
+  /* Sanity 에 카메라가 있으면 그 목록으로 : 줄 안 간격 28, 카메라 사이 30 */
+  if (window.CAMS) {
+    const build = g => { let y = 574.7 - 30; return window.CAMS.filter(c => c.group === g).map(c => { const base = c.lines.map((_, i) => (y = i ? y + 28 : y + 30)); return { key: c.key, lines: c.lines, base }; }); };
+    COLS[0].items = build('film'); COLS[1].items = build('digicam');
+  }
   const root = document.getElementById('photo');
   const el = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent.appendChild(e); return e; };
   const line = (parent, text, base, cls = '') => { const e = el('span', 'ph-ln ' + cls, parent, text); if (base !== undefined) e.style.top = base - 16 + 'px'; if (text === 'Canon autoboy') e.style.letterSpacing = '-.45px'; return e; };   // Canon autoboy : y 가 단 안에 들어오게 자간만 살짝
@@ -2057,7 +2063,7 @@
   /* Grid / Captions : 사진·표 위에 놓일 때는 옅은 바탕 */
   .tool { left: 13px; z-index: 4; }
   #sndBtn { top: calc(var(--mid) - 13px); }   /* 영화 : Grid 버튼과 같은 줄, 왼쪽 여백선 */
-  #gridBtn > span, #sndBtn > span { font-size: 14px; letter-spacing: -.3px; }   /* 본문과 같은 글자 크기 */      /* Grid (off ) 가 첫 단(54) 안에 들어오게 */
+  #gridBtn > span, #sndBtn > span { font-size: 13px; letter-spacing: -.6px; }   /* 작업 페이지 Grid 버튼과 같은 크기 */   /* 본문과 같은 글자 크기 */      /* Grid (off ) 가 첫 단(54) 안에 들어오게 */
   .tool span { position: relative; }
   .tool.t { height: 26px; }
   .tool.t::before { height: 18px; }          /* 글자를 누르는 칸(높이 26)의 가운데에 둠 : 두 버튼의 칸이 겹치지 않아 잘못 눌리지 않음 */
@@ -2285,6 +2291,11 @@
   const CAMS = [['canon', 72, [286.6, 306.6], ['Canon autoboy', 'A panorama']], ['leica', 72, [327.6], ['Leica Z2X']], ['kodak', 72, [348.6, 368.6], ['Kodak', 'daylight39']],
     ...[['olympus', 'Olympus mju 1030sw'], ['rollei', 'Rollei powerflex 800'], ['f100fd', 'Fujifilm finepix F100fd'], ['polaroid', 'Polaroid pdc 3070'], ['sony', 'Sony cybershot DSC-T1'], ['a210', 'Fujifilm finepix a210']]
       .map(([k, n], i) => [k, 190, [286.6 + i * 21], [n]])];
+  /* Sanity 에 카메라가 있으면 그 목록으로 : 줄 안 간격 20, 카메라 사이 21 */
+  if (window.CAMS) {
+    CAMS.length = 0;
+    [['film', 72], ['digicam', 190]].forEach(([g, x]) => { let y = 286.6 - 21; window.CAMS.filter(c => c.group === g).forEach(c => CAMS.push([c.key, x, c.lines.map((_, i) => (y = i ? y + 20 : y + 21)), c.lines])); });
+  }
   let camSel = '';
   const camBtns = CAMS.map(([key, x, base, lines]) => {
     const b = el('div', 'cam', photo); b.setAttribute('role', 'button');
@@ -2393,7 +2404,8 @@
   const bLine = b => [b.author, `『${b.title}』`, b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.';
   const paintB = () => { if (bk.el) for (const f of bk.el.children) { f.style.transform = `perspective(1400px) rotateY(${bk.ry}deg) ${f.dataset.t}`; if (f.dataset.y !== undefined) f.style.visibility = Math.cos((bk.ry + +f.dataset.y) * Math.PI / 180) > -.02 ? '' : 'hidden'; } };   /* 뒤를 향한 면은 숨김 */   /* 면마다 원근·회전을 직접 : 아이폰 사파리에서 3D 겹침(preserve-3d)이 평면으로 그려지는 문제 회피 */
   function closeBook() { mB3.hidden = true; mB3.textContent = ''; bk.el = null; cancelAnimationFrame(bk.raf); mBooks.querySelectorAll('p').forEach(p => p.classList.remove('on')); stage.classList.remove('bookdrag'); }
-  function openBookM(b) {
+  function openBookM(b, keep) {   // keep : 화면 크기가 바뀌어 다시 맞출 때 (등장 효과 없이 지금 각도 그대로)
+    bk.b = b;
     // 책 앞면 폭 = 그리드 가운데 4단 (2단 시작 ~ 5단 끝), 너무 길면 화면 높이 안
     // 기준 : 처음 등장해 멈춘 각도(28°)에서 화면에 보이는 책 전체 폭이 가운데 4단에 딱 맞게 (원근 1400 포함)
     const g = (stage.offsetWidth - 375) / 6, room = 231 + 4 * g, P = 1400, a = 28 * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
@@ -2413,10 +2425,12 @@
     face('pg h', W, D, `rotateX(90deg) translateZ(${H / 2}px)`);
     face('pg h', W, D, `rotateX(-90deg) translateZ(${H / 2}px)`);
     // 등장 : 책등 쪽(59°)에서 31° 만 돌아옴
+    if (keep) { mB3.classList.remove('in'); paintB(); return; }
     cancelAnimationFrame(bk.raf); bk.ry = 59; paintB();
     const t0 = performance.now();
     (function spin(now) { const t = Math.min(1, (now - t0) / 900); if (!bk.drag) { bk.ry = 59 - 31 * (1 - Math.pow(1 - t, 3)); paintB(); } if (t < 1) bk.raf = requestAnimationFrame(spin); })(t0);
   }
+  addEventListener('resize', () => { if (bk.el && bk.b && !mB3.hidden) { const ry = bk.ry; openBookM(bk.b, true); bk.ry = ry; paintB(); } });   /* 화면 크기가 바뀌면 3D 책도 가운데 4단에 다시 맞춤 */
   /* 책 캡션 줄바꿈 : 한 줄에 다 들어가면 한 줄, 제목이 두 줄이면 이어 쓰기, 그 외엔 출판사부터 다음 줄 */
   function bookBreaks() {
     mBooks.querySelectorAll('p:not(.intro)').forEach(p => {
