@@ -1159,25 +1159,48 @@
   }
   /* 키 연주 : Space = 베이스 드럼, Shift = 하이햇, W = 크래시, Enter = 라이드, ← = 스네어, ↑ = 스몰 탐, ↓ = 미들 탐, → = 플로어 탐 */
   const musKeys = document.getElementById('musKeys'), musType = document.getElementById('musType');
-  function tom(t, f, dur) {
-    const o = actx.createOscillator(); o.type = 'sine';
-    o.frequency.setValueAtTime(f * 1.9, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.08);
-    const g = actx.createGain(); g.gain.setValueAtTime(0.95, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.02);
-    noise(t, 'bandpass', 1500, 0.8, 0.4, 0.03);
+  /* 드럼 합성 : 실제 드럼처럼 타격음(짧은 노이즈) + 몸통(음높이가 살짝 내려가는 울림) + 작은 방 울림(리버브). 칠 때마다 세기·음높이가 조금씩 달라짐 */
+  let room = null, dry = null;
+  function kit() {
+    if (room) return;
+    dry = actx.createGain(); dry.gain.value = 1; dry.connect(bus);
+    room = actx.createConvolver();                                         // 0.9초짜리 방 울림을 노이즈로 만듦
+    const len = actx.sampleRate * 0.9, ir = actx.createBuffer(2, len, actx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    room.buffer = ir; const wet = actx.createGain(); wet.gain.value = 0.22; room.connect(wet); wet.connect(bus);
   }
-  function cymbal(t, vol, dur, hp) {                                            // 금속성 배음 6개 + 노이즈
-    const g = actx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    const f = actx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; f.connect(g); g.connect(bus);
-    [205.3, 304.4, 369.6, 522.7, 540, 800].forEach(x => { const o = actx.createOscillator(); o.type = 'square'; o.frequency.value = x * 2; o.connect(f); o.start(t); o.stop(t + dur + 0.02); });
+  const out = n => { n.connect(dry); n.connect(room); };
+  const vary = (v, r) => v * (1 + (Math.random() * 2 - 1) * r);
+  function env(t, peak, a, d) { const g = actx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); return g; }
+  function nz(t, dur, type, freq, q, peak, a, d, to) {
+    const s = actx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; s.playbackRate.value = vary(1, .05);
+    const f = actx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = env(t, peak, a, d); s.connect(f); f.connect(g); (to || out)(g); s.start(t); s.stop(t + a + d + .05);
+  }
+  function osc(t, type, f0, f1, bend, peak, a, d) {
+    const o = actx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + bend);
+    const g = env(t, peak, a, d); o.connect(g); out(g); o.start(t); o.stop(t + a + d + .05);
+  }
+  function metal(t, peak, d, hp, bp) {                                     // 심벌 : 서로 어긋난 배음 6개를 겹쳐 금속 느낌
+    const g = env(t, peak, .002, d), h = actx.createBiquadFilter(), b = actx.createBiquadFilter();
+    h.type = 'highpass'; h.frequency.value = hp; b.type = 'bandpass'; b.frequency.value = bp; b.Q.value = .6;
+    b.connect(h); h.connect(g); out(g);
+    const base = vary(40, .03);
+    [2, 3, 4.16, 5.43, 6.79, 8.21].forEach(r => { const o = actx.createOscillator(); o.type = 'square'; o.frequency.value = base * r * 4; o.connect(b); o.start(t); o.stop(t + d + .05); });
+  }
+  function drumTom(t, f, d) {
+    f = vary(f, .015);
+    osc(t, 'sine', f * 1.6, f, .12, vary(.85, .1), .002, d);
+    osc(t, 'triangle', f * 2.4, f * 1.5, .08, .12, .002, d * .4);
+    nz(t, 0, 'bandpass', 900, .9, .18, .001, .05);
   }
   const DRUM = {
-    bass: t => tone(t, 150, 42, 1, 0.38),
-    hihat: t => noise(t, 'highpass', 7500, 0.7, 0.3, 0.06),
-    snare: t => { noise(t, 'highpass', 1800, 0.7, 0.55, 0.18); tone(t, 220, 140, 0.35, 0.12, 'triangle'); },
-    crash: t => { cymbal(t, 0.22, 1.6, 4000); noise(t, 'highpass', 5000, 0.5, 0.35, 1.4); },
-    ride: t => { cymbal(t, 0.16, 0.9, 6000); tone(t, 2600, 2500, 0.08, 0.6, 'sine'); },
-    tomS: t => tom(t, 170, 0.4), tomM: t => tom(t, 125, 0.5), tomF: t => tom(t, 85, 0.7)
+    bass: t => { osc(t, 'sine', vary(115, .03), 48, .09, vary(1, .08), .002, .45); nz(t, 0, 'lowpass', 3000, .7, .25, .001, .012); osc(t, 'triangle', 220, 60, .03, .15, .001, .04); },
+    hihat: t => { metal(t, vary(.16, .15), vary(.07, .2), 7000, 10000); nz(t, 0, 'highpass', 8000, .7, .08, .001, .05); },
+    snare: t => { osc(t, 'triangle', 330, 185, .03, vary(.4, .1), .001, .1); osc(t, 'sine', 180, 160, .05, .3, .001, .12); nz(t, 0, 'bandpass', 3500, .6, vary(.6, .1), .001, .22); nz(t, 0, 'highpass', 6000, .5, .25, .001, .12); },
+    crash: t => { metal(t, .12, 1.8, 3500, 7000); nz(t, 0, 'highpass', 4500, .5, vary(.32, .1), .004, 2.0); nz(t, 0, 'bandpass', 9000, .4, .12, .002, 1.2); },
+    ride: t => { metal(t, .09, 1.1, 5000, 9000); osc(t, 'sine', 3100, 3050, .2, .05, .001, .9); nz(t, 0, 'highpass', 9000, .6, .06, .001, .25); },
+    tomS: t => drumTom(t, 200, .45), tomM: t => drumTom(t, 145, .6), tomF: t => drumTom(t, 95, .85)
   };
   // [소리, 입력되는 글자, 왼쪽 목록 줄 번호]
   const KEYS = { Space: ['bass', 'Space', 1], ShiftLeft: ['hihat', 'Shift', 2], ShiftRight: ['hihat', 'Shift', 2], KeyW: ['crash', 'W', 3], Enter: ['ride', 'Enter', 4], NumpadEnter: ['ride', 'Enter', 4],
@@ -1185,7 +1208,7 @@
   let musOn = false;
   function playKey(code) {
     const k = KEYS[code]; if (!k) return false;
-    ensureAudio(); if (actx) DRUM[k[0]](actx.currentTime);
+    ensureAudio(); if (actx) { kit(); DRUM[k[0]](actx.currentTime + .005); }
     musType.append(k[1] + ' ');
     while (musType.scrollHeight > musType.clientHeight + 1 && musType.firstChild) {          // 상자를 넘치면 앞의 한 단어씩 지움
       const t = musType.textContent; const i = t.indexOf(' '); musType.textContent = i < 0 ? '' : t.slice(i + 1);
