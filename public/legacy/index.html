@@ -302,6 +302,13 @@
   body.drawing { cursor: crosshair; }
   body.drawing.erasing { cursor: cell; }
   .knob-lb { position: absolute; transform: translateX(-50%); font-size: 18px; letter-spacing: -0.05em; white-space: nowrap; pointer-events: none; }
+  /* 음악 (인디자인 [메인웹_1128] 13p) : 왼쪽 둘째 단 = 안내·키 목록(고정), 셋째~아홉째 단 상자 = 누른 키가 입력됨 (상자를 넘으면 앞에서부터 지워짐) */
+  .mus { position: absolute; top: 529px; font-size: 18px; line-height: 29px; letter-spacing: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+  .mus.show { opacity: 1; }
+  #musKeys { left: calc(180px + var(--gc, 0px)); width: 143px; white-space: nowrap; }
+  #musKeys p { transition: color .15s ease; }
+  #musKeys p.hit { color: #8c8c8c; }
+  #musType { left: calc(495px + 3 * var(--gc, 0px)); width: calc(1087.6px + 7 * var(--gc, 0px)); height: 515px; overflow: hidden; word-break: keep-all; }
   .seq { position: absolute; left: 348px; top: 236px; width: 1224px; height: 700px;
          opacity: 0; transform: translateY(14px); pointer-events: none;
          transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -557,7 +564,7 @@
       <div class="wd-txt" id="wdSpec"><p class="">포스터 (메인/서브, A1)</p><p class="">초대장 (A5)</p><p class="in ">올드밀 리사이클 E.White 350g</p><p class="">봉투 (A3+)</p><p class="in ">큐리어스 트랜스루슨트 140g</p><p class="">리플릿 (A3)</p><p class="in ">아레나 러프 white 90g</p><p class="">가로등 현수기 (600*1800)</p><p></p><p class="en">Posters (Main/Sub, A1)</p><p class="en">Invitation (A5)</p><p class="in en">Oldmill Recycle E.White 350g</p><p class="en">Envelope (A3+)</p><p class="in en">Curious Translucent 140g</p><p class="en">Leaflet (A3)</p><p class="in en">Arena Rough White 90g</p><p class="en">Streetlight Banner (600*1800)</p></div>
     </div></div>
     </div>
-  <div class="vb m"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M-2 540.5H24M11.5 527V553"/><circle cx="11.5" cy="540.5" r="7"/></g></svg></div><div class="vb m"><div id="photo"></div></div><!-- 사진 목록 : Grid 와 같이 늘 화면 세로 중앙을 따라감 --><div class="vb m"><!-- 소개 글 · 작업 Grid 도 같이 -->
+  <div class="vb m"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M-2 540.5H24M11.5 527V553"/><circle cx="11.5" cy="540.5" r="7"/></g></svg></div><div class="vb m"><div id="photo"></div><div class="mus" id="musKeys"><p>지정된 키를 눌러 연주하세요.</p><p>Space</p><p>Shift</p><p>⇧ ⇨ ⇩ ⇦</p></div><div class="mus" id="musType"></div></div><!-- 사진 목록 : Grid 와 같이 늘 화면 세로 중앙을 따라감 --><div class="vb m"><!-- 소개 글 · 작업 Grid 도 같이 -->
   <div class="ab" id="abIntro"><p>곽민주입니다.</p><p>그래픽 · 편집 디자인을 합니다.</p><p>디지털 작업과 수작업, 동적 매체와 정적 매체 가리지 않고 열린 태도로 임합니다.</p></div>
   <div class="ab" id="abContact"><p class="h">Contact</p><p>Email</p><p class="t16 ind">dicexotice</p><p class="t16 ind">@gmail.com</p><p></p><p>Instagram</p><p class="ind">@dicexotice</p><p class="ind">@mjkwaak</p><p></p><p>Blog</p><p class="ind">@xotjrxo</p><p></p><p>Apple Music</p><p class="md ind">@xotjrcop</p><p></p><p>Watcha Pedia</p><p class="ind">min</p></div>
   <div class="ab" id="abWork"><p class="h">Work Experience</p><p>2026</p><p class="ind">일상의실천</p><p class="ind">그래픽 디자인 인턴</p><p class="ind">(2026.10~)</p><p class="ind">슈퍼샐러드스터프</p><p class="ind">그래픽 디자인 인턴</p><p class="ind">(2026.05~07)</p></div>
@@ -1150,13 +1157,32 @@
     clearInterval(schedIv); cancelAnimationFrame(vRaf); queue = [];
     head.style.opacity = 0;
   }
+  /* 키 연주 : Space = 킥, Shift = 스네어, ⇧ = 하이햇, ⇨ = 탐, ⇩ = 카우벨, ⇦ = 림 */
+  const musKeys = document.getElementById('musKeys'), musType = document.getElementById('musType');
+  const KEYS = { Space: [0, 'Space', 1], ShiftLeft: [1, 'Shift', 2], ShiftRight: [1, 'Shift', 2], ArrowUp: [2, '⇧', 3], ArrowRight: [3, '⇨', 3], ArrowDown: [4, '⇩', 3], ArrowLeft: [5, '⇦', 3] };
+  let musOn = false;
+  function playKey(code) {
+    const k = KEYS[code]; if (!k) return false;
+    ensureAudio(); if (actx) hit(k[0], actx.currentTime);
+    musType.append(k[1] + ' ');
+    while (musType.scrollHeight > musType.clientHeight + 1 && musType.firstChild) {          // 상자를 넘치면 앞의 한 단어씩 지움
+      const t = musType.textContent; const i = t.indexOf(' '); musType.textContent = i < 0 ? '' : t.slice(i + 1);
+    }
+    const line = musKeys.children[k[2]]; line.classList.add('hit'); clearTimeout(line._t); line._t = setTimeout(() => line.classList.remove('hit'), 120);
+    return true;
+  }
+  addEventListener('keydown', e => {
+    if (!musOn || e.repeat || e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest('input, textarea'))) return;
+    if (playKey(e.code)) e.preventDefault();
+  });
   function startMusic() {
-    seq.classList.add('show'); document.getElementById('musicIcon').classList.add('show');
+    musOn = true; musType.textContent = '';
+    musKeys.classList.add('show'); musType.classList.add('show'); document.getElementById('musicIcon').classList.add('show');
     ensureAudio(); setBus(.28);
-    playSeq();
   }
   function stopMusic() {
-    seq.classList.remove('show'); document.getElementById('musicIcon').classList.remove('show');
+    musOn = false;
+    musKeys.classList.remove('show'); musType.classList.remove('show'); document.getElementById('musicIcon').classList.remove('show');
     pauseSeq();
   }
 
