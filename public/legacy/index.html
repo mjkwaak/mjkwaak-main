@@ -337,7 +337,7 @@
   #chUi .ch-go:hover i, #chUi .ch-go.on i { opacity: 1; }
   #chReels { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
   #chReels.show { opacity: 1; }
-  #chReels .reel { position: absolute; top: 529.5px; width: calc(143.23px + var(--gc, 0px)); height: calc(143.23px + var(--gc, 0px)); overflow: hidden; }
+  #chReels .reel { position: absolute; top: calc(540px - (143.23px + var(--gc, 0px)) / 2);   /* 칸 가운데 = 화면 정중앙 가로선 */ width: calc(143.23px + var(--gc, 0px)); height: calc(143.23px + var(--gc, 0px)); overflow: hidden; }
   #chReels .reel:nth-child(1) { left: calc(652.6px + 4 * var(--gc, 0px)); }
   #chReels .reel:nth-child(2) { left: calc(810px + 5 * var(--gc, 0px)); }
   #chReels .reel:nth-child(3) { left: calc(967.4px + 6 * var(--gc, 0px)); }
