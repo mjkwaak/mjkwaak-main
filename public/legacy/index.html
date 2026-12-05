@@ -496,7 +496,7 @@
 
   /* 곽민주입니다 연락처 : 누르면 각 링크로, 호버하면 칼표(†) */
   a.ab-ln { color: inherit; text-decoration: none; pointer-events: auto; cursor: pointer; position: relative; }
-  #abContact a.ab-ln::before { content: "†"; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); margin-right: 4px; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-weight: 400; letter-spacing: -1px; text-indent: 0; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+  #abContact a.ab-ln::before { content: "†"; position: absolute; right: 100%; top: 50%; transform: translateY(calc(-50% + 1.5px)); margin-right: 4px; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-weight: 400; letter-spacing: -1px; text-indent: 0; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
   #abContact a.ab-ln:not(.em):hover::before, #abContact:has(a.em:hover) a.em1::before { opacity: 1; }   /* 이메일 두 줄은 한 문장 : 칼표는 첫 줄 앞에 하나만 */
 </style>
 </head>
