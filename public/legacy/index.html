@@ -59,7 +59,7 @@
   .sym { position: absolute; top: 0; font-style: normal; font-family: "AppleMyungjo", "Apple Myungjo", serif; letter-spacing: -1px; opacity: 0; transition: opacity .2s ease; }
   #me .sym { right: 100%; }
   #work .l2 { align-self: flex-start; width: max-content; }
-  #work .sym { left: 100%; }
+  #work .sym { left: 100%; top: 1px; }   /* 작업 페이지(클릭 후) 기호 위치에 맞춤 */
   #me:hover .sym, #work:hover .sym, body[data-view="me"] #me .sym, body[data-view="work"] #work .sym { opacity: 1; }
   #me.nosym .sym, #work.nosym .sym { opacity: 0 !important; }
 

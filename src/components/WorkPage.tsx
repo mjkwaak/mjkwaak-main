@@ -7,13 +7,24 @@ import type { Work, WorkPageData } from "@/sanity/types";
 
 import { Frame } from "./Frame";
 import { colX, PITCH, span } from "./grid";
-import { slidesOf } from "./media";
+import { imageUrl, slidesOf, usable } from "./media";
 import { MWork } from "./mobile/MWork";
 import { useMStage, useNarrow } from "./mobile/useMobile";
 import { useStage } from "./useStage";
 import { CaptionsOff, CaptionsOn } from "./WorkDetail";
 
 const typeNames = (w: Work) => (w.types || []).flatMap((t) => (t ? [t.title] : [])).join(", ");
+/** 작업 이미지를 미리 받아 둠 (같은 주소라 누를 때 바로 보임). first=true 면 첫 장만 */
+const warmed = new Set<string>();
+const warm = (w: Work, first = false) => {
+  const list = (w.media || []).filter((m) => usable(m) && m._type === "image");
+  (first ? list.slice(0, 1) : list).forEach((m) => {
+    const u = imageUrl(m);
+    if (warmed.has(u)) return;
+    warmed.add(u);
+    new Image().src = u;
+  });
+};
 const hasDetail = (w: Work) =>
   !!(w.media?.length || w.offSlides?.length || w.specKo || w.specEn || w.captionKo || w.captionEn);
 
@@ -35,6 +46,12 @@ export function WorkPage({ years, types, works }: WorkPageData) {
     setSelected("");
     setCaptions(true);
   };
+
+  // 페이지가 뜨면 잠시 뒤 각 작업의 첫 이미지를 차례로 미리 받아 둠
+  useEffect(() => {
+    const t = setTimeout(() => works.forEach((w) => warm(w, true)), 600);
+    return () => clearTimeout(t);
+  }, [works]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -172,6 +189,7 @@ export function WorkPage({ years, types, works }: WorkPageData) {
                     key={w._id}
                     className={go ? "go" : undefined}
                     tabIndex={go ? 0 : undefined}
+                    onMouseEnter={go ? () => warm(w) : undefined}
                     onClick={go ? () => setSelected(w._id) : undefined}
                     onKeyDown={go ? (e) => e.key === "Enter" && setSelected(w._id) : undefined}
                   >
