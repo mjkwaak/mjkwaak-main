@@ -283,7 +283,7 @@
 .bal-score, .film-cap { position: absolute; left: 0; width: 1920px; top: 1012px; height: 28px; text-align: center; font-size: 18px; line-height: 28px; letter-spacing: -0.03em; white-space: pre;
                           opacity: 0; transition: opacity .4s; pointer-events: none; }
   .bal-score.show, .film-cap.show { opacity: 1; }
-  #balScore { left: calc(1599px - var(--gc, 0px)); width: 140.2px; top: 556px; height: 27px; line-height: 27px; text-align: right; font-size: 21px; letter-spacing: -1px; }   /* Grid 버튼과 같은 글자 크기 */   /* Grid 버튼 바로 아랫줄, 같은 오른쪽 끝 */
+  #balScore { left: calc(1599px - var(--gc, 0px)); width: 140.2px; top: 583px;   /* Grid 아래 한 줄 띄움 */ height: 27px; line-height: 27px; text-align: right; font-size: 21px; letter-spacing: -1px; }   /* Grid 버튼과 같은 글자 크기 */   /* Grid 버튼 바로 아랫줄, 같은 오른쪽 끝 */
   .film-cap .it { display: inline-block; transform: skewX(-15deg); transform-origin: 0 20px; letter-spacing: -0.02em; -webkit-text-stroke: 0.7px #000; }
   .film-cap .sp { letter-spacing: -0.02em; }
   /* ── 영화 (인디자인 메인웹 1128 12p) : 3~10단 · Grid 버튼 윗선(529) ~ 아래 여백선(1057)에 영상을 꽉 채움 ── */
@@ -469,7 +469,7 @@
   #books .b12-s { writing-mode: vertical-rl; white-space: nowrap; padding-top: calc(var(--k) * 8); font-size: calc(var(--k) * 6); }
   #b12 { opacity: 0; pointer-events: none; transition: opacity .45s ease .2s; }
   body.b12[data-view="me"] #b12 { opacity: 1; }
-  #b12 .b12-in { position: absolute; left: calc(337px + 2 * var(--gc, 0px)); top: 529px; font-size: 18px; line-height: 28.3px; letter-spacing: -.7px !important;   /* 한 단 오른쪽, 곽민주입니다 글자 크기(18) · 행간 비율 유지, 자간을 줄여 한 단(143) 안에 */ letter-spacing: 0; white-space: nowrap; }
+  #b12 .b12-in { position: absolute; left: calc(180px + var(--gc, 0px)) !important; top: 379.7px !important; font-size: 18px; line-height: 29px; letter-spacing: 0 !important;   /* 곽민주입니다 소개 글과 같은 자리 · 크기 · 행간 */ white-space: nowrap; }
   #b12 ul { position: absolute; left: calc(495px + 3 * var(--gc, 0px)); top: 529px; list-style: none; font-size: 18px; line-height: 32.1px; letter-spacing: 0; white-space: nowrap; }
   #b12 li { width: max-content; cursor: pointer; }
   body.b12[data-view="me"] #b12 li { pointer-events: auto; }
@@ -591,7 +591,7 @@
 
 <!-- 왼쪽 끝 / 오른쪽 끝 / 가운데 덩어리. 각 덩어리는 위(t)·가운데(m)·아래(b)로 나뉘어 화면 가장자리에 붙음 -->
 <div class="lay" id="L">
-  <div class="vb m" id="b12"><p class="b12-in">소장 중인 책입니다.<br>교환 독서는 언제나<br>환영합니다.</p><ul id="b12List"></ul></div>
+  <div class="vb m" id="b12"><p class="b12-in">소장 중인 책입니다.<br>교환 독서는 언제나 환영합니다.</p><ul id="b12List"></ul></div>
   <div class="vb t"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M23.5 0V23.5H0"/></g></svg><svg class="sv slidein-l" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><rect x="0" y="30" width="10" height="10" fill="#231f20"/><rect x="0" y="40" width="10" height="10" fill="#414042"/><rect x="0" y="50" width="10" height="10" fill="#58595b"/><rect x="0" y="60" width="10" height="10" fill="#6d6e71"/><rect x="0" y="70" width="10" height="10" fill="#808285"/><rect x="0" y="80" width="10" height="10" fill="#939598"/><rect x="0" y="90" width="10" height="10" fill="#a7a9ac"/><rect x="0" y="100" width="10" height="10" fill="#bcbec0"/><rect x="0" y="110" width="10" height="10" fill="#d1d3d4"/><rect x="0" y="120" width="10" height="10" fill="#e6e7e8"/><rect x="0" y="130" width="10" height="10" fill="#ffffff"/></svg>
     <div class="tx" id="work" data-go="work"><span>작업</span><span class="l2">Work<i class="sym">‡</i></span></div>
     <div class="wonly" id="wWrap">
