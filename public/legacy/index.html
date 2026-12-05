@@ -317,6 +317,16 @@
              padding-top: calc(506px + var(--m, 0px)); box-sizing: border-box; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; word-break: keep-all; }
   #musType::-webkit-scrollbar { display: none; }
   #musType.show { pointer-events: auto; }
+  /* 그림 (인디자인 [메인웹_1128] 4p) : 셋째 단 Draw + 색 이름, 넷째 단 Eraser · Clear All. 색 이름을 누르면 글자가 그 색이 되고 그 색으로 그림 */
+  #drawUi { left: calc(337px + 2 * var(--gc, 0px)); white-space: nowrap; z-index: 12; }
+  #drawUi.show { pointer-events: auto; }
+  #drawUi .c2 { position: absolute; left: calc(157.4px + var(--gc, 0px)); top: 0; }
+  #drawUi .dw { position: relative; display: block; padding-left: 18px; cursor: pointer; }
+  #drawUi .c2 .dw { padding-left: 0; }
+  #drawUi .dw i { position: absolute; left: .5px; top: 0; font-style: normal; font-family: "AppleMyungjo", "Apple Myungjo", serif; font-size: 16px; opacity: 0; }
+  #drawUi .c2 .dw i { left: -17.5px; }
+  #drawUi .dw:hover i, #drawUi .dw.on i { opacity: 1; }
+  .pen.show, .era.show, .swwrap .sw.open { display: none; }   /* 예전 연필 · 지우개 버튼은 쓰지 않음 */
   .seq { position: absolute; left: 348px; top: 236px; width: 1224px; height: 700px;
          opacity: 0; transform: translateY(14px); pointer-events: none;
          transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -579,7 +589,7 @@
       <div class="wd-txt" id="wdSpec"><p class="">포스터 (메인/서브, A1)</p><p class="">초대장 (A5)</p><p class="in ">올드밀 리사이클 E.White 350g</p><p class="">봉투 (A3+)</p><p class="in ">큐리어스 트랜스루슨트 140g</p><p class="">리플릿 (A3)</p><p class="in ">아레나 러프 white 90g</p><p class="">가로등 현수기 (600*1800)</p><p></p><p class="en">Posters (Main/Sub, A1)</p><p class="en">Invitation (A5)</p><p class="in en">Oldmill Recycle E.White 350g</p><p class="en">Envelope (A3+)</p><p class="in en">Curious Translucent 140g</p><p class="en">Leaflet (A3)</p><p class="in en">Arena Rough White 90g</p><p class="en">Streetlight Banner (600*1800)</p></div>
     </div></div>
     </div>
-  <div class="vb m"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M-2 540.5H24M11.5 527V553"/><circle cx="11.5" cy="540.5" r="7"/></g></svg></div><div class="vb m"><div id="photo"></div><div class="mus" id="musKeys"><p>지정된 키를 눌러<br>연주하세요.</p><p>&nbsp;</p><p>Space</p><p>Shift</p><p>W</p><p>Enter</p><p>⇧ ⇨ ⇩ ⇦</p></div><div class="mus" id="musType"></div></div><!-- 사진 목록 : Grid 와 같이 늘 화면 세로 중앙을 따라감 --><div class="vb m"><!-- 소개 글 · 작업 Grid 도 같이 -->
+  <div class="vb m"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M-2 540.5H24M11.5 527V553"/><circle cx="11.5" cy="540.5" r="7"/></g></svg></div><div class="vb m"><div id="photo"></div><div class="mus" id="musKeys"><p>지정된 키를 눌러<br>연주하세요.</p><p>&nbsp;</p><p>Space</p><p>Shift</p><p>W</p><p>Enter</p><p>⇧ ⇨ ⇩ ⇦</p></div><div class="mus" id="musType"></div><div class="mus" id="drawUi"></div></div><!-- 사진 목록 : Grid 와 같이 늘 화면 세로 중앙을 따라감 --><div class="vb m"><!-- 소개 글 · 작업 Grid 도 같이 -->
   <div class="ab" id="abIntro"><p>곽민주입니다.</p><p>그래픽 · 편집 디자인을 합니다.</p><p>디지털 작업과 수작업, 동적 매체와 정적 매체 가리지 않고 열린 태도로 임합니다.</p></div>
   <div class="ab" id="abContact"><p class="h">Contact</p><p>Email</p><p class="t16 ind">dicexotice</p><p class="t16 ind">@gmail.com</p><p></p><p>Instagram</p><p class="ind">@dicexotice</p><p class="ind">@mjkwaak</p><p></p><p>Blog</p><p class="ind">@xotjrxo</p><p></p><p>Apple Music</p><p class="ind">@xotjrcop</p><p></p><p>Watcha Pedia</p><p class="ind">min</p></div>
   <div class="ab" id="abWork"><p class="h">Work Experience</p><p>2026</p><p class="ind">일상의실천</p><p class="ind">그래픽 디자인 인턴 (2026.10~)</p><p class="ind">슈퍼샐러드스터프</p><p class="ind">그래픽 디자인 인턴 (2026.05~07)</p></div>
@@ -1372,7 +1382,7 @@
   eraBtn.addEventListener('click', () => setTool(tool === 'erase' ? (color !== '#000' ? 'pen' : null) : 'erase'));
   addEventListener('pointerdown', e => {
     if (!drawing || !tool || e.button !== 0) return;
-    if (e.target.closest('.btn,.url,.sw,.pen,.era,[data-go]')) return;
+    if (e.target.closest('.btn,.url,.sw,.pen,.era,[data-go],#drawUi')) return;
     cur = { color, erase: tool === 'erase', w: tool === 'erase' ? ERA_W : PEN_W, pts: [toScene(e)] };
     strokes.push(cur); paint(cur); e.preventDefault();
   });
@@ -1385,11 +1395,23 @@
   });
   const endStroke = () => { cur = null; };
   addEventListener('pointerup', endStroke); addEventListener('pointercancel', endStroke);
+  /* 글자 버튼 : 색 이름 · Eraser · Clear All */
+  const DCOL = [['Cyan', '#00aeef'], ['Magenta', '#ec008c'], ['Yellow', '#fff200'], ['Key', '#231f20'], ['Red', '#ed1c24'], ['Green', '#00a651'], ['Blue', '#2e3192']];
+  const drawUi = document.getElementById('drawUi'), dBtns = [];
+  const dEl = (parent, txt, key, fn) => { const p = document.createElement('p'); p.className = 'dw'; p.innerHTML = '<i>†</i>'; p.append(txt); parent.appendChild(p); dBtns.push([key, p]); p.addEventListener('click', fn); return p; };
+  const dSel = key => dBtns.forEach(([k, p]) => { p.classList.toggle('on', k === key); const c = DCOL.find(d => d[0] === k); p.style.color = k === key && c ? c[1] : ''; });
+  { const hd = document.createElement('p'); hd.textContent = 'Draw'; drawUi.appendChild(hd);
+    DCOL.forEach(([n, c]) => dEl(drawUi, n, n, () => { color = c; setTool('pen'); dSel(n); }));
+    const c2 = document.createElement('div'); c2.className = 'c2'; drawUi.appendChild(c2);
+    dEl(c2, 'Eraser', 'erase', () => { setTool('erase'); dSel('erase'); });
+    dEl(c2, 'Clear All', 'clear', () => { strokes = []; redraw(); const p = dBtns.find(b => b[0] === 'clear')[1]; p.classList.add('on'); setTimeout(() => p.classList.remove('on'), 300); }); }
   function startDraw() {
+    drawUi.classList.add('show'); dSel('');
     drawing = true; penBtn.classList.add('show'); eraBtn.classList.add('show'); color = '#000'; tool = null;
     document.body.classList.remove('drawing', 'erasing');
   }
   function stopDraw() {
+    drawUi.classList.remove('show'); dSel('');
     drawing = false; cur = null; strokes = []; redraw(); toggleSw(false); setTool(null);
     penBtn.classList.remove('show', 'dim'); eraBtn.classList.remove('show', 'dim');
     sws.forEach(o => o.classList.remove('sel')); penTip.setAttribute('fill', '#000'); color = '#000';
@@ -1989,6 +2011,10 @@
   /* 그림을 그립니다 : 왼쪽 아래 재단선 모서리 안쪽(여백선)에 맞춘 연필·지우개. 그림은 화면 전체에 */
   #stage.drawing { touch-action: none; }
   #dr { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+  /* 그림 (인디자인 모바일 5p) : Grid 아래, 2단 Draw + 색 이름, 3단 Eraser, 4단 Clear All */
+  #drawUI { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+  #mSw, #mPen, #mEra { display: none !important; }
+  #mDrawL { position: absolute; left: 0; top: calc(var(--dy) + 178.9px); }
   .dt { position: absolute; left: 13px; width: 34px; height: 34px; z-index: 8; cursor: pointer; pointer-events: auto; transition: opacity .35s; }
   .dt svg { width: 100%; height: 100%; display: block; }
   .dt.dim { opacity: .3; }                                    /* 한쪽을 쓰면 다른 쪽 버튼이 흐려짐 */
@@ -2081,7 +2107,7 @@
     </div>
     <div id="mB3" hidden></div>
     <div class="scr" id="mBooks" hidden></div>
-    <div id="mMus" hidden><p id="mMusHd">지정된 키를 눌러<br>연주하세요.</p><div id="mKeys"></div><div class="scr" id="mType"></div></div>
+    <div id="mMus" hidden><p id="mMusHd">지정된 키를 눌러 연주하세요.</p><div id="mKeys"></div><div class="scr" id="mType"></div></div>
     <div id="mBal" hidden><div id="mBar"></div><div id="mBall"></div><span id="mScore">점수 0</span></div>
     <div class="scr" id="phScroll" hidden></div>
   </section>
@@ -2089,6 +2115,7 @@
   <!-- 그림 -->
   <canvas id="dr" hidden></canvas>
   <div id="drawUI" hidden>
+    <div id="mDrawL"></div>
     <div id="mSw"><i class="sw" data-c="#0017ff" style="--i:1;background:#0017ff"></i><i class="sw" data-c="#bbff00" style="--i:2;background:#bbff00"></i><i class="sw" data-c="#ff4fd3" style="--i:3;background:#ff4fd3"></i><i class="sw" data-c="#ff4f00" style="--i:4;background:#ff4f00"></i><i class="sw" data-c="#ffff00" style="--i:5;background:#ffff00"></i></div>
     <div class="dt btn" id="mPen" role="button" aria-label="연필"><svg viewBox="0 0 33.78 33.78"><rect x="7.67" y="20.64" width="18.45" height="13.14" fill="#e6e6e6"/><polygon points="16.89,4.66 7.67,20.64 26.12,20.64" fill="#808080"/><polygon class="tip" points="16.89,4.66 13.73,10.14 20.05,10.14" fill="#000"/></svg></div>
     <div class="dt btn" id="mEra" role="button" aria-label="지우개"><svg viewBox="0 0 33.78 33.78"><rect x="7.67" y="8.63" width="18.45" height="8.82" fill="#fff"/><rect x="7.67" y="17.45" width="18.45" height="16.33" fill="#ccc"/></svg></div>
@@ -2445,7 +2472,16 @@
     color = c; sws.forEach(s => s.classList.toggle('sel', s.dataset.c === c));
     penBtn.querySelector('.tip').setAttribute('fill', c);
   }
+  /* 글자 버튼 (사진 페이지 카메라 목록과 같은 방식) */
+  const MCOL = [['Cyan', '#00aeef'], ['Magenta', '#ec008c'], ['Yellow', '#fff200'], ['Key', '#231f20'], ['Red', '#ed1c24'], ['Green', '#00a651'], ['Blue', '#2e3192']], mdB = [];
+  const mdEl = (x, base, txt, key, fn) => { const b = el('div', 'cam', $('mDrawL')); b.setAttribute('role', 'button'); b.style.cssText = `left:calc(${x - 17}px + var(--g) * ${Math.max(0, Math.floor((x - 13) / 59 + .3))});top:${base - 14}px`; el('span', 't sym', b); el('span', 't', b, txt).style.height = '20px'; b.addEventListener('click', fn); mdB.push([key, b]); return b; };
+  const mdSel = key => mdB.forEach(([k, b]) => { b.classList.toggle('on', k === key); const c = MCOL.find(d => d[0] === k); b.style.color = k === key && c ? c[1] : ''; });
+  T($('mDrawL'), 72, 267.6, 'Draw');
+  MCOL.forEach(([n, c], i) => mdEl(95, 286.6 + i * 20, n, n, () => { pickColor(c); setTool('pen'); mdSel(n); }));
+  mdEl(131, 267.6, 'Eraser', 'erase', () => { setTool('erase'); mdSel('erase'); });
+  mdEl(190, 267.6, 'Clear All', 'clear', () => { strokes = []; cx.clearRect(0, 0, cv.width, cv.height); const b = mdB.find(d => d[0] === 'clear')[1]; b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 300); });
   function setDraw(on) {
+    mdSel('');
     cur = null; strokes = []; toggleSw(false); setTool(null); pickColor('#000');
     cv.hidden = $('drawUI').hidden = !on;
     fitCanvas();
@@ -2454,7 +2490,7 @@
   sws.forEach(s => s.addEventListener('click', () => { pickColor(s.dataset.c); setTool('pen'); }));
   eraBtn.addEventListener('click', () => setTool(tool === 'erase' ? (color !== '#000' ? 'pen' : null) : 'erase'));
   stage.addEventListener('pointerdown', e => {
-    if (cv.hidden || !tool || cur || e.button !== 0 || e.target.closest('.btn, .sw')) return;
+    if (cv.hidden || !tool || cur || e.button !== 0 || e.target.closest('.btn, .sw, .cam')) return;
     cur = { id: e.pointerId, color, erase: tool === 'erase', w: tool === 'erase' ? ERA_W : PEN_W, pts: [toStage(e)] };
     strokes.push(cur); paint(cur); stage.setPointerCapture(e.pointerId); e.preventDefault();
   });
