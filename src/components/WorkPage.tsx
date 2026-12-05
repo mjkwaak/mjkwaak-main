@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import type { Work, WorkPageData } from "@/sanity/types";
@@ -52,6 +53,18 @@ export function WorkPage({ years, types, works }: WorkPageData) {
     const t = setTimeout(() => works.forEach((w) => warm(w, true)), 600);
     return () => clearTimeout(t);
   }, [works]);
+
+  // Sanity 에서 고친 뒤 이 탭으로 돌아오면 새 데이터를 다시 받아옴 (새로고침하지 않아도 반영)
+  const router = useRouter();
+  useEffect(() => {
+    const onVisible = () => document.visibilityState === "visible" && router.refresh();
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", onVisible);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", onVisible);
+    };
+  }, [router]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
