@@ -1396,7 +1396,7 @@
   const endStroke = () => { cur = null; };
   addEventListener('pointerup', endStroke); addEventListener('pointercancel', endStroke);
   /* 글자 버튼 : 색 이름 · Eraser · Clear All */
-  const DCOL = [['Cyan', '#00aeef'], ['Magenta', '#ec008c'], ['Yellow', '#fff200'], ['Key', '#231f20'], ['Red', '#ed1c24'], ['Green', '#00a651'], ['Blue', '#2e3192']];
+  const DCOL = [['Cyan', '#00aeef'], ['Magenta', '#ec008c'], ['Yellow', '#fff200'], ['Key', '#231f20'], ['Red', '#ff0000'], ['Green', '#00ff00'], ['Blue', '#0000ff']];
   const drawUi = document.getElementById('drawUi'), dBtns = [];
   const dEl = (parent, txt, key, fn) => { const p = document.createElement('p'); p.className = 'dw'; p.innerHTML = '<i>†</i>'; p.append(txt); parent.appendChild(p); dBtns.push([key, p]); p.addEventListener('click', fn); return p; };
   const dSel = key => dBtns.forEach(([k, p]) => { p.classList.toggle('on', k === key); const c = DCOL.find(d => d[0] === k); p.firstChild.style.color = k === key && c ? c[1] : ''; });   // 글자는 그대로, † 만 그 색
@@ -2475,7 +2475,7 @@
     penBtn.querySelector('.tip').setAttribute('fill', c);
   }
   /* 글자 버튼 (사진 페이지 카메라 목록과 같은 방식) */
-  const MCOL = [['Cyan', '#00aeef'], ['Magenta', '#ec008c'], ['Yellow', '#fff200'], ['Key', '#231f20'], ['Red', '#ed1c24'], ['Green', '#00a651'], ['Blue', '#2e3192']], mdB = [];
+  const MCOL = [['Cyan', '#00aeef'], ['Magenta', '#ec008c'], ['Yellow', '#fff200'], ['Key', '#231f20'], ['Red', '#ff0000'], ['Green', '#00ff00'], ['Blue', '#0000ff']], mdB = [];
   const mdEl = (x, base, txt, key, fn) => { const b = el('div', 'cam', $('mDrawL')); b.setAttribute('role', 'button'); b.style.cssText = `left:calc(${x - 17}px + var(--g) * ${Math.max(0, Math.floor((x - 13) / 59 + .3))});top:${base - 14}px`; el('span', 't dsym', b, '†'); const tt = el('span', 't', b, txt); tt.style.height = '20px'; if (txt === 'Magenta') tt.style.letterSpacing = '-.15px';   /* 2단 끝선 안으로 */ b.addEventListener('click', fn); mdB.push([key, b]); return b; };
   const mdSel = key => mdB.forEach(([k, b]) => { b.classList.toggle('on', k === key); const c = MCOL.find(d => d[0] === k); b.firstChild.style.color = k === key && c ? c[1] : ''; });   // 글자는 그대로, † 만 그 색
   T($('mDrawL'), 72, 267.6, 'Draw');
