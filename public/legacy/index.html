@@ -2301,12 +2301,13 @@
   const sndText = () => { const sp = $('sndBtn').firstElementChild; sp.textContent = mFilmV.muted ? 'Sound (off )' : 'Sound (on)';; fitSnd(); };
   /* 1단(첫 단) 끝선을 넘으면 글자 크기를 줄여 그 안에 둠 */
   function fitSnd() {
-    const sp = $('sndBtn').firstElementChild; sp.style.fontSize = '';
+    const sp = $('sndBtn').firstElementChild, gp = $('gridBtn').firstElementChild; sp.style.fontSize = ''; gp.style.fontSize = '';
     if ($('sndBtn').hidden) return;
     const g = (stage.offsetWidth - 375) / 6, kk = stage.getBoundingClientRect().width / stage.offsetWidth || 1, room = 54 + g - .3;
     for (let i = 0; i < 3; i++) { const w = sp.getBoundingClientRect().width / kk; if (w <= room + .05) break; const ls = parseFloat(getComputedStyle(sp).letterSpacing) || 0, n = sp.textContent.length; sp.style.fontSize = parseFloat(getComputedStyle(sp).fontSize) * (room - ls * n) / (w - ls * n) + 'px'; }
+    gp.style.fontSize = sp.style.fontSize;   /* 영화 페이지 : Grid 버튼도 줄어든 Sound 와 같은 크기 */
   }
-  
+  addEventListener('resize', fitSnd);
   $('sndBtn').addEventListener('click', () => { mFilmV.muted = !mFilmV.muted; mFilmV.play().catch(() => {}); sndText(); });
 
   /* 사진을 찍습니다 (3p) : 목록은 위에 고정, 사진은 그 밑으로 세로 스크롤 */
@@ -2356,7 +2357,7 @@
     $('mMus').hidden = key !== 'music'; if (key === 'music') $('mType').textContent = '';
     $('gridBtn').classList.add('right');   // 나 페이지 Grid 는 늘 오른쪽 여백선
     if (key === 'film') { const rnd = () => { try { mFilmV.currentTime = Math.random() * Math.max(0, mFilmV.duration - 5); } catch (e) {} }; if (isFinite(mFilmV.duration)) rnd(); else mFilmV.addEventListener('loadedmetadata', rnd, { once: true }); mFilmV.play().catch(() => {}); } else mFilmV.pause();   /* 아무 지점에서 재생 */
-    $('sndBtn').hidden = key !== 'film'; sndText();
+    $('sndBtn').hidden = key !== 'film'; sndText(); fitSnd();
     render();
   }
 
@@ -2675,7 +2676,7 @@ ASCII effect|Motion|2025|After Effects 튜토리얼
     $('capBtn').hidden = !detail;
     const tableView = view === 'work' && !detail;
     $('gridBtn').hidden = view === 'home' || tableView;
-    $('sndBtn').hidden = !(view === 'me' && meSel === 'film');
+    $('sndBtn').hidden = !(view === 'me' && meSel === 'film'); fitSnd();
     body.classList.toggle('nogrid', tableView);
     $('gridBtn').style.top = `calc(var(--mid) - ${detail ? 26 : 13}px)`;
     $('capBtn').firstElementChild.textContent = capOn ? 'Captions (on)' : 'Captions (off)';
