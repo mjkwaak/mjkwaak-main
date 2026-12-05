@@ -27,7 +27,7 @@ export const WORK_PAGE_QUERY = defineQuery(`{
 /** 나 Me › 책을 읽습니다 */
 export const BOOKS_QUERY = defineQuery(`*[_type == "book" && hidden != true] | order(orderRank) {
   _id, title, author, translator, publisher, year, pages, width, height, no3d,
-  "front": front.asset->url + "?w=1200&fit=max&auto=format&q=85", "spine": spine.asset->url + "?w=1200&fit=max&auto=format&q=85", "back": back.asset->url + "?w=1200&fit=max&auto=format&q=85"
+  "front": front.asset->url, "spine": spine.asset->url, "back": back.asset->url
 }`);
 
 /** 나 › 사진을 찍습니다 : 카메라 목록과 사진 (순서 그대로) */
