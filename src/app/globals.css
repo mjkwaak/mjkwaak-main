@@ -626,20 +626,42 @@ body.grabbing * {
   cursor: pointer;
 }
 
+/* 머리글 : 메인(정적 사이트 모바일)과 똑같은 구조 · 숫자 (글자 밑선 = 줄 top + 20 : 24.39 / 40.99) */
 .m-head {
-  /* 글자 윗선이 위쪽 여백선(13)에 맞게 : 원래 사이트 모바일 머리글과 같은 자리 */
-  top: 8.8px; /* 글자 윗부분이 위쪽 여백선(13.25) 안쪽에 오게 */
-  line-height: 15.4px;
-  padding-top: 4.6px;
+  top: 0;
+  padding: 0;
+  width: 60px;
+  height: 46px;
+}
+
+.m-hl {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 0;
+  height: 24px;
+}
+
+.m-hl::before {
+  content: "";
+  display: inline-block;
+  height: 20px;
+  vertical-align: baseline;
 }
 
 .m-work {
+  left: 0;
+}
+
+.m-work .m-hl {
   left: 13px;
 }
 
 .m-me {
-  right: 13.5px; /* 오른쪽 여백선 안쪽 */
-  text-align: right;
+  right: 0;
+}
+
+.m-me .m-hl {
+  right: 13.5px;
 }
 
 /* 칼표 : 휴대폰에는 AppleMyungjo 가 없어서 이미지로 */

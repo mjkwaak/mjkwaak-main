@@ -66,14 +66,16 @@ export function MFrame({ s, view, grid, children }: { s: MStage; view: MView; gr
       )}
 
       <Link href={view === "work" ? "/" : "/work"} className={`m-head m-work${view === "work" ? " on" : ""}`}>
-        작업
-        <br />
-        Work<i className="m-sym dd" aria-hidden="true" />
+        <span className="m-hl" style={{ top: 4.39 }}>작업</span>
+        <span className="m-hl" style={{ top: 20.99 }}>
+          Work<i className="m-sym dd" aria-hidden="true" />
+        </span>
       </Link>
       <Link href={view === "me" ? "/" : "/me"} className={`m-head m-me${view === "me" ? " on" : ""}`}>
-        나
-        <br />
-        <i className="m-sym dd" aria-hidden="true" />Me
+        <span className="m-hl" style={{ top: 4.39 }}>나</span>
+        <span className="m-hl" style={{ top: 20.99 }}>
+          <i className="m-sym dd" aria-hidden="true" />Me
+        </span>
       </Link>
       {children}
     </main>
