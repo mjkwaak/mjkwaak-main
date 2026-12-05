@@ -1940,6 +1940,8 @@
   #mKeys { position: absolute; left: 13px; top: calc(var(--mid) + 22.4px); width: 54px; pointer-events: auto; }
   #mKeys span { display: block; padding: 4px 0; margin: -4px 0; cursor: pointer; -webkit-user-select: none; user-select: none; transition: color .12s; }
   #mKeys span.hit { color: #8c8c8c; }
+  #mKeys span { font-size: 14.5px; line-height: 25px; }   /* 키 버튼만 0.5 크게, 행간 넓게 */
+  #gridBtn.right { left: auto; right: 13px; text-align: right; }
   #mType { left: calc(131px + 2 * var(--g)); width: calc(172px + 3 * var(--g)); top: calc(var(--mid) + 22.4px); bottom: 13px; overflow-y: auto; overflow-x: hidden; word-break: keep-all; }
   /* 밸런스 : 막대는 화면 정중앙, 손가락을 좌우로 끌면 그 방향으로 기울어짐 */
   #mBal { position: absolute; inset: 0; z-index: 2; pointer-events: auto; touch-action: none; overflow: hidden; }
@@ -2249,6 +2251,7 @@
     setDraw(key === 'draw');
     setBal(key === 'balance');
     $('mMus').hidden = key !== 'music'; if (key === 'music') $('mType').textContent = '';
+    $('gridBtn').classList.toggle('right', key === 'music');   // 음악 화면만 Grid 를 오른쪽 여백선에 맞춤
     if (key === 'film') mFilmV.play().catch(() => {}); else mFilmV.pause();
     render();
   }
@@ -2265,6 +2268,11 @@
   mBar.innerHTML = document.querySelector('#bar svg').outerHTML;
   const mb = { on: false, raf: 0, t: 0, ang: 0, tgt: 0, drag: false, px: 0, x: 0, y: 0, vx: 0, vy: 0, falling: false, score: 0, shown: 0, contact: -1e9, wait: 0 };
   const MR = 15, MG = 900, MMAX = 28;
+  /* 박스 양 끝 기호 : 길이가 바뀌어도 크기는 그대로 (PC 기호를 높이 26 에 맞춘 비율 26/70) */
+  function mBarSyms(w) {
+    const k = 26 / 70, sym = cx => `<circle cx="${cx}" cy="13" r="${8 * k}"/><path d="M${cx - 14 * k} 13H${cx + 14 * k}M${cx} ${13 - 14 * k}V${13 + 14 * k}"/><circle cx="${cx}" cy="13" r="${3.2 * k}" fill="#000"/>`;
+    mBar.innerHTML = `<svg viewBox="1 1 ${w - 2} 24" fill="none" stroke="#000" stroke-width="1" vector-effect="non-scaling-stroke">${sym(24 * k)}${sym(w - 24 * k)}</svg>`;
+  }
   function mSpawn() { mb.x = stage.offsetWidth / 2; mb.y = -MR * 2; mb.vx = mb.vy = 0; mb.falling = true; mBall.style.display = 'block'; }
   function setBal(on) {
     mBal.hidden = !on; cancelAnimationFrame(mb.raf); clearTimeout(mb.wait); mb.on = on;
@@ -2276,8 +2284,8 @@
   function mLoop(now) {
     if (!mb.on) return;
     const dt = Math.min((now - mb.t) / 1000, 1 / 30); mb.t = now;
-    const SW = stage.offsetWidth, cx = SW / 2, cy = stage.offsetHeight / 2, hl = SW * 0.4, ht = 13;
-    mBar.style.width = hl * 2 + 'px'; mBar.style.marginLeft = -hl + 'px';
+    const SW = stage.offsetWidth, cx = SW / 2, cy = stage.offsetHeight / 2, g = (SW - 375) / 6, hl = (231 + 4 * g) / 2, ht = 13;   // 가운데 4단(2~5단) 폭
+    if (mb.w !== hl) { mb.w = hl; mBar.style.width = hl * 2 + 'px'; mBar.style.marginLeft = -hl + 'px'; mBarSyms(hl * 2); }
     mb.ang += (mb.tgt - mb.ang) * Math.min(1, dt * 8);
     mBar.style.transform = `rotate(${mb.ang}deg)`;
     if (mb.falling) {

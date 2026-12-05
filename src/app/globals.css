@@ -764,7 +764,7 @@ body.grabbing * {
 .m-detail {
   left: 0;
   right: 0;
-  top: 48.2px;
+  top: 60.8px; /* 헤더 밑 → 이미지 = 이미지 → 캡션 글자 간격 (16.6) */
   bottom: 13px;
 }
 
@@ -834,7 +834,7 @@ body.grabbing * {
 .m-vert {
   left: 0;
   right: 0;
-  top: 47.5px;
+  top: 60.5px; /* 캡션 켬 이미지 윗선(60.8)에 맞춤 (높이가 정수가 되게 .5) */
   bottom: 12.5px;
 }
 
