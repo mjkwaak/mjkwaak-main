@@ -1275,7 +1275,7 @@
   let seekOff = 0;
   const EPOCH = 0;                         // 모든 사용자가 같은 장면을 보도록 고정 기준
   function liveTime() { const d = filmV.duration; return (((Date.now() / 1000 - EPOCH + seekOff) % d) + d) % d; }
-  function syncFilm() { if (isFinite(filmV.duration)) { try { filmV.currentTime = liveTime(); } catch (e) {} } }
+  function syncFilm() { if (isFinite(filmV.duration)) { try { filmV.currentTime = Math.random() * Math.max(0, filmV.duration - 5); } catch (e) {} } }   /* 들어올 때마다 아무 지점에서 재생 */
   filmV.addEventListener('ended', () => { syncFilm(); filmV.play().catch(() => {}); });
   /* 돌리는 버튼 : 실제 다이얼처럼 버튼 중심을 기준으로 마우스를 원형으로 돌리면 회전 */
   const fmt = t => { t = Math.max(0, t | 0); return String((t / 60 | 0)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
@@ -2332,7 +2332,7 @@
     setBal(key === 'balance');
     $('mMus').hidden = key !== 'music'; if (key === 'music') $('mType').textContent = '';
     $('gridBtn').classList.add('right');   // 나 페이지 Grid 는 늘 오른쪽 여백선
-    if (key === 'film') mFilmV.play().catch(() => {}); else mFilmV.pause();
+    if (key === 'film') { const rnd = () => { try { mFilmV.currentTime = Math.random() * Math.max(0, mFilmV.duration - 5); } catch (e) {} }; if (isFinite(mFilmV.duration)) rnd(); else mFilmV.addEventListener('loadedmetadata', rnd, { once: true }); mFilmV.play().catch(() => {}); } else mFilmV.pause();   /* 아무 지점에서 재생 */
     $('sndBtn').hidden = key !== 'film'; sndText();
     render();
   }
