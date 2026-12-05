@@ -2225,7 +2225,7 @@
   ['곽민주입니다.', '그래픽 · 편집 디자인을 합니다.', '디지털 작업과 수작업, 동적 매체와 정적 매체', '가리지 않고 열린 태도로 임합니다.', '외주, 협업을 포함한 모든 문의는 메일로 부탁드립니다.']
     .forEach((s, i) => T($('about'), 13, 293 + i * 20, s));   // Grid 위 글 : 밑줄이 Grid 줄에서 16.6 위
   const column = (parent, x, rows) => rows.forEach(([base, text, ind, md, ls = -.1]) => { const e = T(parent, x + (ind ? 22.7 : 0), base + BELOW, text, `letter-spacing:${ls === 'fit' ? -.1 : ls}px;${md ? 'font-weight:500' : ''}`); if (ls === 'fit') e.classList.add('fitL'); });   // ls 'fit' : 단 끝선을 넘을 때만 자간을 줄임 (fitL)
-  column($('about'), 72, [[428.5, 'Work Experience', 0, 1], [461.8, '2026'], [480.8, '일상의실천', 1], [499.8, '그래픽 디자인 인턴', 1, 0, 'fit'], [518.8, '(2026.10~)', 1], [556.8, '슈퍼샐러드스터프', 1], [575.8, '그래픽 디자인 인턴', 1, 0, 'fit'], [594.8, '(2026.05~07)', 1]]);
+  column($('about'), 72, [[428.5, 'Work Experience', 0, 1], [461.8, '일상의실천'], [480.8, '그래픽 디자인 인턴', 0, 0, 'fit'], [499.8, '(2026.10~)'], [537.8, '슈퍼샐러드스터프'], [556.8, '그래픽 디자인 인턴', 0, 0, 'fit'], [575.8, '(2026.05~07)']]);
   column($('about'), 249, [[428.5, 'Contact', 0, 1], [461.8, 'Email'], [478.4, 'dicexotice', 1], [495, '@gmail.com', 1], [528.2, 'Instagram'], [544.9, '@dicexotice', 1], [561.5, '@mjkwaak', 1], [594.8, 'Blog'], [611.4, '@xotjrxo', 1], [644.6, 'Apple Music'], [661.2, '@xotjrcop', 1], [694.5, 'Watcha Pedia'], [711.1, 'min', 1]]);
 
 
