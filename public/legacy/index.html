@@ -2476,10 +2476,10 @@
   }
   /* 글자 버튼 (사진 페이지 카메라 목록과 같은 방식) */
   const MCOL = [['Cyan', '#00aeef'], ['Magenta', '#ec008c'], ['Yellow', '#fff200'], ['Key', '#231f20'], ['Red', '#ed1c24'], ['Green', '#00a651'], ['Blue', '#2e3192']], mdB = [];
-  const mdEl = (x, base, txt, key, fn) => { const b = el('div', 'cam', $('mDrawL')); b.setAttribute('role', 'button'); b.style.cssText = `left:calc(${x - 17}px + var(--g) * ${Math.max(0, Math.floor((x - 13) / 59 + .3))});top:${base - 14}px`; el('span', 't dsym', b, '†'); el('span', 't', b, txt).style.height = '20px'; b.addEventListener('click', fn); mdB.push([key, b]); return b; };
+  const mdEl = (x, base, txt, key, fn) => { const b = el('div', 'cam', $('mDrawL')); b.setAttribute('role', 'button'); b.style.cssText = `left:calc(${x - 17}px + var(--g) * ${Math.max(0, Math.floor((x - 13) / 59 + .3))});top:${base - 14}px`; el('span', 't dsym', b, '†'); const tt = el('span', 't', b, txt); tt.style.height = '20px'; if (txt === 'Magenta') tt.style.letterSpacing = '-.15px';   /* 2단 끝선 안으로 */ b.addEventListener('click', fn); mdB.push([key, b]); return b; };
   const mdSel = key => mdB.forEach(([k, b]) => { b.classList.toggle('on', k === key); const c = MCOL.find(d => d[0] === k); b.firstChild.style.color = k === key && c ? c[1] : ''; });   // 글자는 그대로, † 만 그 색
   T($('mDrawL'), 72, 267.6, 'Draw');
-  MCOL.forEach(([n, c], i) => mdEl(95, 286.6 + i * 20, n, n, () => { pickColor(c); setTool('pen'); mdSel(n); }));
+  MCOL.forEach(([n, c], i) => mdEl(72, 286.6 + i * 20, n, n, () => { pickColor(c); setTool('pen'); mdSel(n); }));
   mdEl(131, 267.6, 'Eraser', 'erase', () => { setTool('erase'); mdSel('erase'); });
   mdEl(190, 267.6, 'Clear All', 'clear', () => { strokes = []; cx.clearRect(0, 0, cv.width, cv.height); const b = mdB.find(d => d[0] === 'clear')[1]; b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 300); });
   function setDraw(on) {
