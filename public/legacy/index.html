@@ -2449,6 +2449,14 @@
   addEventListener('resize', () => { if (bk.el && bk.b && !mB3.hidden) { const ry = bk.ry; openBookM(bk.b, true); bk.ry = ry; paintB(); } });   /* 화면 크기가 바뀌면 3D 책도 가운데 4단에 다시 맞춤 */
   /* 책 캡션 줄바꿈 : 한 줄에 다 들어가면 한 줄, 제목이 두 줄이면 이어 쓰기, 그 외엔 출판사부터 다음 줄 */
   function bookBreaks() {
+    /* 소개 글 : 3단 끝선(3·4단 사이 두 줄 중 왼쪽 줄)을 넘으면 글자 크기 · 행간을 같은 비율로 줄여 그 안에 둠 (아래 줄 위치는 그대로) */
+    const intro = mBooks.querySelector('p.intro');
+    if (intro) {
+      intro.style.fontSize = intro.style.lineHeight = intro.style.marginTop = '';
+      const g = (stage.offsetWidth - 375) / 6, kk = stage.getBoundingClientRect().width / stage.offsetWidth || 1, r0 = document.createRange(); r0.selectNodeContents(intro);
+      const w = r0.getBoundingClientRect().width / kk, room = 185 + 3 * g - 13 - .3;
+      if (w > room) { const r = room / w, lh = 21 * r; intro.style.fontSize = 14 * r + 'px'; intro.style.lineHeight = lh + 'px'; intro.style.marginTop = 2 * (21 - lh) + 'px'; }
+    }
     mBooks.querySelectorAll('p:not(.intro)').forEach(p => {
       if (!p._l1) return; p.querySelector('br')?.remove();
       const r1 = p._l1.getClientRects(), r2 = p._l2.getClientRects(), same = (a, b) => Math.abs(a.bottom - b.bottom) < 8, oneLine = [...r1, ...r2].every(r => same(r, r1[0]));
