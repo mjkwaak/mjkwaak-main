@@ -2146,13 +2146,13 @@
     fitL();
     $('grid').querySelectorAll('b').forEach((b, i) => { b.style.height = lw + 'px'; if (i) b.style.bottom = (H / k - snap(H / k - 12.5)) + 'px'; else b.style.top = snap(13) + 'px'; });
   }
-  /* 그래픽 디자인 인턴 : 글이 놓인 단의 끝선(두 줄 중 왼쪽 줄)을 넘을 때만 자간을 살짝 줄임 */
+  /* 그래픽 디자인 인턴 : 3단 끝선을 넘을 때만 글자 크기를 줄여 딱 맞춤 */
   function fitL() {
     const g = parseFloat(stage.style.getPropertyValue('--g')) || 0;
     shadow.querySelectorAll('.fitL').forEach(e => {
-      e.style.letterSpacing = '-.1px';
-      const r = e.offsetLeft + e.offsetWidth, end = 185 + 3 * g, over = r - end + .2;   // 3단 끝선(4단 앞 두 줄 중 왼쪽 줄)을 넘을 때만
-      if (over > 0) e.style.letterSpacing = (-.1 - over / e.textContent.length) + 'px';
+      e.style.fontSize = '';
+      const end = 185 + 3 * g, w = e.offsetWidth, room = end - e.offsetLeft - .2;   // 3단 끝선(4단 앞 두 줄 중 왼쪽 줄)을 넘을 때만
+      if (w > room) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * room / w) + 'px';   // 자간 대신 글자 크기를 같이 줄임
     });
   }
   document.fonts && document.fonts.ready.then(() => fitL());
