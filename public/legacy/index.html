@@ -2306,7 +2306,7 @@
     const g = (stage.offsetWidth - 375) / 6, kk = stage.getBoundingClientRect().width / stage.offsetWidth || 1, room = 54 + g - .3;
     for (let i = 0; i < 3; i++) { const w = sp.getBoundingClientRect().width / kk; if (w <= room + .05) break; const ls = parseFloat(getComputedStyle(sp).letterSpacing) || 0, n = sp.textContent.length; sp.style.fontSize = parseFloat(getComputedStyle(sp).fontSize) * (room - ls * n) / (w - ls * n) + 'px'; }
   }
-  addEventListener('resize', fitSnd);
+  
   $('sndBtn').addEventListener('click', () => { mFilmV.muted = !mFilmV.muted; mFilmV.play().catch(() => {}); sndText(); });
 
   /* 사진을 찍습니다 (3p) : 목록은 위에 고정, 사진은 그 밑으로 세로 스크롤 */
