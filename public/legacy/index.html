@@ -287,14 +287,15 @@
   .film-cap .it { display: inline-block; transform: skewX(-15deg); transform-origin: 0 20px; letter-spacing: -0.02em; -webkit-text-stroke: 0.7px #000; }
   .film-cap .sp { letter-spacing: -0.02em; }
   /* ── 영화 (인디자인 메인웹 1128 12p) : 3~10단 · Grid 버튼 윗선(529) ~ 아래 여백선(1057)에 영상을 꽉 채움 ── */
+  /* 나 › 왼쪽 덩어리(L) 안 : 윗선은 Grid 버튼과 같이(--m), 아랫선은 아래 여백선과 같이(--b) 움직임 */
   #film { top: 0; height: 1080px; transform: none !important; }
-  #film .tv { left: calc(337.5px + 2 * var(--gc, 0px)); top: 529px; width: calc(1245.03px + 8 * var(--gc, 0px)); height: 528px; }
+  #film .tv { left: calc(337.5px + 2 * var(--gc, 0px)); top: calc(529px + var(--m, 0px)); width: calc(1245.03px + 8 * var(--gc, 0px)); height: calc(528px + var(--b, 0px) - var(--m, 0px)); }
   #film .tv > img, #film .dial { display: none; }
   #film .tv-glass { left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; }
   #film .tv-glass::after { display: none; }
   #film .tv-glass video { filter: none; }
   /* 제목 : 곽민주입니다 소개의 마지막 줄("…메일로 부탁드립니다.") 자리 */
-  #filmCap { left: calc(180px + var(--gc, 0px)); width: auto; top: 466.7px; height: 29px; line-height: 29px; text-align: left; letter-spacing: 0; }
+  #filmCap { left: calc(180px + var(--gc, 0px)); width: auto; top: 466.7px;   /* 곽민주입니다 소개 4번째 줄과 같은 덩어리 · 같은 줄 */ height: 29px; line-height: 29px; text-align: left; letter-spacing: 0; }
   /* ── 음악 아이콘 (인디자인 9p) · 그림 도구 (인디자인 10p) ── */
   /* 왼쪽 아래 정사각형 아이콘(음악·영화·밸런스·그림 도구) : 재단선 모서리 안쪽에 딱 맞춤. 34px 정사각형 */
   .mic { position: absolute; left: 24px; top: 1023px; width: 34px; height: 34px; background: #000; opacity: 0; transition: opacity .4s; pointer-events: none; }
@@ -530,19 +531,6 @@
 <div class="scene" id="scene">
       <div class="bar" id="bar"><svg viewBox="0 0 900 70" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="#000" stroke-width="1" shape-rendering="crispEdges" vector-effect="non-scaling-stroke"><circle cx="24" cy="35" r="8"/><path d="M10 35H38M24 21V49"/><circle cx="24" cy="35" r="3.2" fill="#000"/><circle cx="876" cy="35" r="8"/><path d="M862 35H890M876 21V49"/><circle cx="876" cy="35" r="3.2" fill="#000"/></svg></div>
       <div class="seq" id="seq"></div>
-      <div class="film" id="film">
-        <svg width="0" height="0" style="position:absolute"><filter id="thr" color-interpolation-filters="sRGB">
-          <feColorMatrix type="saturate" values="0"/>
-          <feComponentTransfer><feFuncR id="thrR" type="linear" slope="14" intercept="-3.4"/><feFuncG id="thrG" type="linear" slope="14" intercept="-3.4"/><feFuncB id="thrB" type="linear" slope="14" intercept="-3.4"/></feComponentTransfer>
-        </filter></svg>
-        <div class="tv" id="tv">
-          <img src="assets/img/tv.jpg" alt="">
-          <div class="tv-glass"><video id="filmV" playsinline preload="metadata" preload="none"
-            src="assets/video/notld.mp4"></video></div>
-          <div class="dial" id="knobVol" style="left:27.3%;top:76.7%"><i></i></div>
-          <div class="dial" id="knobSeek" style="left:70.6%;top:76.9%"><i></i></div>
-        </div>
-      </div>
       <div class="ball" id="ball"></div>
     </div>
     
@@ -599,7 +587,23 @@
       <div class="wd-txt" id="wdSpec"><p class="">포스터 (메인/서브, A1)</p><p class="">초대장 (A5)</p><p class="in ">올드밀 리사이클 E.White 350g</p><p class="">봉투 (A3+)</p><p class="in ">큐리어스 트랜스루슨트 140g</p><p class="">리플릿 (A3)</p><p class="in ">아레나 러프 white 90g</p><p class="">가로등 현수기 (600*1800)</p><p></p><p class="en">Posters (Main/Sub, A1)</p><p class="en">Invitation (A5)</p><p class="in en">Oldmill Recycle E.White 350g</p><p class="en">Envelope (A3+)</p><p class="in en">Curious Translucent 140g</p><p class="en">Leaflet (A3)</p><p class="in en">Arena Rough White 90g</p><p class="en">Streetlight Banner (600*1800)</p></div>
     </div></div>
     </div>
+  <div class="filmLay">
+      <div class="film" id="film">
+        <svg width="0" height="0" style="position:absolute"><filter id="thr" color-interpolation-filters="sRGB">
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer><feFuncR id="thrR" type="linear" slope="14" intercept="-3.4"/><feFuncG id="thrG" type="linear" slope="14" intercept="-3.4"/><feFuncB id="thrB" type="linear" slope="14" intercept="-3.4"/></feComponentTransfer>
+        </filter></svg>
+        <div class="tv" id="tv">
+          <img src="assets/img/tv.jpg" alt="">
+          <div class="tv-glass"><video id="filmV" playsinline preload="metadata" preload="none"
+            src="assets/video/notld.mp4"></video></div>
+          <div class="dial" id="knobVol" style="left:27.3%;top:76.7%"><i></i></div>
+          <div class="dial" id="knobSeek" style="left:70.6%;top:76.9%"><i></i></div>
+        </div>
+      </div>
+  </div>
   <div class="vb m"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M-2 540.5H24M11.5 527V553"/><circle cx="11.5" cy="540.5" r="7"/></g></svg></div><div class="vb m"><div id="photo"></div><div class="mus" id="musKeys"><p>지정된 키를 눌러<br>연주하세요.</p><p>&nbsp;</p><p>Space</p><p>Shift</p><p>W</p><p>Enter</p><p>⇧ ⇨ ⇩ ⇦</p></div><div class="mus" id="musType"></div><div class="mus" id="drawUi"></div></div><!-- 사진 목록 : Grid 와 같이 늘 화면 세로 중앙을 따라감 --><div class="vb m"><!-- 소개 글 · 작업 Grid 도 같이 -->
+  <div class="film-cap" id="filmCap"><span class="it">Night of the Living Dead</span><span class="sp"> </span><span class="rg">(George A. Romero, 1968)</span></div>
   <div class="ab" id="abIntro"><p>곽민주입니다.</p><p>그래픽 · 편집 디자인을 합니다.</p><p>디지털 작업과 수작업, 동적 매체와 정적 매체 가리지 않고 열린 태도로 임합니다.</p><p>외주, 협업을 포함한 모든 문의는 메일로 부탁드립니다.</p></div>
   <div class="ab" id="abContact"><p class="h">Contact</p><p>Email</p><p class="t16 ind">dicexotice</p><p class="t16 ind">@gmail.com</p><p></p><p>Instagram</p><p class="ind">@dicexotice</p><p class="ind">@mjkwaak</p><p></p><p>Blog</p><p class="ind">@xotjrxo</p><p></p><p>Apple Music</p><p class="ind">@xotjrcop</p><p></p><p>Watcha Pedia</p><p class="ind">min</p></div>
   <div class="ab" id="abWork"><p class="h">Work Experience</p><p>2026</p><p class="ind">일상의실천</p><p class="ind">그래픽 디자인 인턴 (2026.10~)</p><p class="ind">슈퍼샐러드스터프</p><p class="ind">그래픽 디자인 인턴 (2026.05~07)</p></div>
@@ -627,7 +631,7 @@
 <div class="lay" id="C">
   <div class="vb t"><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M947 13.5H973M960.5 0V26"/><circle cx="960.5" cy="13.5" r="7"/></g></svg><svg class="sv homeonly" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><rect x="452" y="0" width="10" height="10" fill="#231f20"/><rect x="462" y="0" width="10" height="10" fill="#414042"/><rect x="472" y="0" width="10" height="10" fill="#58595b"/><rect x="482" y="0" width="10" height="10" fill="#6d6e71"/><rect x="492" y="0" width="10" height="10" fill="#808285"/><rect x="502" y="0" width="10" height="10" fill="#939598"/><rect x="512" y="0" width="10" height="10" fill="#a7a9ac"/><rect x="522" y="0" width="10" height="10" fill="#bcbec0"/><rect x="532" y="0" width="10" height="10" fill="#d1d3d4"/><rect x="542" y="0" width="10" height="10" fill="#e6e7e8"/><rect x="552" y="0" width="10" height="10" fill="#ffffff"/><rect x="1359" y="0" width="10" height="10" fill="#fff200"/><rect x="1369" y="0" width="10" height="10" fill="#ec008c"/><rect x="1379" y="0" width="10" height="10" fill="#00aeef"/><rect x="1389" y="0" width="10" height="10" fill="#2e3192"/><rect x="1399" y="0" width="10" height="10" fill="#00a651"/><rect x="1409" y="0" width="10" height="10" fill="#ed1c24"/><rect x="1419" y="0" width="10" height="10" fill="#231f20"/><rect x="1429" y="0" width="10" height="10" fill="#fff799"/><rect x="1439" y="0" width="10" height="10" fill="#f49ac2"/><rect x="1449" y="0" width="10" height="10" fill="#6dcff6"/><rect x="1459" y="0" width="10" height="10" fill="#939598"/></svg></div>
   <div class="vb b">
-    <div class="film-cap" id="filmCap"><span class="it">Night of the Living Dead</span><span class="sp"> </span><span class="rg">(George A. Romero, 1968)</span></div><svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M947 1067.5H973M960.5 1054V1080"/><circle cx="960.5" cy="1067.5" r="7"/></g></svg></div>
+    <svg class="sv" viewBox="0 0 1920 1080" shape-rendering="crispEdges"><g class="s"><path d="M947 1067.5H973M960.5 1054V1080"/><circle cx="960.5" cy="1067.5" r="7"/></g></svg></div>
 </div>
 
 <script>
