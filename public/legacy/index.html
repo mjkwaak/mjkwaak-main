@@ -1190,9 +1190,11 @@
   }
   function drumTom(t, f, d) {
     f = vary(f, .015);
-    osc(t, 'sine', f * 1.6, f, .12, vary(.85, .1), .002, d);
-    osc(t, 'triangle', f * 2.4, f * 1.5, .08, .12, .002, d * .4);
-    nz(t, 0, 'bandpass', 900, .9, .18, .001, .05);
+    // 실제 탐 : 기본음(살짝만 내려감) + 가죽의 두 번째 떨림(기본음의 1.5배) + 가죽 질감(기본음에 맞춘 좁은 노이즈) + 스틱 타격음
+    osc(t, 'sine', f * 1.18, f, .2, vary(.8, .08), .003, d);
+    osc(t, 'sine', f * 1.55, f * 1.48, .2, .22, .003, d * .45);
+    nz(t, 0, 'bandpass', f * 1.1, 6, vary(.55, .1), .002, d * .5);
+    nz(t, 0, 'bandpass', 2200, .8, .1, .001, .025);
   }
   const DRUM = {
     bass: t => { osc(t, 'sine', vary(115, .03), 48, .09, vary(1, .08), .002, .45); nz(t, 0, 'lowpass', 3000, .7, .25, .001, .012); osc(t, 'triangle', 220, 60, .03, .15, .001, .04); },
@@ -1200,7 +1202,7 @@
     snare: t => { osc(t, 'triangle', 330, 185, .03, vary(.4, .1), .001, .1); osc(t, 'sine', 180, 160, .05, .3, .001, .12); nz(t, 0, 'bandpass', 3500, .6, vary(.6, .1), .001, .22); nz(t, 0, 'highpass', 6000, .5, .25, .001, .12); },
     crash: t => { metal(t, .12, 1.8, 3500, 7000); nz(t, 0, 'highpass', 4500, .5, vary(.32, .1), .004, 2.0); nz(t, 0, 'bandpass', 9000, .4, .12, .002, 1.2); },
     ride: t => { metal(t, .09, 1.1, 5000, 9000); osc(t, 'sine', 3100, 3050, .2, .05, .001, .9); nz(t, 0, 'highpass', 9000, .6, .06, .001, .25); },
-    tomS: t => drumTom(t, 200, .45), tomM: t => drumTom(t, 145, .6), tomF: t => drumTom(t, 95, .85)
+    tomS: t => drumTom(t, 210, .55), tomM: t => drumTom(t, 150, .75), tomF: t => drumTom(t, 98, 1.05)
   };
   // [소리, 입력되는 글자, 왼쪽 목록 줄 번호]
   const KEYS = { Space: ['bass', 'Space', 1], ShiftLeft: ['hihat', 'Shift', 2], ShiftRight: ['hihat', 'Shift', 2], KeyW: ['crash', 'W', 3], Enter: ['ride', 'Enter', 4], NumpadEnter: ['ride', 'Enter', 4],
