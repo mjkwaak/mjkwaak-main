@@ -2056,7 +2056,8 @@
 
   /* Grid / Captions : 사진·표 위에 놓일 때는 옅은 바탕 */
   .tool { left: 13px; z-index: 4; }
-  #gridBtn > span { font-size: 14px; letter-spacing: -.3px; }   /* 본문과 같은 글자 크기 */      /* Grid (off ) 가 첫 단(54) 안에 들어오게 */
+  #sndBtn { top: calc(var(--mid) - 13px); }   /* 영화 : Grid 버튼과 같은 줄, 왼쪽 여백선 */
+  #gridBtn > span, #sndBtn > span { font-size: 14px; letter-spacing: -.3px; }   /* 본문과 같은 글자 크기 */      /* Grid (off ) 가 첫 단(54) 안에 들어오게 */
   .tool span { position: relative; }
   .tool.t { height: 26px; }
   .tool.t::before { height: 18px; }          /* 글자를 누르는 칸(높이 26)의 가운데에 둠 : 두 버튼의 칸이 겹치지 않아 잘못 눌리지 않음 */
@@ -2144,6 +2145,7 @@
   <!-- Grid · Captions -->
   <div class="fg" style="z-index:4">
     <span class="t btn tool right" id="gridBtn" role="button" hidden><span>Grid (off )</span></span>
+    <span class="t btn tool" id="sndBtn" role="button" hidden><span>Sound (off )</span></span>
     <span class="t btn tool" id="capBtn" role="button" style="top:var(--mid)" hidden><span>Captions (on)</span></span>
   </div>
 </div>
@@ -2270,8 +2272,12 @@
   ['pointerup', 'pointercancel'].forEach(n => mFilmV.addEventListener(n, () => {
     if (!fv.down) return; fv.down = false;
     if (fv.seek) { setTimeout(() => mFilmT.classList.remove('on'), 700); mFilmV.play().catch(() => {}); return; }
-    mFilmV.muted = !mFilmV.muted; mFilmV.play().catch(() => {});
+    mFilmV.muted = !mFilmV.muted; mFilmV.play().catch(() => {}); sndText();
   }));
+
+  /* 소리 켜기 · 끄기 (Grid 와 같은 줄) */
+  const sndText = () => $('sndBtn').firstElementChild.textContent = mFilmV.muted ? 'Sound (off )' : 'Sound (on)';
+  $('sndBtn').addEventListener('click', () => { mFilmV.muted = !mFilmV.muted; mFilmV.play().catch(() => {}); sndText(); });
 
   /* 사진을 찍습니다 (3p) : 목록은 위에 고정, 사진은 그 밑으로 세로 스크롤 */
   const photo = $('photo'), phScroll = $('phScroll');
@@ -2315,6 +2321,7 @@
     $('mMus').hidden = key !== 'music'; if (key === 'music') $('mType').textContent = '';
     $('gridBtn').classList.add('right');   // 나 페이지 Grid 는 늘 오른쪽 여백선
     if (key === 'film') mFilmV.play().catch(() => {}); else mFilmV.pause();
+    $('sndBtn').hidden = key !== 'film'; sndText();
     render();
   }
 
@@ -2607,6 +2614,7 @@ ASCII effect|Motion|2025|After Effects 튜토리얼
     $('capBtn').hidden = !detail;
     const tableView = view === 'work' && !detail;
     $('gridBtn').hidden = view === 'home' || tableView;
+    $('sndBtn').hidden = !(view === 'me' && meSel === 'film');
     body.classList.toggle('nogrid', tableView);
     $('gridBtn').style.top = `calc(var(--mid) - ${detail ? 26 : 13}px)`;
     $('capBtn').firstElementChild.textContent = capOn ? 'Captions (on)' : 'Captions (off)';
