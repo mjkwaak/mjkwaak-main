@@ -308,11 +308,11 @@
   /* 음악 (인디자인 [메인웹_1128] 13p) : 왼쪽 둘째 단 = 안내·키 목록(고정), 셋째~아홉째 단 상자 = 누른 키가 입력됨 (상자를 넘으면 앞에서부터 지워짐) */
   .mus { position: absolute; top: 529px; font-size: 18px; line-height: 29px; letter-spacing: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
   .mus.show { opacity: 1; }
-  #musKeys { left: calc(180px + var(--gc, 0px)); width: 143px; white-space: nowrap; }
+  #musKeys { left: calc(337px + 2 * var(--gc, 0px));   /* 한 단 오른쪽 */ width: 143px; white-space: nowrap; }
   #musKeys p { transition: color .15s ease; }
   #musKeys p.hit { color: #8c8c8c; }
   /* 입력 상자 : 위·아래 여백선(화면 끝에서 23) 사이 전체가 스크롤 영역. 첫 줄은 Grid 줄(529)에서 시작, 아래 여백선까지 차면 한 줄씩 위로 올라가고 위 여백선에서 잘림. 휠로 지난 글 보기 */
-  #musType { left: calc(495px + 3 * var(--gc, 0px)); width: calc(1087.6px + 7 * var(--gc, 0px)); top: calc(23px - var(--m, 0px)); height: calc(var(--vh, 1080px) - 46px);
+  #musType { left: calc(652.4px + 4 * var(--gc, 0px)); width: calc(930.2px + 6 * var(--gc, 0px));   /* 왼쪽 한 단 줄임 */ top: calc(23px - var(--m, 0px)); height: calc(var(--vh, 1080px) - 46px);
              padding-top: calc(506px + var(--m, 0px)); box-sizing: border-box; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; word-break: keep-all; }
   #musType::-webkit-scrollbar { display: none; }
   #musType.show { pointer-events: auto; }
@@ -1957,7 +1957,7 @@
   #mType { left: calc(190px + 3 * var(--g)); width: calc(113px + 2 * var(--g));   /* 입력 칸 : 4~5단 */ top: calc(var(--mid) + 22.4px); bottom: 13px; overflow-y: auto; overflow-x: hidden; word-break: keep-all; }
   /* 밸런스 : 막대는 화면 정중앙, 손가락을 좌우로 끌면 그 방향으로 기울어짐 */
   #mBal { position: absolute; inset: 0; z-index: 2; pointer-events: auto; touch-action: none; overflow: hidden; }
-  #mBar { position: absolute; left: 50%; top: var(--mid); height: 26px; margin-top: -13px; box-sizing: border-box; border: .5px solid #000;   /* 선 굵기 = 재단선(.5) */ transform-origin: 50% 50%; }
+  #mBar { position: absolute; left: 50%; top: var(--mid); height: 26px; margin-top: -13px; box-sizing: border-box; border: .35px solid #000;   /* 재단선보다 살짝 얇게 */ transform-origin: 50% 50%; }
   #mBar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #mBall { position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: center / 100% 100% no-repeat; display: none; }
   #mScore { position: absolute; left: 0; right: 0; bottom: 13px; text-align: center; line-height: 20px; }
@@ -2283,7 +2283,7 @@
   /* 박스 양 끝 기호 : 길이가 바뀌어도 크기는 그대로 (PC 기호를 높이 26 에 맞춘 비율 26/70) */
   function mBarSyms(w) {
     const k = 26 / 70, sym = cx => `<circle cx="${cx}" cy="13" r="${8 * k}"/><path d="M${cx - 14 * k} 13H${cx + 14 * k}M${cx} ${13 - 14 * k}V${13 + 14 * k}"/><circle cx="${cx}" cy="13" r="${3.2 * k}" fill="#000"/>`;
-    mBar.innerHTML = `<svg viewBox=".5 .5 ${w - 1} 25" fill="none" stroke="#000" stroke-width=".5" vector-effect="non-scaling-stroke">${sym(24 * k)}${sym(w - 24 * k)}</svg>`;
+    mBar.innerHTML = `<svg viewBox=".5 .5 ${w - 1} 25" fill="none" stroke="#000" stroke-width=".35" vector-effect="non-scaling-stroke">${sym(24 * k)}${sym(w - 24 * k)}</svg>`;
   }
   function mSpawn() { mb.x = stage.offsetWidth / 2; mb.y = -MR * 2; mb.vx = mb.vy = 0; mb.falling = true; mBall.style.display = 'block'; }
   function setBal(on) {
