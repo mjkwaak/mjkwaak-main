@@ -2831,7 +2831,7 @@ ASCII effect|Motion|2025|After Effects 튜토리얼
   const cur = () => (narrow.matches ? sh.getElementById('app').dataset.view : document.body.dataset.view) || 'home';
 
   /* 작업 : 사람이 직접 누른 클릭만 fe 로 이동 (화면 전환 때 코드가 대신 누르는 클릭은 그대로). 다시 불러오지 않고 fe 안에서 이동 */
-  const toWork = e => { if (e.isTrusted && e.target.closest('#work')) { e.stopPropagation(); top.feNavigate ? top.feNavigate('/work') : top.location.assign('/work'); } };
+  const toWork = e => { if (e.isTrusted && e.target.closest('#work')) { e.stopPropagation(); top.feNavigate ? top.feNavigate('/work', cur()) : top.location.assign('/work'); } };
   document.addEventListener('click', toWork, true);
   sh.addEventListener('click', toWork, true);
 

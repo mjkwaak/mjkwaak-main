@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 type LegacyWindow = Window & { legacyGo?: (view: string, opt?: { fromWork?: boolean }) => void };
-type TopWindow = Window & { feNavigate?: (path: string) => void };
+type TopWindow = Window & { feNavigate?: (path: string, from?: string) => void };
 
 /**
  * 직접 만든 정적 사이트(public/legacy, 원본은 main-web-new)를 맨 처음 한 번만 불러와 모든 페이지에서 계속 띄워 둠.
@@ -21,9 +21,9 @@ export function LegacyFrame() {
 
   // 정적 사이트 안에서 "작업" 을 누르면 다시 불러오지 않고 fe 안에서 이동
   useEffect(() => {
-    (window as TopWindow).feNavigate = (p: string) => {
+    (window as TopWindow).feNavigate = (p: string, from?: string) => {
       // 메인 화면에서 작업으로 갈 때 : 작업 페이지가 위쪽 컬러바를 이어받아 빠지게 함
-      if (p === "/work" && prev.current === "home") (window as Window & { __fromHome?: boolean }).__fromHome = true;
+      if (p === "/work" && (from ?? prev.current) === "home") (window as Window & { __fromHome?: boolean }).__fromHome = true;
       router.push(p);
     };
   }, [router]);
