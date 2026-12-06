@@ -2249,8 +2249,12 @@
   function fitMenu() {
     const g = parseFloat(stage.style.getPropertyValue('--g')) || 0, room = 113 + 2 * g - .2;
     const kk = stage.getBoundingClientRect().width / stage.offsetWidth || 1, gw = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width / kk; };
-    shadow.querySelectorAll('#list .lb').forEach(e => { e.style.fontSize = ''; const rm = room - (parseFloat(getComputedStyle(e).fontSize) + .2);   /* 칼표(†) 자리까지 포함해 단 안에 */
-      if (gw(e) > rm) for (let i = 0; i < 4; i++) { const w = gw(e), ls = parseFloat(getComputedStyle(e).letterSpacing) || 0, n = e.textContent.length; e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * (rm - ls * n) / (w - ls * n)) + 'px'; } e.style.letterSpacing = ''; if (e.style.fontSize) e.style.letterSpacing = (parseFloat(getComputedStyle(e).letterSpacing) + (rm - gw(e)) / e.textContent.length) + 'px'; });   // 자간은 그대로라 빼고 비례 계산
+    /* 가장 긴 줄(칼표 자리 포함)이 단 안에 들어가는 비율을 모든 줄에 똑같이 적용 */
+    const items = [...shadow.querySelectorAll('#list .lb')];
+    items.forEach(e => { e.style.fontSize = ''; e.style.letterSpacing = ''; });
+    let r = 1;
+    items.forEach(e => { const rm = room - (parseFloat(getComputedStyle(e).fontSize) + .2), w = gw(e); if (w > rm) r = Math.min(r, rm / w); });
+    if (r < 1) items.forEach(e => { const cs = getComputedStyle(e); e.style.fontSize = parseFloat(cs.fontSize) * r + 'px'; e.style.letterSpacing = (parseFloat(cs.letterSpacing) || 0) * r + 'px'; });
   }
   function fitL() {
     const g = parseFloat(stage.style.getPropertyValue('--g')) || 0;
