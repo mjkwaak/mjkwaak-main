@@ -2285,7 +2285,7 @@
   const list = $('list');
   let meSel = '';
   const menuBtns = MENU.map(([key, label], i) => {
-    const b = el('span', 't btn', list); b.setAttribute('role', 'button'); b.style.top = 65.8 + i * 21 - 20 + 'px';
+    const b = el('span', 't btn', list); b.setAttribute('role', 'button'); b.style.top = 65.8 + i * 23 - 20 + 'px';
     el('span', 't sym', b); el('span', 'lb', b, label);
     b.addEventListener('click', () => selectMe(meSel === key ? '' : key));
     return [key, b];
