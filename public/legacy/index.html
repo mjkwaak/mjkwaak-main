@@ -2015,7 +2015,7 @@
   #mBooks p:not(.intro)::after { content: " ¶"; display: inline-block; width: 0; white-space: pre; opacity: 0;   /* 폭 0 : ¶ 때문에 줄이 넘어가지 않게 */ transition: opacity .2s ease; }
   #mBooks p.on::after { opacity: 1; }
   #mBooks p { transition: color .2s ease; }
-  #mBooks:has(p.on) p:not(.on):not(.intro) { color: #8c8c8c; }   /* 책 하나를 고르면 나머지 문장은 회색 */
+  #mBooks.sel p:not(.on):not(.intro) { color: #8c8c8c !important; }   /* 책 하나를 고르면 나머지 문장은 회색 */
   #mB3 { position: absolute; left: 50%; top: var(--mid); width: 0; height: 0; z-index: 1; pointer-events: none; }
   /* 음악 (모바일) : Grid 아래 안내 문장(고정), 그 아래 첫 단 = 누르는 키, 둘째 단부터 = 누른 키가 입력됨 (아래 여백선까지 차면 한 줄씩 위로, Grid 줄 아래에서 잘림) */
   #mMus { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-size: 14px; line-height: 21px; letter-spacing: -.1px; }
@@ -2508,7 +2508,7 @@
   const bPre = new Set(), preB = b => [b.front, b.spine, b.back].forEach(u => { if (u && !bPre.has(u)) { bPre.add(u); new Image().src = bImg(u); } });
   const bLine = b => [b.author, `『${b.title}』`, b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.';
   const paintB = () => { if (bk.el) for (const f of bk.el.children) { f.style.transform = `perspective(1400px) rotateY(${bk.ry}deg) ${f.dataset.t}`; if (f.dataset.y !== undefined) f.style.visibility = Math.cos((bk.ry + +f.dataset.y) * Math.PI / 180) > -.02 ? '' : 'hidden'; } };   /* 뒤를 향한 면은 숨김 */   /* 면마다 원근·회전을 직접 : 아이폰 사파리에서 3D 겹침(preserve-3d)이 평면으로 그려지는 문제 회피 */
-  function closeBook() { mB3.hidden = true; mB3.textContent = ''; bk.el = null; cancelAnimationFrame(bk.raf); mBooks.querySelectorAll('p').forEach(p => p.classList.remove('on')); stage.classList.remove('bookdrag'); }
+  function closeBook() { mB3.hidden = true; mB3.textContent = ''; bk.el = null; cancelAnimationFrame(bk.raf); mBooks.querySelectorAll('p').forEach(p => p.classList.remove('on')); mBooks.classList.remove('sel'); stage.classList.remove('bookdrag'); }
   function openBookM(b, keep) {   // keep : 화면 크기가 바뀌어 다시 맞출 때 (등장 효과 없이 지금 각도 그대로)
     bk.b = b;
     // 책 앞면 폭 = 그리드 가운데 4단 (2단 시작 ~ 5단 끝), 너무 길면 화면 높이 안
@@ -2560,7 +2560,7 @@
     if (!bookData) { try { bookData = await (await fetch('/api/books')).json(); } catch { bookData = []; } }
     mBooks.textContent = '';
     const intro = el('p', 'intro', mBooks, '소장 중인 책입니다.'); el('br', '', intro); intro.append('교환 독서는 언제나 환영합니다.');
-    bookData.forEach(b => { const p = el('p', '', mBooks); const l1 = el('span', '', p, `${b.author}, 『${b.title}』,`); p.append(' '); const l2 = el('span', '', p, [b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.'); p._l1 = l1; p._l2 = l2; if (b.no3d) { p.classList.add('no3d'); return; } p.addEventListener('click', () => { if (bk.moved) { bk.moved = false; return; } const on = p.classList.contains('on'); closeBook(); if (!on) { p.classList.add('on'); openBookM(b); } }); });
+    bookData.forEach(b => { const p = el('p', '', mBooks); const l1 = el('span', '', p, `${b.author}, 『${b.title}』,`); p.append(' '); const l2 = el('span', '', p, [b.translator && `${b.translator} 옮김`, b.publisher, b.year].filter(Boolean).join(', ') + '.'); p._l1 = l1; p._l2 = l2; if (b.no3d) { p.classList.add('no3d'); return; } p.addEventListener('click', () => { if (bk.moved) { bk.moved = false; return; } const on = p.classList.contains('on'); closeBook(); if (!on) { p.classList.add('on'); mBooks.classList.add('sel'); openBookM(b); } }); });
     bookBreaks();
     mBooks.scrollTop = 0;
     // 목록이 뜨면 책등·표지를 미리 받아 둠 (누르는 순간 바로 보이게)
