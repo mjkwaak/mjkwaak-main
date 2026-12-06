@@ -1810,8 +1810,14 @@
       Object.assign(it, { el: b, c }); items.push(it);
       b.addEventListener('click', () => select(sel === it ? null : it));
       b.addEventListener('keydown', e => { if (e.key === 'Enter') b.click(); });
+      b.addEventListener('pointerenter', () => prePh(it.key, 99));   // 마우스를 올리면 그 카메라 사진을 미리 받음
     });
   });
+  /* 사진 크기 : 화면에 높이 200px 정도로 뜨므로 높이 600(레티나 · 큰 화면 여유)으로 받음. 폭 1600 으로 받던 때보다 훨씬 가벼움 */
+  const phSrc = src => src.replace('w=1600', 'h=600').replace('q=85', 'q=80');
+  const phDone = new Set(), prePh = (key, n) => ((window.PHOTOS || {})[key] || []).slice(0, n).forEach(([src]) => { const u = phSrc(src); if (!phDone.has(u)) { phDone.add(u); new Image().src = u; } });
+  /* 페이지가 뜨고 한가할 때 카메라마다 앞 6장을 미리 받아 둠 → 버튼을 누르면 바로 뜸 */
+  addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => items.forEach(it => prePh(it.key, 6))), 1500));
   let view = null, drag = null;
   // 가로 위치 : 남아 있는 사진을 순서대로 붙여 놓음
   const pack = s => { let x = 0; [...s.children].forEach(im => { im.style.left = x + 'px'; x += parseFloat(im.style.width) + GAP; }); s.style.width = Math.max(0, x - GAP) + 'px'; };
@@ -1883,7 +1889,7 @@
       im.style.objectFit = 'cover'; if (w >= hh) im.dataset.wide = '1';
       // 불러오지 못한 사진(지웠거나 이름이 바뀐 파일)은 빈칸 없이 빼고 다시 붙임
       im.onerror = () => { im.remove(); pack(s); if (s === strip) layout(); };
-      im.src = src;
+      im.src = phSrc(src);
     });
     view.style.top = it.base[it.base.length - 1] + TOP_GAP + 'px';
     layout();
@@ -2355,6 +2361,9 @@
     [['film', 72], ['digicam', 190]].forEach(([g, x]) => { let y = 286.6 - 21; window.CAMS.filter(c => c.group === g).forEach(c => CAMS.push([c.key, x, c.lines.map((_, i) => (y = i ? y + 20 : y + 21)), c.lines])); });
   }
   let camSel = '';
+  /* 모바일 사진 : 화면 폭(약 350px) x 기기 배율 3 에 맞춰 폭 1080 으로. 한가할 때 카메라마다 앞 2장을 미리 받아 둠 */
+  const mPhSrc = src => src.replace('w=1600', 'w=1080').replace('q=85', 'q=80');
+  addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => Object.values(window.PHOTOS || {}).forEach(l => l.slice(0, 2).forEach(([src]) => { new Image().src = mPhSrc(src); }))), 2500));
   const camBtns = CAMS.map(([key, x, base, lines]) => {
     const b = el('div', 'cam', photo); b.setAttribute('role', 'button');
     b.style.cssText = `left:calc(${x + 6}px + var(--g) * ${x > 100 ? 3 : 1});top:${base[0] - 14}px`;
@@ -2372,7 +2381,7 @@
     const box = el('div', '', phScroll); box.id = 'phList';
     ((window.PHOTOS || {})[key] || []).forEach(([src, w, h], i) => {
       const im = el('img', '', box); im.width = w; im.height = h; im.loading = i < 3 ? 'eager' : 'lazy'; im.decoding = 'async';
-      im.alt = '사진 ' + (i + 1); im.draggable = false; im.onerror = () => im.remove(); im.src = src;
+      im.alt = '사진 ' + (i + 1); im.draggable = false; im.onerror = () => im.remove(); im.src = mPhSrc(src);
     });
     phScroll.scrollTop = 0;
   }
