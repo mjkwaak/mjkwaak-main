@@ -678,7 +678,8 @@ body.grabbing * {
   background-image: url(/sym-d.png);
 }
 
-.on > .m-sym {
+.on > .m-sym,
+.m-head.on .m-sym {
   opacity: 1;
 }
 
