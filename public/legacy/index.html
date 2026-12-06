@@ -2853,6 +2853,13 @@ ASCII effect|Motion|2025|After Effects 튜토리얼
     setTimeout(() => { document.documentElement.classList.remove('boot-me'); off.remove(); }, 1000);
   };
   window.legacyGo = (v, opt = {}) => {
+    if (v === 'home' && opt.fromWork) {   // 작업에서 메인으로 : 위쪽 컬러바가 위에서 스르륵 내려옴
+      const css = '.homeonly, .bars.top { transform: translateY(-14px) !important; transition: none !important; visibility: visible !important; }';
+      const a = document.createElement('style'), b = document.createElement('style'); a.textContent = b.textContent = css;
+      document.head.appendChild(a); sh.appendChild(b);
+      void document.body.offsetWidth; void sh.getElementById('app').offsetWidth;
+      requestAnimationFrame(() => requestAnimationFrame(() => { a.remove(); b.remove(); }));
+    }
     if (cur() === v) return;
     if (v === 'me' && opt.fromWork) topBarsOff();
     const btn = narrow.matches ? sh.getElementById('me') : document.getElementById('me');
