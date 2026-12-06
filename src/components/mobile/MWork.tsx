@@ -135,8 +135,10 @@ export function MWork({ s, works, st }: { s: MStage; st: WorkState } & WorkPageD
 
       {work && captions && (
         <div className="m-scr m-detail" key={work._id}>
-          <div className="m-strip" ref={strip}>
-            {media.map((m, i) => <Media key={m._key} m={m} label={`${label} ${i + 1}`} height={493.4} />)}
+          <div className={media.length === 1 ? "m-strip one" : "m-strip"} ref={strip}>
+            {media.length === 1
+              ? <Media m={media[0]} label={`${label} 1`} width={349 + s.e} />   /* 이미지 하나 : 그리드 전체 폭(6단)에 꽉 차게 */
+              : media.map((m, i) => <Media key={m._key} m={m} label={`${label} ${i + 1}`} height={493.4} />)}
           </div>
           <div className="m-cap" style={{ gridTemplateColumns: `${172 + s.g * 3}px ${172 + s.g * 3}px` }}>
             <div>

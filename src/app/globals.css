@@ -803,6 +803,10 @@ body.grabbing * {
   overscroll-behavior: contain auto;
 }
 
+.m-strip.one {
+  height: auto; /* 이미지 하나 : 그리드 폭에 꽉 차게, 높이는 이미지 비율대로 */
+}
+
 .m-strip > *,
 .m-vert > * {
   display: block;
