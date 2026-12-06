@@ -31,7 +31,7 @@ function Media({ m, label, height, width }: { m: MediaItem; label: string; heigh
   const size = height ? { height, width: height / r } : { width, height: Math.round((width || 0) * r) };
   if (m._type === "image")
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={imageUrl(m)} alt={m.alt || label} draggable={false} loading="lazy" className={line} style={size} />;
+    return <img src={imageUrl(m, 1200)} alt={m.alt || label} draggable={false} loading="lazy" className={line} style={size} />;
   const video = m.url ? videoEmbed(m.url) : null;
   if (video) return <VideoFacade embed={video} label={label} className={line} style={size} />;
   const embed = m._type === "linkEmbed" ? m.url : null;

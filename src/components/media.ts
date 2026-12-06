@@ -28,11 +28,12 @@ function imageRect(m: MediaItem) {
   return [x, y, w, h] as const;
 }
 
-export const imageUrl = (m: MediaItem) => {
+/** w : 받을 최대 폭. PC 기본 1800, 모바일은 화면 폭 x 3 정도인 1200 */
+export const imageUrl = (m: MediaItem, w = 1800) => {
   const r = imageRect(m);
   const cropped = r && (r[0] || r[1] || r[2] !== m.width || r[3] !== m.height);
   const or = m.rotate && [90, 180, 270].includes(m.rotate) ? `&or=${m.rotate}` : "";
-  return `${m.src}?${cropped ? `rect=${r.join(",")}&` : ""}w=1800&fit=max&auto=format&q=85${or}`;
+  return `${m.src}?${cropped ? `rect=${r.join(",")}&` : ""}w=${w}&fit=max&auto=format&q=85${or}`;
 };
 
 /** YouTube · Vimeo 주소를 끼워 넣기용 주소로 */
