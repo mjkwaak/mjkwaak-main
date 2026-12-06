@@ -2514,9 +2514,11 @@
     // 책 앞면 폭 = 그리드 가운데 4단 (2단 시작 ~ 5단 끝), 너무 길면 화면 높이 안
     // 기준 : 처음 등장해 멈춘 각도(28°)에서 화면에 보이는 책 전체 폭이 가운데 4단에 딱 맞게 (원근 1400 포함)
     const g = (stage.offsetWidth - 375) / 6, room = 231 + 4 * g, P = 1400, a = 28 * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
-    const span = K => { const w = b.width * K / 2, d = depthB(b) * K / 2; const xs = [[-w, d], [w, d], [-w, -d], [w, -d]].map(([x, z]) => { const x2 = x * c + z * sn, z2 = -x * sn + z * c; return x2 * P / (P - z2); }); return [Math.min(...xs), Math.max(...xs)]; };
-    let K = room / b.width; for (let i = 0; i < 6; i++) { const [l, r] = span(K); K *= room / (r - l); }
-    K = Math.min(K, (stage.offsetHeight - 120) / b.height);
+    const span = (K, bb = b) => { const w = bb.width * K / 2, d = depthB(bb) * K / 2; const xs = [[-w, d], [w, d], [-w, -d], [w, -d]].map(([x, z]) => { const x2 = x * c + z * sn, z2 = -x * sn + z * c; return x2 * P / (P - z2); }); return [Math.min(...xs), Math.max(...xs)]; };
+    // 모든 책이 같은 배율 : 가장 큰(가로가 가장 넓은) 책이 가운데 4단을 꽉 채우고, 작은 책은 비율대로 더 작게
+    const all = (bookData || []).filter(x => !x.no3d), big = all.reduce((m, x) => x.width > m.width ? x : m, b);
+    let K = room / big.width; for (let i = 0; i < 6; i++) { const [l, r] = span(K, big); K *= room / (r - l); }
+    K = Math.min(K, (stage.offsetHeight - 120) / Math.max(b.height, ...all.map(x => x.height)));
     const [sl, sr] = span(K); mB3.style.marginLeft = -(sl + sr) / 2 + 'px';   // 보이는 책의 가운데를 화면 가운데로
     const W = b.width * K, H = b.height * K, D = depthB(b) * K;
     mB3.textContent = ''; mB3.hidden = false; stage.classList.add('bookdrag'); mB3.classList.remove('in'); void mB3.offsetWidth; mB3.classList.add('in');
