@@ -862,13 +862,16 @@
   /* 우연성 (인디자인 메인웹 11p · 모바일 10p) : 그리드 칸에 릴만 보이게 돌림. 상자 테두리 없음. PC · 모바일이 같은 엔진 · 같은 소리 */
   /* 우연성 릴 그림 : 인디자인 메인웹 11p 에 만들어 둔 기호 (글자) */
   const CH_SYM = ['¤', '♠', '$', '⑦', '㈎', '✽', '＆', '…', '§', '―'];
-  function makeSlot(reelEls) {
+  function makeSlot(reelEls, horiz) {   // horiz : 그림이 가로로 흘러가며 돎 (모바일)
     const N = CH_SYM.length;
     const reels = reelEls.map((el, i) => { let strip = el.firstElementChild; if (!strip) { strip = document.createElement('div'); strip.className = 'strip'; el.append(strip); }
       strip.innerHTML = Array.from({ length: N * REPEAT }, (_, k) => `<div class="cell"><span class="gl">${CH_SYM[k % N]}</span></div>`).join(''); return { el, strip, pos: 0, i }; });
     let spinning = false, raf = 0;
-    const paint = r => { const h = r.el.clientHeight; r.strip.style.height = h * N * REPEAT + 'px'; r.strip.querySelectorAll('.cell').forEach(c => c.style.height = h + 'px');
-      const q = ((r.pos % N) + N) % N; r.strip.style.transform = `translateY(${-(q + N) * h}px)`; };
+    const paint = r => { const q = ((r.pos % N) + N) % N;
+      if (horiz) { const w = r.el.clientWidth; Object.assign(r.strip.style, { display: 'flex', width: w * N * REPEAT + 'px', height: '100%', transform: `translateX(${-(q + N) * w}px)` });
+        r.strip.querySelectorAll('.cell').forEach(c => { c.style.width = w + 'px'; c.style.height = '100%'; c.style.flex = 'none'; }); return; }
+      const h = r.el.clientHeight; r.strip.style.height = h * N * REPEAT + 'px'; r.strip.querySelectorAll('.cell').forEach(c => c.style.height = h + 'px');
+      r.strip.style.transform = `translateY(${-(q + N) * h}px)`; };
     const draw = () => { let t; do { t = reels.map(() => Math.random() * N | 0); } while (t.every(v => v === t[0])); return t; };   // 전부 같은 그림은 다시 뽑음
     const set = t => reels.forEach((r, i) => { r.pos = t[i]; paint(r); });
     function spin() {
@@ -2429,7 +2432,7 @@
   const mGo = T(mChL, 13, -29.4, '의지하기'); mGo.classList.add('ch-go', 'btn'); mGo.setAttribute('role', 'button');
   { const f = document.getElementById('thrSlot').ownerSVGElement.cloneNode(true); f.setAttribute('width', 0); f.setAttribute('height', 0); f.style.position = 'absolute'; mCh.prepend(f); }   // 그림자 DOM 안에서도 같은 필터를 쓰도록 복사
   { const d = document.createElement('i'); d.className = 'dsym'; d.textContent = '†'; mGo.append(d); }   // 칼표 : 의지하기 오른쪽
-  const mSlot = window.legacySlot([...mCh.querySelectorAll('.reel')]);
+  const mSlot = window.legacySlot([...mCh.querySelectorAll('.reel')], true);   // 모바일 : 가로로 돎
   mGo.addEventListener('click', () => { mGo.classList.add('on'); clearTimeout(mGo._t); mGo._t = setTimeout(() => mGo.classList.remove('on'), 3600); mSlot.spin(); });
   function fitCh() {
     if (mCh.hidden) return;
